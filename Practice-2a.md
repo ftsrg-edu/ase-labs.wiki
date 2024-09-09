@@ -8,7 +8,7 @@
 Install Gradle - Linux
 
 ```
-sudo apt install zip`````
+sudo apt install zip
 curl -s "https://get.sdkman.io" | bash
 source "$HOME/.sdkman/bin/sdkman-init.sh"
 sdk install gradle
@@ -36,15 +36,10 @@ sdk install gradle
    - Name: Shingler
    - All else default
 2. Examine generated files
-   - .git* files
-   - gradlew files
-   - gradle directory
-   - settings.gradle.kts
-   - build.gradle.kts
-3. Import Gradle project into IntelliJ
-   - build should fail
+3. Set `gradlew` executable: `git update-index --chmod=+x ./gradlew`
+4. Commit and push added files.
 
-#### Task 3 - Fix build.gradle.kts
+#### Task 3 - Configure Gradle build
 
 1. Add and setup Java plugin
    - Add Java plugin
@@ -75,8 +70,28 @@ sdk install gradle
         runtimeOnly("org.apache.logging.log4j:log4j-core:$log4jVersion")
      }
      ```
+   - Run `gradle assemble` task
 
-2. Setup testing, add Jacoco plugin
+2. Add and setup Application plugin
+   - Add Applictaion plugin
+     ```kotlin
+     plugins { 
+         application
+     }
+     ```
+   - Configure application plugin
+     ```kotlin
+     application {
+         mainClass = "hu.bme.mit.ase.shingler.similarity.SimilarityApp"
+     }
+     
+     tasks.distZip {
+         enabled = false
+     }
+     ```
+   - Run `gradle assemble` task again, see `build/distributions` directory.
+
+3. Setup testing, add Jacoco plugin
    - Add missing test dependencies
      ```kotlin     
      val junitVersion = "5.10.0"
@@ -107,6 +122,9 @@ sdk install gradle
         }
      }
      ```
+   - Run `gradle build` task.
+4. Commit and push added files.
+
 #### Task 4 - Setup GitHub Action configuration
 
 1. Create new `.github/workflows` directory
@@ -135,5 +153,17 @@ sdk install gradle
             uses: gradle/actions/setup-gradle@v4
           - name: Gradle build
             run: ./gradlew build
+          - name: Upload Artifacts
+            uses: actions/upload-artifact@v4
+            with:
+              name: Estimate Similarity
+              path: build/distributions/*
 
    ```
+3. Commit and push added files.
+
+### Supplementary Material
+
+ - https://docs.gradle.org/current/userguide/getting_started_eng.html
+ - https://docs.github.com/en/actions
+ - https://community.gradle.org/cookbook/ci/github-actions/
