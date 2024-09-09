@@ -64,10 +64,10 @@ sdk install gradle
      val picoCliVersion = "4.7.6"
      
      dependencies {
-        implementation("org.apache.logging.log4j:log4j-api:$log4jVersion")
-        implementation("info.picocli:picocli:$picoCliVersion")
-     
-        runtimeOnly("org.apache.logging.log4j:log4j-core:$log4jVersion")
+         implementation("org.apache.logging.log4j:log4j-api:$log4jVersion")
+         implementation("info.picocli:picocli:$picoCliVersion")
+         
+         runtimeOnly("org.apache.logging.log4j:log4j-core:$log4jVersion")
      }
      ```
    - Run `gradle assemble` task
@@ -97,11 +97,11 @@ sdk install gradle
      val junitVersion = "5.10.0"
      
      dependencies {
-        testImplementation("org.junit.jupiter:junit-jupiter-api:$junitVersion")
+         testImplementation("org.junit.jupiter:junit-jupiter-api:$junitVersion")
 
-        testRuntimeOnly("org.apache.logging.log4j:log4j-core:$log4jVersion")
-        testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:$junitVersion")
-        testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+         testRuntimeOnly("org.apache.logging.log4j:log4j-core:$log4jVersion")
+         testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:$junitVersion")
+         testRuntimeOnly("org.junit.platform:junit-platform-launcher")
      }
      ```
    - Add Jacoco plugin and configure test tasks
@@ -111,15 +111,15 @@ sdk install gradle
      }
      
      tasks {
-        test {
-           useJUnitPlatform()
-           testLogging.showStandardStreams = true
-           finalizedBy(jacocoTestReport)
-        }
+         test {
+             useJUnitPlatform()
+             testLogging.showStandardStreams = true
+             finalizedBy(jacocoTestReport)
+         }
      
-        jacocoTestReport {
-           inputs.files(test.get().outputs)
-        }
+         jacocoTestReport {
+             inputs.files(test.get().outputs)
+         }
      }
      ```
    - Run `gradle build` task.
@@ -156,7 +156,9 @@ sdk install gradle
           - name: Upload Artifacts
             uses: actions/upload-artifact@v4
             with:
-              path: build/distributions/*
+              path: |
+                build/distributions/*
+                build/reports/*
 
    ```
 3. Commit and push added files.
