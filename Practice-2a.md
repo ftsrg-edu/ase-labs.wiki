@@ -24,7 +24,7 @@ sdk install gradle
    - Init the repository and clone to your machine.
    - Add ase-labs as remote repository: `git remote add ase-labs https://github.com/ftsrg-edu/ase-labs.git`
    - Pull ase-labs `git fetch ase-labs`
-   - Clone practice-2a-start branch `git switch practice-2a-start`
+   - Clone practice-2a-start branch `git switch practice-2a`
    - Push to your repository `git push -u origin`
 2. Examine src directory
 
