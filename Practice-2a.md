@@ -156,7 +156,6 @@ sdk install gradle
           - name: Upload Artifacts
             uses: actions/upload-artifact@v4
             with:
-              name: Estimate Similarity
               path: build/distributions/*
 
    ```
