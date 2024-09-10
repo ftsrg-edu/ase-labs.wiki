@@ -20,7 +20,6 @@ sdk install gradle
 
 1. Create a new *public, personal* GitHub repository
    - Essential to be public to use GitHub Actions!
-   - Name: `ase-labs`
    - Init the repository and clone to your machine.
    - Add ase-labs as remote repository: `git remote add ase-labs https://github.com/ftsrg-edu/ase-labs.git`
    - Pull ase-labs `git fetch ase-labs`
@@ -101,7 +100,6 @@ sdk install gradle
 
          testRuntimeOnly("org.apache.logging.log4j:log4j-core:$log4jVersion")
          testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:$junitVersion")
-         testRuntimeOnly("org.junit.platform:junit-platform-launcher")
      }
      ```
    - Add Jacoco plugin and configure test tasks
