@@ -16,7 +16,7 @@ sdk install gradle
 
 ### Tasks
 
-#### Task 1 - Preparations
+#### Task 0 - Preparations
 
 1. Create a new *public, personal* GitHub repository
    - Essential to be public to use GitHub Actions!
@@ -27,7 +27,7 @@ sdk install gradle
    - Push to your repository `git push -u origin`
 2. Examine src directory
 
-#### Task 2 - Create Gradle project
+#### Task 1 - Create Gradle project
 
 1. Execute `gradle init` in the root directory of the project
    - Continue overwrite
@@ -38,7 +38,7 @@ sdk install gradle
 3. Set `gradlew` executable: `git update-index --chmod=+x ./gradlew`
 4. Commit and push added files.
 
-#### Task 3 - Configure Gradle build
+#### Task 2 - Configure Gradle build
 
 1. Add and setup Java plugin
    - Add Java plugin
@@ -123,7 +123,7 @@ sdk install gradle
    - Run `gradle build` task.
 4. Commit and push added files.
 
-#### Task 4 - Setup GitHub Action configuration
+#### Task 3 - Setup GitHub Actions Configuration
 
 1. Create new `.github/workflows` directory
 2. Create new `build.yml` file in `.github/workflows` directory
