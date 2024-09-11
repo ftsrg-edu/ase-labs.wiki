@@ -40,39 +40,40 @@ sdk install gradle
 
 #### Task 2 - Configure Gradle build
 
-1. Add and setup Java plugin
-   - Add Java plugin
+1. Setup Java compilation
+   - Add the Java plugin
      ```kotlin
      plugins { 
          java
      }
      ```
-   - Configure java.toolchain
+   - Configure JDK version to `Java 21`
      ```kotlin
      java.toolchain {
          languageVersion.set(JavaLanguageVersion.of(21))
      }
      ```
-   - Add missing dependencies
+   - Add missing dependencies required for compilation
      ```kotlin
      repositories {
          mavenCentral()
      }
      
+     val slf4jVersion = "1.7.36"
      val log4jVersion = "2.23.1"
      val picoCliVersion = "4.7.6"
      
      dependencies {
-         implementation("org.apache.logging.log4j:log4j-api:$log4jVersion")
+         implementation("org.slf4j:slf4j-api:$slf4jVersion") // logging API: slf4j
          implementation("info.picocli:picocli:$picoCliVersion")
          
-         runtimeOnly("org.apache.logging.log4j:log4j-core:$log4jVersion")
+         runtimeOnly("org.apache.logging.log4j:log4j-slf4j-impl:$log4jVersion") // logging implementation: log4j
      }
      ```
-   - Run `gradle assemble` task
+   - CHECK: `./gradlew assemble` task should execute without fail.
 
-2. Add and setup Application plugin
-   - Add Applictaion plugin
+2. Setup runnable distribution creation
+   - Add Application plugin
      ```kotlin
      plugins { 
          application
@@ -88,7 +89,7 @@ sdk install gradle
          enabled = false
      }
      ```
-   - Run `gradle assemble` task again, see `build/distributions` directory.
+   - CHECK: Run `./gradlew assemble` task again, `build/distributions` should contain a tar file with all necessary artifacts packaged.
 
 3. Setup testing, add Jacoco plugin
    - Add missing test dependencies
@@ -98,7 +99,6 @@ sdk install gradle
      dependencies {
          testImplementation("org.junit.jupiter:junit-jupiter-api:$junitVersion")
 
-         testRuntimeOnly("org.apache.logging.log4j:log4j-core:$log4jVersion")
          testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:$junitVersion")
      }
      ```
@@ -120,10 +120,10 @@ sdk install gradle
          }
      }
      ```
-   - Run `gradle build` task.
+   - CHECK: `./gradlew build` task should execute without fail - assemble and check.
 4. Commit and push added files.
 
-#### Task 3 - Setup GitHub Actions Configuration
+#### Task 3 - Setup GitHub Actions CI
 
 1. Create new `.github/workflows` directory
 2. Create new `build.yml` file in `.github/workflows` directory
@@ -160,6 +160,7 @@ sdk install gradle
 
    ```
 3. Commit and push added files.
+4. CHECK: GitHub should automatically run the whole build process.
 
 ### Supplementary Material
 
