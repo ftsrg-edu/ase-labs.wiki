@@ -5,9 +5,13 @@
 #### Task 0 - Preparations
 
 1. Pull practice 2b materials - state of practice 2a end.
-   - Pull ase-labs `git fetch ase-labs`.
-   - Clone practice-2a-start branch `git switch practice-2b`.
-   - Push to your repository `git push -u origin`.
+
+```
+git remote add ase-labs https://github.com/ftsrg-edu/ase-labs.git
+git fetch ase-labs
+git switch practice-2b
+git branch -u origin/practice-2b
+```
 
 #### Task 1 - Split single-module project into multi-module project.
 
