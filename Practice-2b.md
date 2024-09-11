@@ -9,7 +9,7 @@
    - Clone practice-2a-start branch `git switch practice-2b`
    - Push to your repository `git push -u origin`
 
-#### Task 1 - Split mono-project into multi-project
+#### Task 1 - Split single-module project into multi-module project.
 
 1. Define and create subprojects
    - `lib` - containing `lib` package main and test code
