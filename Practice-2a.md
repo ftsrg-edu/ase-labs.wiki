@@ -5,7 +5,7 @@
 - Personal GitHub account
 - JDK 21, IntelliJ, Git, Gradle
 
-Install Gradle - Linux
+Install Gradle on Linux using the following commands:
 
 ```
 sudo apt install zip
@@ -21,10 +21,13 @@ sdk install gradle
 1. Create a new *public, personal* GitHub repository
    - Essential to be public to use GitHub Actions!
    - Init the repository and clone to your machine.
-   - Add ase-labs as remote repository: `git remote add ase-labs https://github.com/ftsrg-edu/ase-labs.git`
-   - Pull ase-labs `git fetch ase-labs`
-   - Clone practice-2a-start branch `git switch practice-2a`
-   - Push to your repository `git push -u origin`
+   - Pull starting project state using the following commands:
+     ```
+     git remote add ase-labs https://github.com/ftsrg-edu/ase-labs.git
+     git fetch ase-labs
+     git switch practice-2a
+     git branch -u origin/practice-2a
+     ```
 2. Examine src directory
 
 #### Task 1 - Create Gradle project
@@ -62,12 +65,20 @@ sdk install gradle
      val slf4jVersion = "1.7.36"
      val log4jVersion = "2.23.1"
      val picoCliVersion = "4.7.6"
+     val junitVersion = "5.10.0"
      
      dependencies {
+         // implementation -> build and runtime
          implementation("org.slf4j:slf4j-api:$slf4jVersion") // logging API: slf4j
          implementation("info.picocli:picocli:$picoCliVersion")
          
+         // not used during build time
          runtimeOnly("org.apache.logging.log4j:log4j-slf4j-impl:$log4jVersion") // logging implementation: log4j
+         
+         // just for test source set
+         testImplementation("org.junit.jupiter:junit-jupiter-api:$junitVersion")
+
+         testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:$junitVersion")
      }
      ```
    - CHECK: `./gradlew assemble` task should execute without fail.
@@ -84,24 +95,10 @@ sdk install gradle
      application {
          mainClass = "hu.bme.mit.ase.shingler.similarity.SimilarityApp"
      }
-     
-     tasks.distZip {
-         enabled = false
-     }
      ```
    - CHECK: Run `./gradlew assemble` task again, `build/distributions` should contain a tar file with all necessary artifacts packaged.
 
 3. Setup testing, add Jacoco plugin
-   - Add missing test dependencies
-     ```kotlin     
-     val junitVersion = "5.10.0"
-     
-     dependencies {
-         testImplementation("org.junit.jupiter:junit-jupiter-api:$junitVersion")
-
-         testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:$junitVersion")
-     }
-     ```
    - Add Jacoco plugin and configure test tasks
      ```kotlin    
      plugins { 
@@ -157,7 +154,6 @@ sdk install gradle
               path: |
                 build/distributions/*
                 build/reports/*
-
    ```
 3. Commit and push added files.
 4. CHECK: GitHub should automatically run the whole build process.
