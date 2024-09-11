@@ -4,7 +4,7 @@
 
 #### Task 0 - Preparations
 
-1. Pull practice 2b materials - state of practice 2a end.
+Pull practice 2b materials - state of practice 2a end.
 
 ```
 git remote add ase-labs https://github.com/ftsrg-edu/ase-labs.git
