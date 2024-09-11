@@ -4,19 +4,20 @@
 
 #### Task 0 - Preparations
 
-1. Pull practice 2b materials - state of practice 2a end
-   - Pull ase-labs `git fetch ase-labs`
-   - Clone practice-2a-start branch `git switch practice-2b`
-   - Push to your repository `git push -u origin`
+1. Pull practice 2b materials - state of practice 2a end.
+   - Pull ase-labs `git fetch ase-labs`.
+   - Clone practice-2a-start branch `git switch practice-2b`.
+   - Push to your repository `git push -u origin`.
 
 #### Task 1 - Split single-module project into multi-module project.
 
-1. Define and create subprojects
-   - `lib` - containing `lib` package main and test code
-   - `logic` - containing `logic` package main and test code, depends on `lib`
-   - `similarity` - containing `similarity` package main and test code, depends on `logic` and `lib`
-   - `diversity` - containing `diversity` package main and test code, depends on `logic` and `lib`
-2. Include subprojects in `settings.gradle.kts`
+1. Define and create subprojects.
+   - `lib` - containing `lib` package main and test code.
+   - `logic` - containing `logic` package main and test code, depends on `lib`.
+   - `similarity` - containing `similarity` package main and test code, depends on `logic` and `lib`.
+   - `diversity` - containing `diversity` package main and test code, depends on `logic` and `lib`.
+2. Create the `build.gradle.kts` build description script in each subproject.
+3. Include subprojects in `settings.gradle.kts`.
    ```kotlin
    include(
        "lib",
@@ -25,28 +26,40 @@
        "diversity",
    )
    ```
-3. Design dependency - implementation vs api
-   - Add java-library plugin
+4. CHECK: `./gradlew build` should function as before.
+5. Design dependency - Implementation vs. API.
+   - Add java-library plugin.
      ```kotlin
      plugins { 
          `java-library`
      }
      ```
-   - Add `lib` as API dependency to `logic`
+   - Add `lib` as API dependency to `logic`.
      ```kotlin
      dependencies {
          api(project(":lib"))
      }
      ```
-   - Remove `implementation(project(":lib"))` from `similarity` and `diversity`
-4. Commit and push added files.
+   - Remove `implementation(project(":lib"))` from `similarity` and `diversity`.
+6. CHECK: `./gradlew build` should function as before.
+7. Store subproject artifacts in GitHub Action pipeline.
+   ```kotlin
+   - name: Upload Artifacts
+     uses: actions/upload-artifact@v4
+     with:
+       path: |
+         **/build/distributions/*
+         **/build/reports/*
+   ```
+8. Commit and push added files.
+9. CHECK: GitHub Actions should work as before and should zip all subproject artifacts.
 
 #### Task 2 - Reduce build configuration redundancy
 
-1. Add `buildSrc` shared convention plugins
-   - Create `buildSrc` directory
-   - Add `settings.gradle.kts` file (empty)
-   - Add `build.gradle.kts` file
+1. Extract shared build logic.
+   - Create `buildSrc` directory.
+   - Add `settings.gradle.kts` file (empty).
+   - Add `build.gradle.kts` file.
      ```kotlin
      plugins {
          `kotlin-dsl`
@@ -56,7 +69,7 @@
          mavenCentral()
      }
      ```
-   - Create `java.gradle.kts` convention plugin
+   - Create `java.gradle.kts` convention plugin.
      ```kotlin
      package hu.bme.mit.ase.shingler.gradle
      
@@ -86,7 +99,7 @@
          }
      }
      ```
-   - Create `application.gradle.kts` convention plugin
+   - Create `application.gradle.kts` convention plugin.
      ```kotlin
      package hu.bme.mit.ase.shingler.gradle
      
@@ -101,10 +114,11 @@
          enabled = false
      }
      ```
-   - Replace build logic with convention plugins
+   - Replace build logic in subprojects with convention plugins.
+   - CHECK: `./gradlew build` functions as before.
 
-2. Extract dependency definitions into version catalog
-   - Add dependency definitions to version catalog
+2. Extract dependency definitions into the version catalog.
+   - Add dependency definitions to the version catalog.
      ```kotlin
      [versions]
      picoCli = "4.7.6"
@@ -121,20 +135,10 @@
      junit-jupiter-core = { group = "org.junit.jupiter", name = "junit-jupiter-api", version.ref = "jUnit" }
      junit-jupiter-engine = { group = "org.junit.jupiter", name = "junit-jupiter-engine", version.ref = "jUnit" }
      ```
-   - Replace dependencies with version catalog references
-     ```kotlin
-     dependencies {
-         implementation(libs.slf4j.api)
-         implementation(libs.picocli)
-     
-         runtimeOnly(libs.slf4j.log4j.impl)
-     
-         testImplementation(libs.junit.jupiter.core)
-     
-         testRuntimeOnly(libs.junit.jupiter.engine)
-     }
-     ```
+   - Replace dependencies with version catalog references: e.g., `implementation("org.slf4j:slf4j-api:$slf4jVersion")` becomes `implementation(libs.slf4j.api)`.
+   - CHECK: `./gradlew build` functions as before.
 3. Commit and push added files.
+4. CHECK: GitHub Actions CI should pass.
 
 #### Task 3 - Advanced GitHub Actions configuration
 
