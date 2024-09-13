@@ -26,7 +26,7 @@ sdk install gradle
      git remote add ase-labs https://github.com/ftsrg-edu/ase-labs.git
      git fetch ase-labs
      git switch practice-2a
-     git branch -u origin/practice-2a
+     git push -u origin
      ```
 2. Examine src directory
 
