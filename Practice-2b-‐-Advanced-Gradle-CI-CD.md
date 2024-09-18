@@ -10,7 +10,7 @@ Pull practice 2b materials - state of practice 2a end.
 git remote add ase-labs https://github.com/ftsrg-edu/ase-labs.git
 git fetch ase-labs
 git switch practice-2b
-git branch -u origin/practice-2b
+git push-u origin
 ```
 
 #### Task 1 - Split single-module project into multi-module project.
@@ -113,17 +113,13 @@ git branch -u origin/practice-2b
          id("hu.bme.mit.ase.shingler.gradle.java")
          application
      }
-     
-     tasks.distZip {
-         enabled = false
-     }
      ```
    - Replace build logic in subprojects with convention plugins.
    - CHECK: `./gradlew build` functions as before.
 
 2. Extract dependency definitions into the version catalog.
    - Add dependency definitions to the version catalog.
-     ```kotlin
+     ```toml
      [versions]
      picoCli = "4.7.6"
      slf4j = "1.7.25"
@@ -146,4 +142,57 @@ git branch -u origin/practice-2b
 
 #### Task 3 - Advanced GitHub Actions configuration
 
-1. Commit and push added files.
+1. Create matrix build configuration.
+     ```yaml
+     jobs:
+       build:
+         name: Build
+         strategy:
+           matrix:
+             os:
+               - ubuntu-latest
+               - ubuntu-20.04
+               - windows-latest
+               - macos-13
+         runs-on: ${{ matrix.os }}
+         steps:
+           # ...
+           - name: Upload Artifacts
+             if: ${{ matrix.os == 'ubuntu-latest' }} # add conditional execution
+     ```
+2. Add end-to-end integration test job.
+     ```yaml
+       e2e-integration:
+         name: End-to-end Integration test
+         needs: build
+         runs-on: ubuntu-latest
+         steps:
+           - name: Set up JDK 21
+             uses: actions/setup-java@v4
+             with:
+               java-version: 21
+               distribution: adopt
+           - name: Checkout code
+             uses: actions/checkout@v4
+           - name: Download Distribution
+             uses: actions/download-artifact@v4
+             with:
+               name: artifact
+               path: artifact
+           - name: Extract Distribution
+             uses: ihiroky/extract-action@v1
+             with:
+               file_path: artifact/similarity/build/distributions/similarity.tar
+               extract_dir: dist
+           - name: Test Similarity
+             run: |
+               dist/similarity/bin/similarity muse1.txt muse2.txt 3 > e2e-output.txt
+               grep -xq "Similarity:0.9000325774286236" e2e-output.txt
+           - name: Upload Output
+             uses: actions/upload-artifact@v4
+             with:
+               name: standard-output
+               path: e2e-output.txt
+     ```
+3. Commit and push added files.
+4. CHECK: GitHub Actions should run a build on all platforms, and execute the e2e testing successfully!
