@@ -10,7 +10,7 @@ Pull practice 2b materials - state of practice 2a end.
 git remote add ase-labs https://github.com/ftsrg-edu/ase-labs.git
 git fetch ase-labs
 git switch practice-2b
-git push-u origin
+git push -u origin
 ```
 
 #### Task 1 - Split single-module project into multi-module project.
