@@ -196,3 +196,5 @@ git push-u origin
      ```
 3. Commit and push added files.
 4. CHECK: GitHub Actions should run a build on all platforms, and execute the e2e testing successfully!
+
+The final state of the practice can be looked at for reference: https://github.com/ftsrg-edu/ase-labs/tree/practice-2b-end
