@@ -73,7 +73,8 @@ git push -u origin
          mavenCentral()
      }
      ```
-   - Create `java.gradle.kts` convention plugin.
+   - Create `src/main/kotlin` source directory inside `buildSrc`
+   - Create `java.gradle.kts` convention plugin in `src/main/kotlin`.
      ```kotlin
      package hu.bme.mit.ase.shingler.gradle
      
@@ -103,7 +104,7 @@ git push -u origin
          }
      }
      ```
-   - Create `application.gradle.kts` convention plugin.
+   - Create `application.gradle.kts` convention plugin in `src/main/kotlin`.
      ```kotlin
      package hu.bme.mit.ase.shingler.gradle
      
