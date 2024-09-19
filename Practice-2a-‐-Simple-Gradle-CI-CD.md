@@ -5,15 +5,6 @@
 - Personal GitHub account
 - JDK 21, IntelliJ, Git, Gradle
 
-Install Gradle on Linux using the following commands:
-
-```
-sudo apt install zip
-curl -s "https://get.sdkman.io" | bash
-source "$HOME/.sdkman/bin/sdkman-init.sh"
-sdk install gradle
-```
-
 ### Tasks
 
 #### Task 0 - Preparations
