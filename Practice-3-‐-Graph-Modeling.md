@@ -42,7 +42,7 @@ class ScalarProductInput.
 - This state of the task can be accessed in [▷Refinery](https://refinery.services/#/1/KLUv_WBOAD0FANJHGhxwa9pAvpicvrZaEqp0Vx0QVcj6_2nN9pT-eqgBiboj4KXpiJGDvujRZdaWHd9ZmsWVSKUoPIntwC8-VCKkBsj7bJsRllIkceMOIEkCzSK0ejinsk69_0-QM-PpMme2dWnhowtrJFxRAhcASD1wbeBuAc4I5IUBnB54WwFV-ECHA4QN4OEb9NrwSllQJL7awCu_GCNoAlmaAz3DKR1BEEYhXBMK) via this link.
 - By setting the scope of the problem to a limited size (by adding setting ```scope node = 10.```), example instance models can be generated.
 
-# Instance models.
+# Instance models
 - Developers would like to use this metamodel to develop different text processing frameworks. To start with that, let set in refinery that we use close world semantics. Close wolrd semantics can be achieved by stating no additional ```new``` objects ```exists```, and by ```default```, everything is ```false```.
 - For that purpose, add the following lines to the problem:
 ```java
@@ -126,7 +126,7 @@ scalarProduct(shinglerB, scalarABinput2).
 ```
 - With the complete model, the problem will look like this: [▷Refinery](https://refinery.services/#/1/KLUv_WDQB7URAFbTPCNAqbYBGDGnibSJyqBkNE30J6YlCwXuzP399qR6AACZ4cEaEzMAMwA1AAn9OAILFPQbi-8OlrmQPtHGQSkARuRIhAbqr9k_2FRVU0HducGoUHfmWjqOoMSeB9RxAv7eFDbkg_2TJHFnGjl26ALUcTJVa2P5w3jJ9BLfJBGMisgca66NhxHZHbyGLKLHT2GNHAgOAnWcxJKKWU_TpGJ-ScVUviNzLfXi4dgX5fbY-2tlN0m9UMyhOSwGfSdhD45SMRN-CMQSmYpZu_vs0gbaJZ_d9eyuBtpdyCOvBXZ317OroYVSMQvxa4dNOU-VV8j3RP0bB4CYqDHCEZGUpCCFDJsBcCKhK7oNEqChQBBoQQzEEHGMGDIkgZDMBDFIc1TurRPBN3p46U0AwFsKb6QaBQF1IbqzhRxLLo_t6qW_13-IqTi-BccBUW2LEGkg_ciFNW2-qT7rZ0nplqmK5niP9E9_bOOPLa2Kl9SL06PoiiVpLL7JeegYzsXBIk7fFruAmr5qFMR9_oTttSiBwkSSp2NrhLfksC-MHJlGNMXsZTGmWQkpycYwJXP2B0dtVW01-LGmgZXEr0Qau1mfjpoe-GCzyTqBY0o-hEsLwYeYZOMqSUVpYKwwZZhf0Inx0YCQ5cDmC9hZj3YP_Uw0Kn1npQ_3AV5xgmZR9jp4gkuVeqKInhhTSyyPlLmMuzCfNp4R53pzV0GhIdAr_upBUr0ZuL5o2GUiLGZ06E4DK0cR3FME66sC).
 
-# Partial modeling.
+# Partial modeling
 In this task, we would like to automate a software allocation problem. We should allocate each worker to different computers.
 - First, let us introduce a new class:
 ```java
