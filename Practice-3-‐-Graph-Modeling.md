@@ -39,6 +39,26 @@ class ScalarProduct extends Worker{
 }
 class ScalarProductInput.
 ```
-- This state of the task can be accessed in [▶Refinery](https://refinery.services/#/1/KLUv_WBOAD0FANJHGhxwa9pAvpicvrZaEqp0Vx0QVcj6_2nN9pT-eqgBiboj4KXpiJGDvujRZdaWHd9ZmsWVSKUoPIntwC8-VCKkBsj7bJsRllIkceMOIEkCzSK0ejinsk69_0-QM-PpMme2dWnhowtrJFxRAhcASD1wbeBuAc4I5IUBnB54WwFV-ECHA4QN4OEb9NrwSllQJL7awCu_GCNoAlmaAz3DKR1BEEYhXBMK) via this link.
+- This state of the task can be accessed in [▷Refinery](https://refinery.services/#/1/KLUv_WBOAD0FANJHGhxwa9pAvpicvrZaEqp0Vx0QVcj6_2nN9pT-eqgBiboj4KXpiJGDvujRZdaWHd9ZmsWVSKUoPIntwC8-VCKkBsj7bJsRllIkceMOIEkCzSK0ejinsk69_0-QM-PpMme2dWnhowtrJFxRAhcASD1wbeBuAc4I5IUBnB54WwFV-ECHA4QN4OEb9NrwSllQJL7awCu_GCNoAlmaAz3DKR1BEEYhXBMK) via this link.
 - By setting the scope of the problem to a limited size (by adding setting ```scope node = 10.```), example instance models can be generated.
 
+# Instance models.
+- Developers would like to use this metamodel to develop different text processing frameworks. To start with that, let set in refinery that we use close world semantics. Close wolrd semantics can be achieved by stating no additional ```new``` objects ```exists```, and by ```default```, everything is ```false```.
+- For that purpose, add the following lines to the problem:
+```java
+// Close world assumption
+!exists(Process::new).
+!exists(Tokenizer::new).
+!exists(Shingler::new).
+!exists(Shingler::new).
+!exists(ScalarProduct::new).
+!exists(ScalarProductInput::new).
+
+default !workers(*,*).
+default !shingler(*,*).
+default !scalarProduct(*,*).
+default !inputs(*,*).
+```
+- As a result, the problem should look like this [▷Refinery](https://refinery.services/#/1/KLUv_WBrARUIALKLJiJAibYNwAj4XdCuxpJc0q7aCVidHJjgHRaxdBsAIEZx0-sCaUEGpKQFGZCSvNuTB7pQkZaHbiKhcDODaILrWDsaD3N-NWXXAs4wiIndAWBE049jFa2e5d7iZUvFdxDN04awLGFgrTZE_1SBrTIcQeSt8jUbJOIC8uMOSunQPGU8V3Belr1O_T9GzqzKvcWZsylsulwjWwXOMAEqIBAUKZkdNgwARMCSg-WE0B5Qw_KNw-LD9PVAXODOoJEDewgHEcBCoEIBWjHElq0ky9F9cDFwR4DzQF4DOB54p4DqDzQOkAYw-QbZhkdZgMSnGzj5YjYw7KUH-nCKIwgehXAVKA==), and the model visualization should show and empty model.
+
+- Then let us define a self-similarity checking framework.
