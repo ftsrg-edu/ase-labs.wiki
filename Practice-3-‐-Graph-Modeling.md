@@ -17,7 +17,7 @@ For the whole task, we will use the online version of the Refinery framework, wh
 
 - Open the online editors.
 - Create a metamodel for the task. An example implementation can be the following:
-```
+```java
 // Metamodel
 class Process {
     contains Worker[0..*] workers
@@ -40,3 +40,5 @@ class ScalarProduct extends Worker{
 class ScalarProductInput.
 ```
 - This state of the task can be accessed in [▶Refinery](https://refinery.services/#/1/KLUv_WBOAD0FANJHGhxwa9pAvpicvrZaEqp0Vx0QVcj6_2nN9pT-eqgBiboj4KXpiJGDvujRZdaWHd9ZmsWVSKUoPIntwC8-VCKkBsj7bJsRllIkceMOIEkCzSK0ejinsk69_0-QM-PpMme2dWnhowtrJFxRAhcASD1wbeBuAc4I5IUBnB54WwFV-ECHA4QN4OEb9NrwSllQJL7awCu_GCNoAlmaAz3DKR1BEEYhXBMK) via this link.
+- By setting the scope of the problem to a limited size (by adding setting ```scope node = 10.```), example instance models can be generated.
+
