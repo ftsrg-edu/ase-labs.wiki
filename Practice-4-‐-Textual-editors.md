@@ -21,7 +21,33 @@ In the lab session there will be a short grammar introduction.
 For this lab session, we will use the [Langium](https://langium.org/) framework.
 
 * Open the online editor of Langium Playground at https://langium.org/playground/.
-* Start the running example, and change it to a list of workers.
+* Start the running example, and change it to a list of workers. One potential solution could look like this:
+```java
+grammar TextProcessing
+
+entry Process:
+        (workers += Worker | channels += Channel)*;
+
+Worker: "worker" name = ID;
+Channel: "channel" from=[Worker] "->" to=[Worker];
+
+// do not hurt the terminals
+
+hidden terminal WS: /\s+/;
+terminal ID: /[_a-zA-Z][\w_]*/;
+
+hidden terminal ML_COMMENT: /\/\*[\s\S]*?\*\//;
+hidden terminal SL_COMMENT: /\/\/[^\n\r]*/;
+```
+* Then a possible content look like this:
+```java
+worker t
+worker s
+worker p
+
+channel t -> s
+channel s -> p
+```
 
 * Insert the following grammar specification in the *Grammar* window:
 ```java
