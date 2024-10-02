@@ -127,3 +127,57 @@ process selfSimilarity {
 ```
 * We will explain the differences between the different concepts of types.
 * The current stage of the laboratory session is available via this link: [▷Langium](https://langium.org/playground?grammar=OYJwhgthYgBAKgUwB4BcAKID2BjRBnfASwDtgAocxE1EAT1k1wPwIC5YAKVOgBwNgBqALywA6lhABrRCHh9EAEUQ4ANjDCoiWErAA%2BsXtjyEBIxsZYBKQQG5KE6bPn9lajVp0cARD37fYEkhEWFEASUVYb1toyiYTfDZyWBSoo2ZCAKCIEPDI7wBvb2TU0s4Ad0kZEHwhUUdqqwAqEtKUzhwACzASEkRVWvMAYW7e-ubWqIBfWPIG2R9KpxAAv1zYAG15uQU3dXBPEgBdQODQ2Aj7EZ6%2B1R8um-6AgDNsCGEtqtkT7wBaAD5VlgPtsjvZyAB6CGwAAmWECWFQsE6AFcQEjUJ0QqhZBBSGABpROkQYTDqLAcSA8UFVOIAMocCEAHXwggh9kp1IJF0UjI2AH0wL8AF4AQV%2BAC0jhsmeV%2BUcmuyiSSybpOfjaQBZAAy-KGAHlNZqAKIAOXgjKZzKaMvwTLpCoA-EymlalcTSeT1TTYHTdQajWaLbBmaGNgA9JkkJkgBXsoA&content=C4TwDgpgBMD2DWEB2BLAXhATgbgFCkigGcALFJAcwBss8DoxNYATAVwGNg9dHZ2IiRYhCoAzAMooAtiioBDTClBQA3rigaoAd1iZEmGAmTosMdZp17TpctWvmNl-VF5tOL3A6jsScpEhEYKABaAD5iLx8-AKpiEPCwXABfIA).
+
+# Terminals, Numbers
+* We can introduce numbers with the following rule:
+```java
+terminal INT returns number: /[1-9][0-9]*/;
+```
+* There are alternative number notations, there are two options that allows negative numbers or any sequence of digits:
+```java
+terminal INT returns number: /-?[0-9]+/;
+terminal INT returns number: /[0-9]+/;
+```
+* With the introduction of numbers, pins can be introduced with a simple ```/``` notation:
+```java
+grammar TextProcessing
+
+entry Processes: (types += WorkerTypeDeclaration | processes += Process)+;
+
+WorkerTypeDeclaration: "type" name = ID ("/" inputs = INT)? ";";
+
+Process:
+    "process" name = ID "{"
+        (workers += Worker)*
+        (channels += Channel)*
+    "}";
+
+Worker: "worker" type = [WorkerTypeDeclaration] name = ID;
+Channel: "channel" from=[Worker] "->" to=[Worker] ("/" inputs = INT)?;
+
+hidden terminal WS: /\s+/;
+terminal ID: /[_a-zA-Z][\w_]*/;
+
+hidden terminal ML_COMMENT: /\/\*[\s\S]*?\*\//;
+hidden terminal SL_COMMENT: /\/\/[^\n\r]*/;
+
+terminal INT returns number: /[0-9]+/;
+```
+* And a following model can be used:
+```java
+type tokenizer/1;
+type shingler;
+type product/2;
+
+process selfSimilarity {
+    worker tokenizer t
+    worker shingler s
+    worker product p
+
+    channel t -> s
+    channel s -> p/1
+    channel s -> p/2
+}
+```
+
+* The final version of this lab session can be accessed via the following link: [▷Langium](https://langium.org/playground?grammar=OYJwhgthYgBAKgUwB4BcAKID2BjRBnfASwDtgAocxE1EAT1k1wPwIC5YAKVOgBwNgBqALywA6lhABrRCHh9EAEUQ4ANjDCoiWErAA%2BsXtjyEBIxsZYBKQQG5KE6bPn9lajVp0cARD37fYEkhEWFEASUUubwB6ANJeAFdUfFDYMIA5eCsAflhvW3zKJhN8NnJYCryjZkIAoIgQ8MjvAG9vcsrOzgB3SRkQFPNHfqsAKg7Ois4cAAswEhJEVUHRAGE5haWxibyAX0LyYdkfXqcQAL9G2ABtI7kFN3VwTxIAXUDg1Ij7dfnF1R8sz%2BSwCADNsBBhLc%2BrJ3t4ALQAPguWChd3enBicRIiWSX0yOXs5BmRAAJqTqLBULIIKQwKpxABlDjRAA6%2BEE0Xs1JAtKCDIiLOuAH0wPCAF4AQXhAC1XtdWd1ha9RlzKCTyZSeXz6bAALIAGWFqwA8nq9QBRTIs1ls0YK-Csxkq7Ks0a2tUaim6bV0hmMo2m81W%2BA2tnRa4APVZJFZIBVavIvv5aUysBAiFQCRAJBSJASEAARsdYBGAAzwgCcr05tiAA&content=C4TwDgpgBMD2DWEB2BLAXhATgegIwG4AoUSKAZwAsUkBzAGyyJOjE1gBMBXAY2GwCYihVrG4QyZchDoAzAMooAtijoBDTClBQA3oSj6oAd1iZEmGAmTosMPQeOmblavSd39Ds1BFde3wu5Q3BSqSEjSMFAAtAB85IHBoeF05NFxYHgJIWERkrHeAoQAvoRAA).
