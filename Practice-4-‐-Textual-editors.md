@@ -49,7 +49,7 @@ channel t -> s
 channel s -> p
 ```
 
-* Insert the following grammar specification in the *Grammar* window:
+* Extend the example with the following features, and write the grammar specification in the *Grammar* window:
 ```java
 grammar TextProcessing
 
@@ -82,3 +82,48 @@ process selfSimilarity {
 }
 ```
 * Observe the *Syntax tree* by pushing the tree view button.
+* You can try the current stage of the lab via this link: [▷Langium](https://langium.org/playground?grammar=OYJwhgthYgBAKgUwB4BcAKID2BjRBnfASwDtgAocxE1EAT1k1wPwC5zZPYAiAB2zyFusEpESwAvLACSAER4Bvbhy6qAFAHcsIANaIQ%2BWAGopAdW16QASgBUK1ZzU4AFmBIlEAG0MnYAYVd3L1t7HgBfbgBuSnNdfVYeLTiQYVQ6XnEJNW5ULD0SIgAvfWEAHx58Z1JgTxLYcr5sABMAVxxUbisRMUkZWWiAtw9PBO4XIa9hADNsCAkAbVjLAF0eAFoAPlSsBaX9ZejyAHoj2CasESxUWGcWkGvUZ3FUfQhSMG9KKqam6lgXkBvUSeWCmADKCSOAB18EYjtEAUCPn1IfMAPpgNaFACCawAWst5lCNGjljZ4V8iD8-oj3iCALIAGTRfgA8vT6QBRABy8EhUOhNiJ%2BChYLJAH4oTYBRTvr8SP9XnTYGDmWyOTy%2BbBoTr5gA9KEkKEgMnwoA&content=A4Jw9gxgpgzjAEMoBsBmBlAlgW08ghiJgC4Ce8A3gFDy3wDuYIA1lCPMWKwHaYBebDjTqMWgmAAtM3AObJxw2qNbtQYACYBXCMXjAqi%2BBAn5u3FB3gBaAHyJDx0%2BeSJrd-QF8gA)
+
+# Types and type system
+* Currently, the types are fixed in the language. Extend the grammar with type declarations (```WorkerTypeDeclaration```):
+```java
+grammar TextProcessing
+
+entry Processes: (types += WorkerTypeDeclaration | processes += Process)+;
+
+WorkerTypeDeclaration: "type" name = ID ";";
+
+Process:
+    "process" name = ID "{"
+        (workers += Worker)*
+        (channels += Channel)*
+    "}";
+
+Worker: "worker" type = [WorkerTypeDeclaration] name = ID;
+Channel: "channel" from=[Worker] "->" to=[Worker];
+
+// do not hurt the terminals
+
+hidden terminal WS: /\s+/;
+terminal ID: /[_a-zA-Z][\w_]*/;
+
+hidden terminal ML_COMMENT: /\/\*[\s\S]*?\*\//;
+hidden terminal SL_COMMENT: /\/\/[^\n\r]*/;
+```
+* And example code fragment is available here:
+```java
+type tokenizer;
+type shingler;
+type product;
+
+process selfSimilarity {
+    worker tokenizer t
+    worker shingler s
+    worker product p
+
+    channel t -> s
+    channel s -> p
+}
+```
+* We will explain the differences between the different concepts of types.
+* The current stage of the laboratory session is available via this link: [▷Langium](https://langium.org/playground?grammar=OYJwhgthYgBAKgUwB4BcAKID2BjRBnfASwDtgAocxE1EAT1k1wPwIC5YAKVOgBwNgBqALywA6lhABrRCHh9EAEUQ4ANjDCoiWErAA%2BsXtjyEBIxsZYBKQQG5KE6bPn9lajVp0cARD37fYEkhEWFEASUVYb1toyiYTfDZyWBSoo2ZCAKCIEPDI7wBvb2TU0s4Ad0kZEHwhUUdqqwAqEtKUzhwACzASEkRVWvMAYW7e-ubWqIBfWPIG2R9KpxAAv1zYAG15uQU3dXBPEgBdQODQ2Aj7EZ6%2B1R8um-6AgDNsCGEtqtkT7wBaAD5VlgPtsjvZyAB6CGwAAmWECWFQsE6AFcQEjUJ0QqhZBBSGABpROkQYTDqLAcSA8UFVOIAMocCEAHXwggh9kp1IJF0UjI2AH0wL8AF4AQV%2BAC0jhsmeV%2BUcmuyiSSybpOfjaQBZAAy-KGAHlNZqAKIAOXgjKZzKaMvwTLpCoA-EymlalcTSeT1TTYHTdQajWaLbBmaGNgA9JkkJkgBXsoA&content=C4TwDgpgBMD2DWEB2BLAXhATgbgFCkigGcALFJAcwBss8DoxNYATAVwGNg9dHZ2IiRYhCoAzAMooAtiioBDTClBQA3rigaoAd1iZEmGAmTosMdZp17TpctWvmNl-VF5tOL3A6jsScpEhEYKABaAD5iLx8-AKpiEPCwXABfIA).
