@@ -12,8 +12,47 @@ A DFD consists of the following elements:
 
 In this lab session, we will design a grammar and a textual editor for this problem.
 
+# Grammars
+
+In the lab session there will be a short grammar introduction.
+
 # Environment
 
 For this lab session, we will use the [Langium](https://langium.org/) framework.
 
 * Open the online editor of Langium Playground at https://langium.org/playground/.
+* Start the running example, and change it to a list of workers.
+
+* Insert the following grammar specification in the *Grammar* window:
+```java
+grammar TextProcessing
+
+entry Process:
+    "process" name = ID "{"
+        (workers += Worker)*
+        (channels += Channel)*
+    "}";
+
+Worker: "worker" type =("tokenizer" | "shingler" | "product") name = ID;
+Channel: "channel" from=[Worker] "->" to=[Worker];
+
+// do not hurt the terminals
+
+hidden terminal WS: /\s+/;
+terminal ID: /[_a-zA-Z][\w_]*/;
+
+hidden terminal ML_COMMENT: /\/\*[\s\S]*?\*\//;
+hidden terminal SL_COMMENT: /\/\/[^\n\r]*/;
+```
+* An example model can be tried in the *Content* window.
+```java
+process selfSimilarity {
+    worker tokenizer t
+    worker shingler s
+    worker product p
+
+    channel t -> s
+    channel s -> p
+}
+```
+* Observe the *Syntax tree* by pushing the tree view button.
