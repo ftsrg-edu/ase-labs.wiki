@@ -13,6 +13,11 @@ In the homework, we will use the control system of a [smart home](https://en.wik
 * We are operating a smoke-detector hard-wired to an alarm.
 * We are implementing the system with 3 small computers and a PC operating as a server.
 
+# Development environment
+For the development of the metamodel, we will use the [Refinery](https://refinery.tools/) graph generator framework. During this task, we need to do two things:
+* We need to develop a metamodel, which is available in the file **cps.problem**. Please, change this file only. For the development, we can use the online editor of the tool available at [▷Refinery](https://refinery.services/), or [run a server for yourself](https://refinery.tools/learn/docker/) (not necessary). **Please, submit a syntactically correct solution!**
+* We need to run the tests to see if we are progressing well. (The tests will be executed during the scoring of the task as well.) 
+
 # Background materials
 - Moodle, Graph-Based Modeling Lecture
 - Laboratory material: https://github.com/ftsrg-edu/ase-labs/wiki/Practice-3-%E2%80%90-Graph-Modeling
