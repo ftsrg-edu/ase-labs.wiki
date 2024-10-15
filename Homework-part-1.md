@@ -29,7 +29,11 @@ default !CPSModel(*).
 ...
 default !softwareRepository(*,*).
 ```
-* The third part consists of the specification of an example instance model of a smart home a more detailed description is a.
+* The third part consists of the specification of an example instance model of a smart home a more detailed description is available [here in Annex 1](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-part-1#annex-1-description-of-the-instance-model).
+
+# Tasks
+
+## Task 1. Simple metamodeling
 
 # Annex 1: description of the instance model
 The smart home specification used in the running example introduces several concepts and relations:
@@ -72,6 +76,45 @@ softwareType(imageProcessing,yolov8).
 installedSoftwares(server,serverOS).
 softwareType(serverOS,fedoraLinux).
 ```
+* There are two computers with cameras and light controllers.
+```prolog
+computers(myHome, cam1Computer).
+computerType(cam1Computer,raspberryPi5).
+installedSoftwares(cam1Computer, cam1OS).
+softwareType(cam1OS,raspberryPiOS).
+extraHardware(cam1Computer,camera1).
+extraHardware(cam1Computer,light1).
+Camera(camera1).
+LightController(light1).
+extraHardware(cam1Computer,thermometer1).
+Thermometer(thermometer1).
+```
+* There is a temperature controller responsible for heating.
+```prolog
+computers(myHome, temperatureController).
+computerType(temperatureController,raspberryPi5).
+installedSoftwares(temperatureController, temperatureOS).
+softwareType(temperatureOS,raspberryPiOS).
+extraHardware(temperatureController,heatController).
+HeatController(heatController).
+extraHardware(temperatureController,smokeDetector).
+SmokeDetector(smokeDetector).
+```
+* In the network, every computer communicates with the server.
+```prolog
+communicatesWith(server, cam1Computer).
+communicatesWith(cam1Computer, server).
+communicatesWith(server, cam2Computer).
+communicatesWith(cam2Computer, server).
+communicatesWith(server, temperatureController).
+communicatesWith(temperatureController, server).
+```
+* Additionally, there is a direct link between the alarm and the smoke detector.
+```prolog
+directSensorConnection(fireAlarm,smokeDetector).
+directAlarmConnetion(smokeDetector,fireAlarm).
+```
+
 A visualization of the smart-home environment is illustrated below.
 ![Graph illustration of the smart home system.](https://github.com/ftsrg-edu/ase-labs/blob/master/materials/hw-simple-instance.png)
 
