@@ -32,8 +32,11 @@ default !softwareRepository(*,*).
 * The third part consists of the specification of an example instance model of a smart home a more detailed description is available [here in Annex 1](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-part-1#annex-1-description-of-the-instance-model).
 
 # Tasks
+During this task, our goal is to create a metamodel for the smart home modeling environment.
 
-## Task 1. Simple metamodeling
+## Task 1. Simple metamodeling: Sensors and Controllers
+* First, we will create a simple part of the metamodel related to the ```Hardware```s.
+*
 
 # Annex 1: description of the instance model
 The smart home specification used in the running example introduces several concepts and relations:
