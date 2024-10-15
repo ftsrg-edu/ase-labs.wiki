@@ -16,7 +16,63 @@ In the homework, we will use the control system of a [smart home](https://en.wik
 # Development environment
 For the development of the metamodel, we will use the [Refinery](https://refinery.tools/) graph generator framework. During this task, we need to do two things:
 * We need to develop a metamodel, which is available in the file **cps.problem**. Please, change this file only. For the development, we can use the online editor of the tool available at [▷Refinery](https://refinery.services/), or [run a server for yourself](https://refinery.tools/learn/docker/) (not necessary). **Please, submit a syntactically correct solution!**
-* We need to run the tests to see if we are progressing well. (The tests will be executed during the scoring of the task as well.) 
+* We need to run the tests to see if we are progressing well. (The tests will be executed during the scoring of the task as well.)
+
+The initial version of the **cps.problem** partitioned into three parts:
+* The first part contains the empty declaration of the metamodel it uses empty class declarations (e.g., ```class SoftwareType.```) to declare the node types, and empty predicate declarations (e.g., ```pred desings(node x, node y).```) to introduce the edge types. **During the homework we need to change this part.** However, all other parts rely upon the node and edge labels introduced here, so **please, do not change the names!**
+* The second part introduces is introduced with the following message in line 122: **```% % Please do not modify anything below this line. Do not delete this line!```**. After this, the problem specifies that we are using close-world semantics:
+```prolog
+% % Close world assumption.
+!exists(CPSModel::new).
+...
+default !CPSModel(*).
+...
+default !softwareRepository(*,*).
+```
+* The third part consists of the specification of an example instance model of a smart home.
+
+The smart home specification used in the running example introduces several concepts and relations:
+* First, it introduces a repository of possible computers that can be used. There are multiple versions of [Raspbery Pi](https://en.wikipedia.org/wiki/Raspberry_Pi) computers, and a PC describes a generic desktop computer.
+```prolog
+computerRepository(model,raspberryPi3).
+computerRepository(model,raspberryPi4).
+computerRepository(model,raspberryPi5).
+computerRepository(model,raspberryPi5).
+computerRepository(model,pc).
+```
+* There are two kinds of Operating Systems in the repository.
+``` prolog
+softwareRepository(model,raspberryPiOS).
+softwareRepository(model,fedoraLinux).
+```
+* There are multiple image processing software including [Yolo](https://docs.ultralytics.com/models/yolov10/) and [OpenCV](https://github.com/opencv/opencv).
+```prolog
+softwareRepository(model,yolov8).
+softwareRepository(model,yolov10).
+softwareRepository(model,openCV).
+dependsOnSpecificSoftware(yolov8,fedoraLinux).
+dependsOnSpecificSoftware(yolov10,fedoraLinux).
+dependsOnSpecificSoftware(openCV,fedoraLinux).
+```
+* ```myHome``` is the CPS system of the intelligent house.
+```prolog
+desings(model,myHome).
+```
+* Everything is controlled by a central pc computer called server.
+```prolog
+computers(myHome, server).
+computerType(server,pc).
+extraHardware(server,nvidiaCard).
+VideoCard(nvidiaCard).
+extraHardware(server, fireAlarm).
+FireAlarm(fireAlarm).
+installedSoftwares(server,imageProcessing).
+softwareType(imageProcessing,yolov8).
+installedSoftwares(server,serverOS).
+softwareType(serverOS,fedoraLinux).
+```
+A visualization of the smart-home environment is illustrated below.
+![Graph illustration of the smart home system.](https://github.com/ftsrg-edu/ase-labs/blob/master/materials/hw-simple-instance.png)
 
 # Background materials
 - Moodle, Graph-Based Modeling Lecture
