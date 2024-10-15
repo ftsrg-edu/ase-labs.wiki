@@ -29,8 +29,9 @@ default !CPSModel(*).
 ...
 default !softwareRepository(*,*).
 ```
-* The third part consists of the specification of an example instance model of a smart home.
+* The third part consists of the specification of an example instance model of a smart home a more detailed description is a.
 
+# Annex 1: description of the instance model
 The smart home specification used in the running example introduces several concepts and relations:
 * First, it introduces a repository of possible computers that can be used. There are multiple versions of [Raspbery Pi](https://en.wikipedia.org/wiki/Raspberry_Pi) computers, and a PC describes a generic desktop computer.
 ```prolog
