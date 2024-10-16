@@ -178,6 +178,23 @@ softwareType(temperatureOS,raspberryPiOS).
 * There should be no errors, and the visualization should look like this:
 ![Graph illustration third stage](https://github.com/ftsrg-edu/ase-labs/blob/master/materials/hw-1-stage3.png)
 
+
+## Stage 4. Hardware configuration.
+* Next, we can define the special hardware that our CPS modeling environment needs.
+> A **Hardware** describes an extra equipment for computers (like sensors, controllers or special video cards). There can be **Sensor** and **Controller** hardware, among others. For example a **Camera**, **Thermometer**, and **SmokeDetector** is a sensor, while **HeatController**, **LightController**,  and **FireAlarm** is a controller.
+> A **VideoCard** is a special kind of hardware, which is neither sensor or controller.
+
+* Those special equipment can be added to the model.
+> Each computer instance may contain some extra hardware (**extraHardware**), but not more than 3.
+
+
+
+## Stage 5. Communication architecture.
+* Finally, we can define the communication network between the computers.
+> Each computer can communicate with others. Communication must be mutual.
+
+* At that stage, we will add 
+
 # Annex 1: List of types and relations.
 # Annex 2: Description of the instance model.
 The smart home specification used in the running example introduces several concepts and relations:
