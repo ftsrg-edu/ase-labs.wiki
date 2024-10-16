@@ -264,7 +264,45 @@ directAlarmConnetion(smokeDetector,fireAlarm).
 * At that stage, the visualization looks like this:
 ![Graph illustration of the smart home system.](https://github.com/ftsrg-edu/ase-labs/blob/master/materials/hw-1-stage5.png)
 
+
+# Stage 6. Additional Hardware
+* Please, extend the the metamodel with at least 3 extra hardware type, and 2 extra relations.
+* Make sure that you do not change the other parts of the metamodel, so the original instance model is still conform to it.
+
 # Annex 1: List of types and relations.
+In this homework, please use the following names of the concepts so the tests can check the correctness of your solution.
+
+**Camera
+communicatesWith
+ComputerInstance
+computerRepository
+computers
+ComputerType
+computerType
+Controller
+CPS
+CPSModel
+dependsOnSpecificSoftware
+designs
+directAlarmConnetion
+directSensorConnection
+extraHardware
+FireAlarm
+Hardware
+HeatController
+installedSoftwares
+LightController
+Sensor
+SmokeDetector
+SoftwareInstance
+softwareRepository
+SoftwareType
+softwareType
+Thermometer
+VideoCard**
+
+
+
 # Annex 2: Description of the instance model.
 The smart home specification used in the running example introduces several concepts and relations:
 * First, it introduces a repository of possible computers that can be used. There are multiple versions of [Raspbery Pi](https://en.wikipedia.org/wiki/Raspberry_Pi) computers, and a PC describes a generic desktop computer.
