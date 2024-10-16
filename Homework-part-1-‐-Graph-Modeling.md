@@ -32,10 +32,19 @@ default !softwareRepository(*,*).
 * The third part consists of the specification of an example instance model of a smart home a more detailed description is available [here in Annex 1](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-part-1#annex-1-description-of-the-instance-model).
 
 # Tasks
-During this task, our goal is to create a metamodel for the smart home modeling environment.
+During this task, our goal is to create a metamodel for the smart home modeling environment. As an input, we will get a specification and an example instance model.
+> The specification will look like this.
+```prolog
+% And the example instance model specification will look like this.
+CPSModel(model).
+```
 
 ## Task 1. Simple metamodeling: Sensors and Controllers
-* First, we will create a simple part of the metamodel related to the ```Hardware```s.
+* At this stage we will have a step-by-step instructions for the homework. Later stages will be more creative.
+* First, we will create the metamodel related Software and Hardware repositories. For this part, our specification is the following:
+The class CPS 
+The **CPSModel** may contain multiple different software types organized in a
+       software repository.
 *
 
 # Annex 1: description of the instance model
