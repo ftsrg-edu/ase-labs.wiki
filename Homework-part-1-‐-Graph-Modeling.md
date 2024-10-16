@@ -89,7 +89,56 @@ softwareRepository(model,openHAB).
 * Moreover, we can define cyber-physical system design as a collection computers.
 > The CPSModel may consists of multiple different CPS **designs**. A **CPS** describes a configuration of **computers** (which are computer instances).
 
+* At the current stage, we can define the CPS model of our smart home design with the following code:
 
+```prolog
+% Stage 2.
+
+% Close world assumption 2.
+!exists(ComputerType::new).
+!exists(ComputerInstance::new).
+default !computerType(*,*).
+
+/**
+    There are multiple versions of raspberry computers.
+    The PC describes a generic desktop computer; no details are
+    added at the current stage.
+*/
+computerRepository(model,raspberryPi3).
+computerRepository(model,raspberryPi4).
+computerRepository(model,raspberryPi5).
+computerRepository(model,raspberryPi5).
+computerRepository(model,pc).
+
+/**
+    myHome is the CPS system of the intelligent house
+*/
+designs(model,myHome).
+
+/**
+    Everything is controlled by a central pc computer called server.
+*/
+computers(myHome, server).
+computerType(server,pc).
+
+/**
+    There are two computers with cameras and light controllers.
+*/
+computers(myHome, cam1Computer).
+computerType(cam1Computer,raspberryPi5).
+computers(myHome, cam2Computer).
+computerType(cam2Computer,raspberryPi5).
+
+/**
+    There is a temperature controller responsible for heating.
+*/
+computers(myHome, temperatureController).
+computerType(temperatureController,raspberryPi5).
+```
+* At the current stage, there should be no errors, and the visualisation should look like this:
+![Graph illustration second stage](https://github.com/ftsrg-edu/ase-labs/blob/master/materials/hw-1-stage2.png)
+
+* If there are additional dashed edges, it denotes that the containment references might be missing.
 
 # Annex 1: List of types and relations.
 
