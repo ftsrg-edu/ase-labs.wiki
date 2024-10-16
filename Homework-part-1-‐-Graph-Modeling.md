@@ -135,93 +135,60 @@ computerType(cam2Computer,raspberryPi5).
 computers(myHome, temperatureController).
 computerType(temperatureController,raspberryPi5).
 ```
-* At the current stage, there should be no errors, and the visualisation should look like this:
+* At the current stage, there should be no errors, and the visualization should look like this:
 ![Graph illustration second stage](https://github.com/ftsrg-edu/ase-labs/blob/master/materials/hw-1-stage2.png)
 
 * If there are additional dashed edges, it denotes that the containment references might be missing.
 
-# Annex 1: List of types and relations.
+## Task 3. Software configuration
+
+* Let us specify the software installation in each computer.
+> A software instance (**SoftwareInstance**) denotes the copy of software type (**SoftwareType**) installed on a computer. Each software instance may have different configurations and licenses. The **softwareType** relation connects the instances with the types.
+> Each computer may have some installed software instances (**installedSoftwares**).
 
 
-# Annex 2: description of the instance model.
-The smart home specification used in the running example introduces several concepts and relations:
-* First, it introduces a repository of possible computers that can be used. There are multiple versions of [Raspbery Pi](https://en.wikipedia.org/wiki/Raspberry_Pi) computers, and a PC describes a generic desktop computer.
+
+* At the current stage, we can enable the modeling of the software configuration of the smart home configuration.
+
 ```prolog
-computerRepository(model,raspberryPi3).
-computerRepository(model,raspberryPi4).
-computerRepository(model,raspberryPi5).
-computerRepository(model,raspberryPi5).
-computerRepository(model,pc).
-```
-* There are two kinds of Operating Systems in the repository.
-``` prolog
-softwareRepository(model,raspberryPiOS).
-softwareRepository(model,fedoraLinux).
-```
-* There are multiple image processing software including [Yolo](https://docs.ultralytics.com/models/yolov10/) and [OpenCV](https://github.com/opencv/opencv).
-```prolog
-softwareRepository(model,yolov8).
-softwareRepository(model,yolov10).
-softwareRepository(model,openCV).
-dependsOnSpecificSoftware(yolov8,fedoraLinux).
-dependsOnSpecificSoftware(yolov10,fedoraLinux).
-dependsOnSpecificSoftware(openCV,fedoraLinux).
-```
-* ```myHome``` is the CPS system of the intelligent house.
-```prolog
-desings(model,myHome).
-```
-* Everything is controlled by a central pc computer called server.
-```prolog
-computers(myHome, server).
-computerType(server,pc).
-extraHardware(server,nvidiaCard).
-VideoCard(nvidiaCard).
-extraHardware(server, fireAlarm).
-FireAlarm(fireAlarm).
+% Stage 3.
+
+% Close world assumption 3.
+!exists(SoftwareInstance::new).
+default !softwareType(*,*).
+default !installedSoftwares(*,*).
+
+% Instance model 3.
+
 installedSoftwares(server,imageProcessing).
 softwareType(imageProcessing,yolov8).
 installedSoftwares(server,serverOS).
 softwareType(serverOS,fedoraLinux).
-```
-* There are two computers with cameras and light controllers.
-```prolog
-computers(myHome, cam1Computer).
-computerType(cam1Computer,raspberryPi5).
+
 installedSoftwares(cam1Computer, cam1OS).
 softwareType(cam1OS,raspberryPiOS).
-extraHardware(cam1Computer,camera1).
-extraHardware(cam1Computer,light1).
-Camera(camera1).
-LightController(light1).
-extraHardware(cam1Computer,thermometer1).
-Thermometer(thermometer1).
-```
-* There is a temperature controller responsible for heating.
-```prolog
-computers(myHome, temperatureController).
-computerType(temperatureController,raspberryPi5).
+
+installedSoftwares(cam2Computer, cam2OS).
+softwareType(cam2OS,raspberryPiOS).
+
 installedSoftwares(temperatureController, temperatureOS).
 softwareType(temperatureOS,raspberryPiOS).
-extraHardware(temperatureController,heatController).
-HeatController(heatController).
-extraHardware(temperatureController,smokeDetector).
-SmokeDetector(smokeDetector).
 ```
+
+* There should be no errors, and the visualization should look like this:
+![Graph illustration third stage](https://github.com/ftsrg-edu/ase-labs/blob/master/materials/hw-1-stage3.png)
+
+# Annex 1: List of types and relations.
+# Annex 2: Description of the instance model.
+The smart home specification used in the running example introduces several concepts and relations:
+* First, it introduces a repository of possible computers that can be used. There are multiple versions of [Raspbery Pi](https://en.wikipedia.org/wiki/Raspberry_Pi) computers, and a PC describes a generic desktop computer.
+* There are multiple image processing software including [Yolo](https://docs.ultralytics.com/models/yolov10/) and [OpenCV](https://github.com/opencv/opencv).
+* ```myHome``` is the CPS system of the intelligent house.
+* Everything is controlled by a central pc computer called server.
+* There are two computers with cameras and light controllers.
+* There is a temperature controller responsible for heating.
 * In the network, every computer communicates with the server.
-```prolog
-communicatesWith(server, cam1Computer).
-communicatesWith(cam1Computer, server).
-communicatesWith(server, cam2Computer).
-communicatesWith(cam2Computer, server).
-communicatesWith(server, temperatureController).
-communicatesWith(temperatureController, server).
-```
 * Additionally, there is a direct link between the alarm and the smoke detector.
-```prolog
-directSensorConnection(fireAlarm,smokeDetector).
-directAlarmConnetion(smokeDetector,fireAlarm).
-```
 
 A visualization of the smart-home environment is illustrated below.
 ![Graph illustration of the smart home system.](https://github.com/ftsrg-edu/ase-labs/blob/master/materials/hw-simple-instance.png)
