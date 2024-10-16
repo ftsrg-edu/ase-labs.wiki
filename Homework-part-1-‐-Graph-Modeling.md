@@ -83,6 +83,14 @@ softwareRepository(model,openHAB).
 ![Graph illustration first stage](https://github.com/ftsrg-edu/ase-labs/blob/master/materials/hw-1-stage1.png)
 
 
+## Task 2. Hardware configuration
+* At that stage, we will add computers to the specification:
+> The CPSModel may contain multiple different computer types in the form of a computer repository (**computerRepository**). A computer type (**ComputerType**) describes a computer (hardware) in the market. Each hardware can have multiple instances. A computer instance (**ComputerInstance**) dentoes the copy of a hardware. Each instance can be configured in a different way. The **computerType** relation connects the instances with the types.
+* Moreover, we can define cyber-physical system design as a collection computers.
+> The CPSModel may consists of multiple different CPS **designs**. A **CPS** describes a configuration of **computers** (which are computer instances).
+
+
+
 # Annex 1: List of types and relations.
 
 
