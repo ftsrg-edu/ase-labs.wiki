@@ -265,7 +265,7 @@ directAlarmConnetion(smokeDetector,fireAlarm).
 ![Graph illustration of the smart home system.](https://github.com/ftsrg-edu/ase-labs/blob/master/materials/hw-1-stage5.png)
 
 
-# Stage 6. Additional Hardware
+## Stage 6. Additional Hardware
 * Please, extend the the metamodel with at least 3 extra hardware type, and 2 extra relations.
 * Make sure that you do not change the other parts of the metamodel, so the original instance model is still conform to it.
 
