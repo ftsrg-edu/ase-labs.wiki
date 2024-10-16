@@ -18,18 +18,9 @@ For the development of the metamodel, we will use the [Refinery](https://refiner
 * We need to develop a metamodel, which is available in the file **cps.problem**. Please, change this file only. For the development, we can use the online editor of the tool available at [▷Refinery](https://refinery.services/), or [run a server for yourself](https://refinery.tools/learn/docker/) (not necessary). **Please, submit a syntactically correct solution!**
 * We need to run the tests to see if we are progressing well. (The tests will be executed during the scoring of the task as well.)
 
-The initial version of the **cps.problem** partitioned into three parts:
-* The first part contains the empty declaration of the metamodel it uses empty class declarations (e.g., ```class SoftwareType.```) to declare the node types, and empty predicate declarations (e.g., ```pred desings(node x, node y).```) to introduce the edge types. **During the homework we need to change this part.** However, all other parts rely upon the node and edge labels introduced here, so **please, do not change the names!**
-* The second part introduces is introduced with the following message in line 122: **```% % Please do not modify anything below this line. Do not delete this line!```**. After this, the problem specifies that we are using close-world semantics:
-```prolog
-% % Close world assumption.
-!exists(CPSModel::new).
-...
-default !CPSModel(*).
-...
-default !softwareRepository(*,*).
-```
-* The third part consists of the specification of an example instance model of a smart home a more detailed description is available [here in Annex 1](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-part-1#annex-1-description-of-the-instance-model).
+The initial version of the **cps.problem** partitioned into two parts:
+* The first part contains the empty declaration of the metamodel. Currently, this part is empty **During the homework we need to change this part.** However, all other parts rely upon the node and edge labels introduced here, so **please, do not change the names!**
+* The second part is introduced with the following message: **```% % Please do not modify anything below this line. Do not delete this line!```**. After this, the problem file specifies the close world assumptions and an example instance model of a smart home. At every stage, we can check our progress by adding back the close world and instance model specifications to the modeling environment. The full specification of the smart home model is available [here in Annex 2](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-part-1#annex-1-description-of-the-instance-model).
 
 # Tasks
 During this task, our goal is to create a metamodel for the smart home modeling environment. As an input, we will get a specification and an example instance model.
@@ -46,7 +37,7 @@ CPSModel(model).
 > The CPSModel may contain multiple different software types (**SoftwareType**) organized in a software repository (**softwareRepository**).
 > A software type (**SoftwareType**) describes a software in the market. Each software might be purchased and installed multiple times: those are called software instances.
 > Each software type may depend on multiple other softwares, which can be denoted by the **dependsOnSpecificSoftware** reference.
-
+* For each stage, we need to use the signature highlighted in the specification. In this example, we used **CPSModel** and **SoftwareType** as unary predicates, and **softwareRepository** and **dependsOnSpecificSoftware** as binary predicates. If we miss to use those predicates, the test framework will identify that as an error. The full list of the signature is listed in Annex 1.
 * For the first task, we will give a reference solution, which may look like this:
 ```java
 class CPSModel {
