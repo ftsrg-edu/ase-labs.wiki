@@ -40,14 +40,62 @@ CPSModel(model).
 ```
 
 ## Task 1. Simple metamodeling: Sensors and Controllers
-* At this stage we will have a step-by-step instructions for the homework. Later stages will be more creative.
+* At the first stage we will have a step-by-step instructions for the homework. Later stages will be more creative.
 * First, we will create the metamodel related Software and Hardware repositories. For this part, our specification is the following:
-The class CPS 
-The **CPSModel** may contain multiple different software types organized in a
-       software repository.
-*
+> Each model consists of a single **CPSModel**, which will be the root element of the containment hierarchy of all objects in the document.
+> The CPSModel may contain multiple different software types (**SoftwareType**) organized in a software repository (**softwareRepository**).
+> A software type (**SoftwareType**) describes a software in the market. Each software might be purchased and installed multiple times: those are called software instances.
+> Each software type may depend on multiple other softwares, which can be denoted by the **dependsOnSpecificSoftware** reference.
 
-# Annex 1: description of the instance model
+* For the first task, we will give a reference solution, which may look like this:
+```java
+class CPSModel {
+    contains SoftwareType[] softwareRepository
+}
+class SoftwareType {
+    SoftwareType[] dependsOnSpecificSoftware
+}
+```
+* At the current stage, we can try to add the first part of the instance model to the end of the document (either by removing the commment or inserting the following code):
+```prolog
+% Stage 1.
+
+% Close world assumption 1.
+!exists(CPSModel::new).
+!exists(SoftwareType::new).
+default !softwareRepository(*,*).
+default !dependsOnSpecificSoftware(*,*).
+
+% Instance model 1.
+CPSModel(model).
+/**
+    There are two kinds of Operating Systems in the repository.
+*/
+softwareRepository(model,raspberryPiOS).
+softwareRepository(model,fedoraLinux).
+/**
+    There are multiple image processing softwares.
+*/
+softwareRepository(model,yolov8).
+softwareRepository(model,yolov10).
+softwareRepository(model,openCV).
+dependsOnSpecificSoftware(yolov8,fedoraLinux).
+dependsOnSpecificSoftware(yolov10,fedoraLinux).
+dependsOnSpecificSoftware(openCV,fedoraLinux).
+/**
+    There os a java-based control panel system, that works everywhere.
+*/
+softwareRepository(model,openHAB).
+```
+* At the current stage, there should not be any syntactic or semantic error in the model.
+* If everything goes well, the visualization should show the following graph:
+![Graph illustration first stage](https://github.com/ftsrg-edu/ase-labs/blob/master/materials/hw-1-stage1.png)
+
+
+# Annex 1: List of types and relations.
+
+
+# Annex 2: description of the instance model.
 The smart home specification used in the running example introduces several concepts and relations:
 * First, it introduces a repository of possible computers that can be used. There are multiple versions of [Raspbery Pi](https://en.wikipedia.org/wiki/Raspberry_Pi) computers, and a PC describes a generic desktop computer.
 ```prolog
