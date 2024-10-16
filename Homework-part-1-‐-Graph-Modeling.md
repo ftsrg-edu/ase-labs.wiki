@@ -39,7 +39,7 @@ During this task, our goal is to create a metamodel for the smart home modeling 
 CPSModel(model).
 ```
 
-## Task 1. Simple metamodeling: Sensors and Controllers
+## Task 1. Simple metamodeling: Software repository
 * At the first stage we will have a step-by-step instructions for the homework. Later stages will be more creative.
 * First, we will create the metamodel related Software and Hardware repositories. For this part, our specification is the following:
 > Each model consists of a single **CPSModel**, which will be the root element of the containment hierarchy of all objects in the document.
