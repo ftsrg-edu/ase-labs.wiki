@@ -185,7 +185,7 @@ softwareType(temperatureOS,raspberryPiOS).
 * Those special equipment can be added to the model.
 > Each computer instance may contain some extra hardware (**extraHardware**), but not more than 3.
 
-* At that stage, the following hardware configuration should compile:
+* At that stage we can assign the different hardware to the computers. The following hardware configuration should compile:
 ```prolog
 % Stage 4.
 
@@ -226,7 +226,8 @@ HeatController(heatController).
 extraHardware(temperatureController,smokeDetector).
 SmokeDetector(smokeDetector).
 ```
-
+* Then, the visualization should look like this:
+![Graph illustration third stage](https://github.com/ftsrg-edu/ase-labs/blob/master/materials/hw-1-stage4.png)
 
 ## Stage 5. Communication architecture.
 * Finally, we can define the communication network between the computers.
