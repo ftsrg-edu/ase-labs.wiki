@@ -146,8 +146,6 @@ computerType(temperatureController,raspberryPi5).
 > A software instance (**SoftwareInstance**) denotes the copy of software type (**SoftwareType**) installed on a computer. Each software instance may have different configurations and licenses. The **softwareType** relation connects the instances with the types.
 > Each computer may have some installed software instances (**installedSoftwares**).
 
-
-
 * At the current stage, we can enable the modeling of the software configuration of the smart home configuration.
 
 ```prolog
@@ -187,6 +185,47 @@ softwareType(temperatureOS,raspberryPiOS).
 * Those special equipment can be added to the model.
 > Each computer instance may contain some extra hardware (**extraHardware**), but not more than 3.
 
+* At that stage, the following hardware configuration should compile:
+```prolog
+% Stage 4.
+
+% Close world assumption 4.
+!exists(Camera::new).
+!exists(Thermometer::new).
+!exists(SmokeDetector::new).
+!exists(HeatController::new).
+!exists(LightController::new).
+!exists(FireAlarm::new).
+!exists(VideoCard::new).
+
+default !extraHardware(*,*).
+
+% Instance model 4.
+
+extraHardware(server,nvidiaCard).
+VideoCard(nvidiaCard).
+extraHardware(server, fireAlarm).
+FireAlarm(fireAlarm).
+
+extraHardware(cam1Computer,camera1).
+Camera(camera1).
+extraHardware(cam1Computer,light1).
+LightController(light1).
+extraHardware(cam1Computer,thermometer1).
+Thermometer(thermometer1).
+
+extraHardware(cam2Computer,camera2).
+Camera(camera2).
+extraHardware(cam2Computer,light2).
+LightController(light2).
+extraHardware(cam2Computer,thermometer2).
+Thermometer(thermometer2).
+
+extraHardware(temperatureController,heatController).
+HeatController(heatController).
+extraHardware(temperatureController,smokeDetector).
+SmokeDetector(smokeDetector).
+```
 
 
 ## Stage 5. Communication architecture.
