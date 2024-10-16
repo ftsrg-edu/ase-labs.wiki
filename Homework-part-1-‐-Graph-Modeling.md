@@ -232,7 +232,7 @@ SmokeDetector(smokeDetector).
 ## Stage 5. Communication architecture.
 * Finally, we can define the communication network between the computers.
 > Each computer can communicate with others. Communication must be mutual.
-> A specialty of the **FireAlarm** is that it has a direct connection to at least a single SmokeDetector via a *directSensorConnection*. Similarly, a **SmokeDetector** is connected back to the **FireAlarm** via the **directAlarmConnetion** reference. In each case, 
+> A specialty of the **FireAlarm** is that it has a direct connection to at least a single SmokeDetector via a *directSensorConnection*. Similarly, a **SmokeDetector** is connected back to the **FireAlarm** via the **directAlarmConnetion** reference. In each case, there must be at least a single connection.
 
 * At that stage, we can add the connections.
 ```prolog
