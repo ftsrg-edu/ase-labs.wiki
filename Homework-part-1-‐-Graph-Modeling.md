@@ -232,8 +232,37 @@ SmokeDetector(smokeDetector).
 ## Stage 5. Communication architecture.
 * Finally, we can define the communication network between the computers.
 > Each computer can communicate with others. Communication must be mutual.
+> A specialty of the **FireAlarm** is that it has a direct connection to at least a single SmokeDetector via a *directSensorConnection*. Similarly, a **SmokeDetector** is connected back to the **FireAlarm** via the **directAlarmConnetion** reference. In each case, 
 
-* At that stage, we will add 
+* At that stage, we can add the connections.
+```prolog
+% Stage 5.
+
+% Close world assumption 5.
+default !directSensorConnection(*,*).
+default !directAlarmConnetion(*,*).
+default !communicatesWith(*,*).
+
+% Instance model 5.
+/**
+    In the network, every computer communicates with the server.
+*/
+communicatesWith(server, cam1Computer).
+communicatesWith(cam1Computer, server).
+communicatesWith(server, cam2Computer).
+communicatesWith(cam2Computer, server).
+communicatesWith(server, temperatureController).
+communicatesWith(temperatureController, server).
+
+/**
+    Additionally, there is a direct link between the alarm
+    and the smoke detector.
+*/
+directSensorConnection(fireAlarm,smokeDetector).
+directAlarmConnetion(smokeDetector,fireAlarm).
+```
+* At that stage, the visualization looks like this:
+![Graph illustration of the smart home system.](https://github.com/ftsrg-edu/ase-labs/blob/master/materials/hw-1-stage5.png)
 
 # Annex 1: List of types and relations.
 # Annex 2: Description of the instance model.
