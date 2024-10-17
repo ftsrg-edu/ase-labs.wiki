@@ -1,5 +1,3 @@
-_The page is under construction_
-
 # Overview
 
 The goal of this homework is to get familiarized with graph-based modeling and metamodeling. In this task we will provide a modeling environment for complex [Cyber–physical system](https://en.wikipedia.org/wiki/Cyber%E2%80%93physical_system), which enable us to model
