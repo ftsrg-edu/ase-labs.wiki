@@ -232,7 +232,7 @@ SmokeDetector(smokeDetector).
 ## Stage 5. Communication architecture.
 * Finally, we can define the communication network between the computers.
 > Each computer can communicate with others. Communication must be mutual.
-> A specialty of the **FireAlarm** is that it has a direct connection to at least a single SmokeDetector via a *directSensorConnection*. Similarly, a **SmokeDetector** is connected back to the **FireAlarm** via the **directAlarmConnetion** reference. In each case, there must be at least a single connection.
+> A specialty of the **FireAlarm** is that it has a direct connection to at least a single SmokeDetector via a *directSensorConnection*. Similarly, a **SmokeDetector** is connected back to the **FireAlarm** via the **directAlarmConnection** reference. In each case, there must be at least a single connection.
 
 * At that stage, we can add the connections.
 ```prolog
@@ -240,7 +240,7 @@ SmokeDetector(smokeDetector).
 
 % Close world assumption 5.
 default !directSensorConnection(*,*).
-default !directAlarmConnetion(*,*).
+default !directAlarmConnection(*,*).
 default !communicatesWith(*,*).
 
 % Instance model 5.
@@ -259,7 +259,7 @@ communicatesWith(temperatureController, server).
     and the smoke detector.
 */
 directSensorConnection(fireAlarm,smokeDetector).
-directAlarmConnetion(smokeDetector,fireAlarm).
+directAlarmConnection(smokeDetector,fireAlarm).
 ```
 * At that stage, the visualization looks like this:
 ![Graph illustration of the smart home system.](https://github.com/ftsrg-edu/ase-labs/blob/master/materials/hw-1-stage5.png)
@@ -284,7 +284,7 @@ CPS
 CPSModel
 dependsOnSpecificSoftware
 designs
-directAlarmConnetion
+directAlarmConnection
 directSensorConnection
 extraHardware
 FireAlarm
