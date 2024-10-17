@@ -14,9 +14,11 @@ In the homework, we will use the control system of a [smart home](https://en.wik
 * We are implementing the system with 3 small computers and a PC operating as a server.
 
 # Development environment
-For the development of the metamodel, we will use the [Refinery](https://refinery.tools/) graph generator framework. During this task, we need to do two things:
-* We need to develop a metamodel, which is available in the file **cps.problem**. Please, change this file only. For the development, we can use the online editor of the tool available at [▷Refinery](https://refinery.services/), or [run a server for yourself](https://refinery.tools/learn/docker/) (not necessary). **Please, submit a syntactically correct solution!**
-* We need to run the tests to see if we are progressing well. (The tests will be executed during the scoring of the task as well.)
+For the development of the metamodel, we will use the [Refinery](https://refinery.tools/) graph generator framework.
+The initial project is available here: https://github.com/ftsrg-edu/ase-labs/tree/hw1 .
+During this task, we need to do two things:
+* We need to develop a metamodel, which is available in the file **hw1.problem** (available [here](https://github.com/ftsrg-edu/ase-labs/blob/hw1/src/main/resources/hw1.problem)). Please, change this file only. For the development, we can use the online editor of the tool available at [▷Refinery](https://refinery.services/), or [run a server for yourself](https://refinery.tools/learn/docker/) (not necessary). **Please, submit a syntactically correct solution!**
+* We need to run the tests to see if we are progressing well. The tests are available [here](https://github.com/ftsrg-edu/ase-labs/tree/hw1/src/test/java/ase/hw1/tests). (The tests will be executed during the scoring of the task as well.)
 
 The initial version of the **cps.problem** partitioned into two parts:
 * The first part contains the empty declaration of the metamodel. Currently, this part is empty **During the homework we need to change this part.** However, all other parts rely upon the node and edge labels introduced here, so **please, do not change the names!**
