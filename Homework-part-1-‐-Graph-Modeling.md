@@ -20,7 +20,7 @@ During this task, we need to do two things:
 
 The initial version of the **cps.problem** partitioned into two parts:
 * The first part contains the empty declaration of the metamodel. Currently, this part is empty **During the homework, we need to change this part.** However, all other parts rely upon the node and edge labels introduced here, so **please do not change the names!**
-* The second part is introduced with the following message: **```% % Please do not modify anything below this line. Do not delete this line!```**. After this, the problem file specifies the closed-world assumptions and an example instance model of a smart home. At every stage, we can check our progress by adding back the closed-world and instance model specifications to the modeling environment. The full specification of the smart home model is available [here in Annex 2](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-part-1#annex-1-description-of-the-instance-model).
+* The second part is introduced with the following message: **```% % Please do not modify anything below this line. Do not delete this line!```**. After this, the problem file specifies the closed-world assumptions and an example instance model of a smart home. At every stage, we can check our progress by adding back the closed-world and instance model specifications to the modeling environment. The full specification of the smart home model is available [here in Annex 2](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-part-1-%E2%80%90-Graph-Modeling#annex-2-description-of-the-instance-model).
 
 # Tasks
 During this task, our goal is to create a metamodel for the smart home modeling environment. As an input, we will get a specification and an example instance model.
