@@ -25,7 +25,7 @@ In this lab session, we will create a code generator capable of constructing a D
 Pull practice 6 materials. You don't need to push your changes in this lab since we are not focusing on CI/CD.
 
 ```
-git pull https://github.com/ftsrg-edu/ase-labs.git
+git clone https://github.com/ftsrg-edu/ase-labs.git
 git switch practice-6
 ```
 
