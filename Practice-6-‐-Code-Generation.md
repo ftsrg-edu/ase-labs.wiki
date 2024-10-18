@@ -26,6 +26,7 @@ Pull practice 6 materials. You don't need to push your changes in this lab since
 
 ```
 git clone https://github.com/ftsrg-edu/ase-labs.git
+cd ase-labs
 git switch practice-6
 ```
 
