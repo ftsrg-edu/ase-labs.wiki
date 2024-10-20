@@ -14,6 +14,15 @@ In the homework, we will use the control system of a [smart home](https://en.wik
 # Development environment
 For the development of the metamodel, we will use the [Refinery](https://refinery.tools/) graph generator framework.
 The initial project is available here: https://github.com/ftsrg-edu/ase-labs/tree/hw1 .
+To start the homework, copy and paste the contents of the specified branch into your homework repository or clone your repository and execute the following commands inside it:
+
+```
+git remote add ase-labs https://github.com/ftsrg-edu/ase-labs.git
+git fetch ase-labs
+git switch hw1
+git push -u origin
+```
+
 During this task, we need to do two things:
 * We need to develop a metamodel, which is available in the file **hw1.problem** (available [here](https://github.com/ftsrg-edu/ase-labs/blob/hw1/src/main/resources/hw1.problem)). Please change this file only. For the development, we can use the online editor of the tool available at [▷Refinery](https://refinery.services/) or [run a server for yourself](https://refinery.tools/learn/docker/) (not necessary). **Please submit a syntactically correct solution!**
 * We need to run the tests to see if we are progressing well. The tests are available [here](https://github.com/ftsrg-edu/ase-labs/tree/hw1/src/test/java/ase/hw1/tests). (The tests will be executed during the scoring of the task as well.)
