@@ -18,14 +18,47 @@ The initial version of the **hw-2.langium** contains a minimal version of the ho
 During this task, we will create our modeling language for smart home environments.
 The initial version of the **hw-2.langium** should be able to parse a simple version of our models, like this:
 ```java
+
 repository {
-   // there will be a section for different softwares
+// there will be a section for different softwares
 }
 market {
-   // there will be a section for different computers
+// there will be a section for different computers
 }
-cps smarthome // This will be a simplified specification for our smart home 
+cps smarthome {
+    // This will be a simplified specification for our smart home 
+}
 ```
+
+## Task 1. Simple grammar: Computer specification.
+
+In this task, we will create a grammar for specifying different kind of computers in our network.
+Each computer is specified in the following way:
+
+* First, we start with the keyword **computer**.
+* Then we will continue with a name (like ```RaspBerr5M2G```).
+* Then we need to specify the performance of the processor with the ```processor``` keyword and the frequency in GHz (e.g., ```2.6 GHz```).
+* Optionally, we can specify the number of cores (like ```4 cores```).
+* Then we need to specify the memory of the computers with the ```memory``` keyword followed by the memory capacity defined in integer GB (e.g., ```2 GB```).
+* Each computer specification is closed by a semicolon (```;```).
+
+Each specification can contain an arbitrary number of computer specifications. Therefore, we should be able to parse the following document:
+
+```java
+repository {
+
+}
+market {
+    computer RaspBerr5M2G processor 2.4 GHz 4 cores memory 2 GB;
+    computer RaspBerr5M4G processor 2.4 GHz 4 cores memory 4 GB;
+    computer RaspBerr5M8G processor 2.4 GHz 4 cores memory 8 GB;
+    computer PersonalComputer processor 3.6 GHz memory 32 GB;
+}
+cps SmartHome {
+
+}
+```
+
 
 # Background materials
 * Moodle, Textual Modeling lecture
