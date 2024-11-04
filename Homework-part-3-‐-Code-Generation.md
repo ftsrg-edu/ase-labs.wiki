@@ -75,7 +75,7 @@ A Computer type is of the following form:
 
 First, create the class stump using the `name` value for the class name:
 
-```Jinja2
+```java
 package hu.bme.mit.ase.cps.types.computers;
 
 public class {{ name }} extends Computer {
@@ -89,7 +89,7 @@ public class {{ name }} extends Computer {
 
 Next, add the two overridden functions:
 
-```Jinja2
+```java
 package hu.bme.mit.ase.cps.types.computers;
 
 public class {{ name }} extends Computer {
@@ -113,7 +113,7 @@ public class {{ name }} extends Computer {
 
 And finally, add the last overridden function:
 
-```Jinja2
+```java
 package hu.bme.mit.ase.cps.types.computers;
 
 public class {{ name }} extends Computer {
