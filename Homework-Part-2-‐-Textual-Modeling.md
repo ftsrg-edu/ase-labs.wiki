@@ -5,7 +5,14 @@ The goal of this homework is to create our first textual modeling framework. In 
 # Development environment
 
 For the development of the grammar, we will use the [Langium ](https://langium.org/) framework. For the development, we can use the online editor as well ([available here](https://langium.org/playground/)).
-The initial project is available here: https://github.com/ftsrg-edu/ase-labs/tree/hw2-starter . To start the homework, copy the branch to your repository.
+The initial project is available here: https://github.com/ftsrg-edu/ase-labs/tree/hw2-starter . To start the homework, copy the branch to your repository or clone your repository and execute the following commands inside it:
+
+```
+git remote add ase-labs https://github.com/ftsrg-edu/ase-labs.git
+git fetch ase-labs
+git switch hw2-starter
+git push -u origin
+```
 
 During this task, we need to do two things:
 
