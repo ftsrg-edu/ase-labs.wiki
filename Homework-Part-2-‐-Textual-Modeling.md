@@ -25,7 +25,7 @@ repository {
 market {
 // there will be a section for different computers
 }
-cps smarthome {
+cps SmartHome {
     // This will be a simplified specification for our smart home 
 }
 ```
@@ -42,7 +42,7 @@ Each computer is specified in the following way:
 * Then we need to specify the memory of the computers with the ```memory``` keyword followed by the memory capacity defined in integer GB (e.g., ```2 GB```).
 * Each computer specification is closed by a semicolon (```;```).
 
-Each specification can contain an arbitrary number of computer specifications. Therefore, we should be able to parse the following document:
+Each specification can contain an arbitrary number of computers. Therefore, we should be able to parse the following document:
 
 ```java
 repository {
@@ -59,6 +59,105 @@ cps SmartHome {
 }
 ```
 
+# Task 2. Cross-references: software repository.
+
+Next, we will create the grammar for different software.
+
+* Each software start with the keyword ```software```.
+* Then comes the name of the software (like ```RaspberryOS```).
+* Then optionally we can specify a number of dependencies with the ```depends``` and ```on``` keywords, then referring to the name of the other software. For eample, ```depends on BasicSensorDriverPack RaspberryOS``` means that a software is depending on both ```BasicSensorDriverPack``` and ```RaspberryOS```. If we write ```depends on``` in a software, we need to specify at least a sinlge dependency.
+* Then optionally again, we can specify the memory requirements with the ```requires``` and ```memory``` keywords, followed by the memory requirement measurement in GB (like ```1 GB```).
+* We finish all specification with a semicolon (```;```).
+
+Each specification can contain an arbitrary number of software. Therefore, we should be able to parse the following document:
+
+```java
+repository {
+    software RaspberryOS requires memory 1 GB;
+    software BasicSensorDriverPack depends on RaspberryOS;
+    software RabbitMQApp depends on BasicSensorDriverPack RaspberryOS;
+    software FedoraWorkstation requires memory 4 GB;
+    software OpenControlPanel depends on FedoraWorkstation;
+}
+market {
+    computer RaspBerr5M2G processor 2.4 GHz 4 cores memory 2 GB;
+    computer RaspBerr5M4G processor 2.4 GHz 4 cores memory 4 GB;
+    computer RaspBerr5M8G processor 2.4 GHz 4 cores memory 8 GB;
+    computer PersonalComputer processor 3.6 GHz memory 32 GB;
+}
+cps SmartHome {
+    
+}
+```
+
+# Task 3. Complex control structures: CPS network.
+
+With the computer and software repository, we can specify our CPS:
+* Each cps starts with the keyword ```cps```.
+* Then a name.
+* Then a **network specification** inside curly brackets ```{ }```.
+
+The **network* is specified with **computers** and **connections** (in any order).
+
+A **computer** is specified in the following way:
+* First, we start with the keyword ```computer```.
+* Then we need to refer to a computer type previously specified in the ```repository``` section.
+* Then we need to name our computer.
+* Then we can list the content of the computer within curly brackets ```{ }```. In this grammar, we support two kinds of content (in any order)
+  * We can add instructions to install a hardware with the ```add``` keyword, which can be **"Thermometer"**, **"HeatController"**, **"SmokeDetector"**, or **"FireAlarm"** (like ```add Thermometer```).
+  * Amd we can add instructions to install a software from the **marketplace** with the ```install``` keyword (like ```install RaspberryOS```).
+
+Additionally, the network can contain **connections** which are specified with the ```-o)-``` operators between the name of two computers (like ```termometer1 -o)- heatController```). The order of the connection and computer specification is arbitrary.
+
+Therefore, we should be able to write documents in our language like this:
+```java
+repository {
+    software RaspberryOS requires memory 1 GB;
+    software BasicSensorDriverPack depends on RaspberryOS;
+    software RabbitMQApp depends on BasicSensorDriverPack RaspberryOS;
+    software FedoraWorkstation requires memory 4 GB;
+    software OpenControlPanel depends on FedoraWorkstation;
+}
+market {
+    computer RaspBerr5M2G processor 2.4 GHz 4 cores memory 2 GB;
+    computer RaspBerr5M4G processor 2.4 GHz 4 cores memory 4 GB;
+    computer RaspBerr5M8G processor 2.4 GHz 4 cores memory 8 GB;
+    computer PersonalComputer processor 3.6 GHz memory 32 GB;
+}
+cps SmartHome {
+    computer RaspBerr5M2G termometer1 {
+        add Thermometer
+        install RaspberryOS
+        install BasicSensorDriverPack
+    }
+    computer RaspBerr5M2G termometer2 {
+        add Thermometer
+        install RaspberryOS
+        install BasicSensorDriverPack
+    }
+    computer RaspBerr5M2G heatController {
+        install RaspberryOS
+        install BasicSensorDriverPack
+        add HeatController
+    }
+    
+    termometer1 -o)- heatController
+    termometer2 -o)- heatController
+
+    computer RaspBerr5M2G smokeDetector {
+        add SmokeDetector
+        add FireAlarm
+        install RaspberryOS
+        install BasicSensorDriverPack
+    }
+
+    smokeDetector -o)- smokeDetector
+}
+```
+
+## Task 4. Creative task.
+
+Please extend the grammar with at least 2 extra keywords! The grammar should accept all of the previous documents!
 
 # Background materials
 * Moodle, Textual Modeling lecture
