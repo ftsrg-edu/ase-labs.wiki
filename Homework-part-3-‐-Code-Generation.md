@@ -218,12 +218,12 @@ A Deployment is of the following form:
 * The class must extend the `Deployment` class.
 * The class must override the `String getName()` function, and return the `name` value of the given deployment.
 * The class must override the `void deployComputers(CPS system)` function.
-  * call `system.deployComputer()` on each specified computers
-  * install each requested software on the specific computers using `system.installSoftware(computer, softwareName)`
-  * connect the specified computers to each other using `system.connectComputers(computer1, computer2)`
+  * deploy each specified computer using the appropriate function of the CPS class.
+  * install each requested software on the specific computers using the appropriate function of the CPS class.
+  * connect the specified computers to each other using the appropriate function of the CPS class.
 * The class must override the `boolean checkDeployment(CPS system)` function.
-  * check the reachability between two computers using the `system.checkReachability(computer1, computer2)` function
-  * the function must return false if the computers had not been connected previously (in deployComputers(CPS system))
+  * check the reachability between each connected computers using the appropriate function of the CPS class.
+  * the function must return true if and only if all connected computers pass the reachability check.
 
 # Background materials
 - Moodle, Code generation lecture
