@@ -11,6 +11,11 @@ In the lab session, we will use the same running example as in the previous ones
 
 In this lab session, we will measure the performance of the java implementation of this algorithm using tools.
 
+For this lab session, we will use two tools:
+
+* For macro-benchmarks, we will use VisualVM, which is available at https://visualvm.github.io/download.html
+* For micro-benchmarks, we will use JMH, which we will download via Gradle.
+
 # Tasks
 # Task 0 - Preparations
 
