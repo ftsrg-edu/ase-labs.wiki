@@ -299,6 +299,8 @@ The plugin will be output to `target/sonar-ase-plugin-1.0-SNAPSHOT.jar` in the p
     ```
 9. After SonarQube finishes processing, you may see the new issues appearing in the Sonar web interface. Are they reported in the places where you have expected?
 
+[![Screenshot of SonarQube with the custom rule matches](./sonar_screenshot.png)](./sonar_screenshot.png)
+
 ---
 
 The final result of this practice session is available at: https://github.com/ftsrg-edu/ase-labs/tree/practice-10-end
