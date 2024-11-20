@@ -13,7 +13,7 @@ Scatterplots to uncover relationships between key variables (e.g., energy consum
 Heatmaps to visualize correlations between continuous variables in the dataset.
 5. **Insights**: Using the visualizations and correlations identified to understand trends, patterns, and potential relationships within the data.
 
-# Dataset
+# Dataset and environment
 
 **The dataset contains the following features**:
 
