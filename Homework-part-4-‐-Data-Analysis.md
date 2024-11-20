@@ -38,7 +38,7 @@ Heatmaps to visualize correlations between continuous variables in the dataset.
 **You can access the homework notebook here:** https://colab.research.google.com/drive/1mnoRCkiEDfYvQubrLrqrEbVWSmzJsSaT?usp=sharing 
 
 **Preparation:**
-Make a personal copy (`File -> Save a copy in Drive`) of the Colab Notebook provided and work on the tasks within your copy. Rename the file to include your team name.
+Make a personal copy (`File -> Save a copy in Drive`) of the Colab Notebook provided and work on the tasks within your copy. Rename the file to include your team name. Share the notebook with your teammates so you can work together (in the top right corner, click `Share` and either add people with their email addresses or create a link).
 
 **Tasks:**
 The task descriptions are provided as comments within the notebook cells. Complete each task in its respective cell and add a `Text` cell after each task to describe your observations.
