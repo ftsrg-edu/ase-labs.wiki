@@ -44,6 +44,6 @@ Make a personal copy (`File -> Save a copy in Drive`) of the Colab Notebook prov
 The task descriptions are provided as comments within the notebook cells. Complete each task in its respective cell and add a `Text` cell after each task to describe your observations.
 
 **Submission:**
-To submit the assignment, download the completed notebook file (`File -> Download -> Download .ipynb`) and upload it to your team's GitHub repository.
+To submit the assignment, download the completed notebook file (`File -> Download -> Download .ipynb`) and upload it to your team's GitHub repository on the `hw4` branch.
 
 **Tip:** Use the Colab Notebook provided during the practical session as a reference for solving the tasks. Pay attention to labeling the axes on your charts appropriately.
