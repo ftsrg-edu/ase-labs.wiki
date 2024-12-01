@@ -2,6 +2,28 @@
 
 The goal of this homework is to get familiarized with code generation using the Jinja2 template engine. In this task we will provide an infrastructure-as-code environment for complex [Cyber–physical systems](https://en.wikipedia.org/wiki/Cyber%E2%80%93physical_system), which enables us to model how CPS is deployed across several computer nodes.
 
+# Troubleshooting
+
+Due to the use of Conda in the homework there are some recurring errors preventing teams from running the build on their computers, or in some cases, on GitHub itself.
+
+Please, if you encounter any problem, check the following solutions, and if none of them work, reach out to us!
+
+## Special characters in the directory structure
+
+Multiplatform software in general do not like directory paths containing special characters, for example ' ', '*', etc. Make sure you are not using any of these, otherwise Conda will not install properly!
+
+## Too long path on Windows
+
+Must operating systems limit the maximum characters paths may have. Unfortunately, Windows comes with an irrealistically low limit (250), which is easily reachable. You can increase the limit by enabling the "long paths" feature. A step-by-step guide exists online: https://www.supportyourtech.com/articles/how-to-enable-long-paths-in-windows-11-step-by-step-guide/
+
+## Too long path on GitHub Actions
+
+Linux usually has a really long path limit, however, GitHub runners are limited as well. Some teams in certain cases can reach this limit, if their team name (repository name) is longer than ~15-20 characters. To fix this issue, we set Conda install directory to be the user home directory, which is a substantially shorter path.
+
+To fix this issue, please update to the latest commit on 'hw3-starter' branch!
+
+Fixed in commit [5545b03](https://github.com/ftsrg-edu/ase-labs/commit/5545b0348d69c313fce05499786e6ae728e917bd).
+
 # Development environment
 
 ## Project starter
