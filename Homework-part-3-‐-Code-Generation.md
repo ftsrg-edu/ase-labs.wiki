@@ -10,13 +10,19 @@ Please, if you encounter any problem, check the following solutions, and if none
 
 ## Special characters in the directory structure
 
+Problem: **Build works on GitHub Actions, but Gradle fails on my machine during task `envSetup`.**
+
 Multiplatform software in general do not like directory paths containing special characters, for example ' ', '*', etc. Make sure you are not using any of these, otherwise Conda will not install properly!
 
 ## Too long path on Windows
 
+Problem: **Build works on GitHub Actions, but Gradle fails on my machine during task `envSetup`.**
+
 Must operating systems limit the maximum characters paths may have. Unfortunately, Windows comes with an irrealistically low limit (250), which is easily reachable. You can increase the limit by enabling the "long paths" feature. A step-by-step guide exists online: https://www.supportyourtech.com/articles/how-to-enable-long-paths-in-windows-11-step-by-step-guide/
 
 ## Too long path on GitHub Actions
+
+Problem: **Build works locally, but it fails on GitHub.**
 
 Linux usually has a really long path limit, however, GitHub runners are limited as well. Some teams in certain cases can reach this limit, if their team name (repository name) is longer than ~15-20 characters. To fix this issue, we set Conda install directory to be the user home directory, which is a substantially shorter path.
 
