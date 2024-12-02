@@ -14,9 +14,14 @@ Code Coverage
 
 * Observe the result of the unit tests.
 
+![Result of running a single test class.](https://github.com/ftsrg-edu/ase-labs/blob/master/materials/Lab11-Test.png)
+
 * Now select **More Run/Debug | Run TokenizerTest with Coverage. You will notice, that a new window will be available called "Coverage". Here, we can observe different coverage metrics.
 
+![Result of running a single test class.](https://github.com/ftsrg-edu/ase-labs/blob/master/materials/Lab11-Coverage.png)
+
 * Add a new test to improve the Branch coverage.
+
 
 
 
