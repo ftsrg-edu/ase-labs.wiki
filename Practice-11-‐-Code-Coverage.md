@@ -24,4 +24,4 @@ Code Coverage
 
 * Add a new test to improve the *Branch Coverage* of the ```Tokenizer``` class .
 
-* You can run all the tests by **Right click on the subproject (e.g.,diversity)  | More Run/Debug | Run 'All Tests' with Coverage**
+* You can run all the tests by **Right click on the subproject (e.g., ```diversity``` or ```similarity```)  | More Run/Debug | Run 'All Tests' with Coverage**
