@@ -20,8 +20,8 @@ Code Coverage
 
 ![Result of running a single test class.](https://github.com/ftsrg-edu/ase-labs/blob/master/materials/Lab11-Coverage.png)
 
-* Add a new test to improve the Branch coverage.
+* Check the code annotated with different coverages.
 
+* Add a new test to improve the *Branch Coverage* of the ```Tokenizer``` class .
 
-
-
+* You can run all the tests by **Right click on the subproject (e.g.,diversity)  | More Run/Debug | Run 'All Tests' with Coverage**
