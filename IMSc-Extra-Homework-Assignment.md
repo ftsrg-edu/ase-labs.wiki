@@ -101,7 +101,7 @@ If it is not syntactically valid, you can use Refinery and an LLM together in th
 ## Task 5: Using Refinery and an LLM together (5 IMsc points or +1 point to final score)
 
 The goal of this task is to use Refinery together with an LLM.
-We propose to workflows that integrate the two tools: either process the output of the LLM with Refinery, or process the output of Refinery with an LLM.
+We propose two workflows that integrate the two tools: either process the output of the LLM with Refinery, or process the output of Refinery with an LLM.
 More complex workflows and feedback loops are also possible.
 
 
@@ -128,6 +128,6 @@ Copy the instance model into an LLM conversation, and try to get the LLM to proc
 
 * Try to get the LLM rename the objects in the instance model with semantically relevant names.
 * Try to get the LLM analyze the instance model for relevance or realisticness, and suggest some more relevant constraints.
-* Try to get the LLM to provide a natural-language description of the instance model.
+* Try to get the LLM provide a natural-language description of the instance model.
 
 To complete this workflow, you will only need to make the LLM complete a **single use-case.**
