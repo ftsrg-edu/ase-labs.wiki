@@ -1,0 +1,32 @@
+# ASE Lab
+
+<details>
+<summary>ASE Lectures (fall semester)</summary>
+
+# ASE Lectures
+
+## Practices
+
+* [Practice 2a ‐ Simple Gradle CI CD](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-2a-%E2%80%90-Simple-Gradle-CI-CD)
+* [Practice 2b ‐ Advanced Gradle CI CD](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-2b-%E2%80%90-Advanced-Gradle-CI-CD)
+* [Practice 3 ‐ Graph Modeling](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-3-%E2%80%90-Graph-Modeling)
+* [Practice 4 ‐ Textual editors](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-4-%E2%80%90-Textual-editors)
+* [Practice 5 ‐ LLMs](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-5-%E2%80%90-LLMs)
+* [Practice 6 ‐ Code Generation](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-6-%E2%80%90-Code-Generation)
+* [Practice 8 ‐ Benchmarking](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-8-%E2%80%90-Benchmarking)
+* [Practice 9 ‐ Data analysis](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-9-%E2%80%90-Data-analysis)
+* [Practice 10 ‐ Static analysis](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-10-%E2%80%90-Static-analysis)
+* [Practice 11 ‐ Code Coverage](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-11-%E2%80%90-Code-Coverage)
+
+## Homework
+
+* [Homework part 1 ‐ Graph Modeling](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-part-1-%E2%80%90-Graph-Modeling)
+* [Homework Part 2 ‐ Textual Modeling](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-Part-2-%E2%80%90-Textual-Modeling)
+* [Homework part 3 ‐ Code Generation](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-part-3-%E2%80%90-Code-Generation)
+* [Homework part 4 ‐ Data Analysis](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-part-4-%E2%80%90-Data-Analysis)
+
+## Exams
+
+Old exams are available [here](https://github.com/ftsrg-edu/ase-labs/tree/master/exams).
+
+</details>
