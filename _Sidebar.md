@@ -1,5 +1,7 @@
 # ASE Lab
 
+* [Lab 1 ‐ TypeScript introduction](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-1-%E2%80%90-TypeScript-introduction)
+
 <details>
 <summary>ASE Lectures (fall semester)</summary>
 
