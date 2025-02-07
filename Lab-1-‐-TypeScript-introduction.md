@@ -1,5 +1,31 @@
 TODO
 
+### Check the environment
+
+First, let us verify that a Node 20 compatible environment and NPM 11 is installed.
+
+While the latest long-term support version of Node is Node 22, we'll stick to Node 20, because this is the version used by VSCode for executing extension. In the next lab, we'll develop a VSCode extension ourselves, so it is important to use a compatible Node version and avoid using APIs not available in the VSCode runtime.
+
+<pre>
+$ <b>node --version</b>
+v20.18.1
+$ <b>npm --version</b>
+11.1.0
+</pre>
+
+<details>
+<summary>Instructions for installing Node and NPM (not needed in the VM)</summary>
+
+If you're working on your own computer without the course virtual machine, you may use [nvm](https://github.com/nvm-sh/nvm) to install Node 20.18.1. Afterwards, you can upgrade NPM to the latest version with the command
+
+```sh
+npm install -g npm
+```
+
+The `-g` flag signifies that `npm` should be upgraded _globally_ and not just for a particular project.
+
+</details>
+
 ### Creating an NPM package
 
 You'll need to create a `package.json` file to manage the dependencies and development dependencies of your project. NPM can help you if you issue the `npm init` command in the directory where you want your new package.
