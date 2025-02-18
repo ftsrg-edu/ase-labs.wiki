@@ -1,5 +1,34 @@
 TODO
 
+### Suggested reading
+
+1. **TypeScript Essentials**
+   - [**TypeScript Handbook**](https://www.typescriptlang.org/docs/handbook/intro.html) (Official Docs)<br>
+     Focus on:
+     - [Basic Types](https://www.typescriptlang.org/docs/handbook/2/basic-types.html) (string literals, arrays, interfaces)
+     - [Generics](https://www.typescriptlang.org/docs/handbook/2/generics.html) (working with complex types)
+     - [Classes](https://www.typescriptlang.org/docs/handbook/2/classes.html) (object-oriented code)
+     - [Modules](https://www.typescriptlang.org/docs/handbook/2/modules.html) (ESM vs. CommonJS)
+   - [**TypeScript for Java/C++ Programmers**](https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes-oop.html) (Official Guide)<br>
+     Explains TypeScript’s type system in terms of Java/C++ concepts.
+2. **Tooling Setup**
+   - [**npm Docs: Dependency Types**](https://docs.npmjs.com/specifying-dependencies-and-devdependencies-in-a-package-json-file/)
+     Clarifies `dependencies` vs. `devDependencies`.
+   - [**ESBuild: Bundling for Node.js**](https://esbuild.github.io/getting-started/#bundling-for-node)
+     Demystifies bundling entry points and externals.
+   - [**tsconfig.json Deep Dive**](https://www.typescriptlang.org/tsconfig) (Official Reference)<br>
+     Highlight: `target`, `module`, `allowJs`, and `declaration`.
+3. **Async Patterns in TypeScript**
+   - [**Asynchronous Javascript**](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS) (MDN.net)<br>
+     Focus on:
+     - [Asynchronous programming concepts](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Introducing)
+     - [Promises](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Promises) (including the `fetch` API)
+   - [**Modern Asynchronous JavaScript/TS**](https://javascript.info/async) (JavaScript.info)<br>
+     Covers concepts such as `async`/`await` and `Promise.all`.
+4. **Cheat Sheets**
+    - [**TypeScript Cheat Sheet**](https://www.typescriptlang.org/cheatsheets) (Official)  
+    - [**Node.js File System (FS) Promises API**](https://nodejs.org/api/fs.html#promises-api)
+
 ### Check the environment
 
 First, let us verify that a Node 20 compatible environment and NPM 11 is installed.
