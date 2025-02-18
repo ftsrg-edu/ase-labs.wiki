@@ -1,4 +1,66 @@
-TODO
+## Introduction
+
+Throughout this course, we'll develop and Domain-Specific Language (DSL) and VSCode-based tooling for [dataspaces](https://en.wikipedia.org/wiki/Dataspace), Personally Identifying Information- (PII) and consent-aware data integration environment. A central concept in a dataspace is a _service chain_, an orchestration of various data sources and services performing a data analysis task while ensuring data subject privacy and regulatory compliance.
+
+In this lab, you’ll build a foundational service chain component for educational data pseudonymization and aggregation. This exercise introduces the **TypeScript toolchain** and **modern JavaScript environments**, critical for developing the DSL and VSCode-based tooling in later labs. Below are the core concepts and tools you’ll master:
+
+### Key Concepts
+1. **JavaScript Runtime Environments**  
+   - **Node.js**: The backend runtime for CLI tools and REST services (used here for file I/O and HTTP handling).  
+   - **Browser vs. Node**: While browsers focus on DOM/UI, Node.js enables system-level operations (file access, servers) – essential for dataspace tooling.  
+
+2. **Module Systems**  
+   - **ESM (ECMAScript Modules)**: Modern standard using `import`/`export` syntax. Required for:  
+     - Tree-shaking (dead code elimination) in bundlers like ESBuild.  
+     - Static analysis for TypeScript type-checking.  
+   - **CommonJS**: Legacy Node.js system (`require()`/`module.exports`). We avoid it except for compatibility with older libraries (e.g., `express`).  
+
+3. **Dataspace Relevance**  
+   - **Type Safety**: Critical for handling PII (e.g., ensuring `studentId` is pseudonymized before aggregation).  
+   - **Tooling Reliability**: Industrial-grade toolchains prevent errors in privacy-sensitive service chains.  
+
+### Tooling Stack
+1. **Command Runner & Package Manager**  
+   - **npm**: Installs dependencies (e.g., `nanoid` for pseudonymization) and runs scripts (build, lint, test).  
+   - *Why It Matters*: Manages tooling for collaborative DSL development.  
+
+2. **Type Checker**  
+   - **TypeScript**: Adds static types to JavaScript, catching errors early (e.g., invalid semester formats like `["Fall", 2025]`).  
+   - *Dataspace Use Case*: Enforces strict data shapes for PII and service chain outputs.  
+
+3. **Bundler**  
+   - **ESBuild**: Combines code + dependencies into a single file (e.g., `dist/index.js`).  
+   - *Why It Matters*: Required for packaging VSCode plugins and DSL interpreters in later labs.  
+
+4. **Linter**  
+   - **ESLint**: Enforces code quality rules (e.g., banning `==` to prevent type coercion bugs).  
+   - *Dataspace Use Case*: Ensures consistency in large teams managing sensitive data pipelines.  
+
+### Workflow Overview
+
+```mermaid  
+graph LR  
+  A[TypeScript Code] --> B[Type Checker]  
+  A --> C[Linter]  
+  B --> D[Bundler]  
+  C --> D  
+  D --> E[Node.js Runtime]  
+```  
+*This pipeline ensures your service chain components are robust before deployment.*  
+
+### Looking Ahead
+In **Lab 2**, you’ll use these tools with [Langium](https://langium.org/) to define a DSL grammar for service chains. The TypeScript types you write today will evolve into **DSL-generated code** for:  
+- PII-aware data transformations.  
+- Automated compliance checks.
+- VSCode plugin integration (syntax highlighting, validation).  
+
+## Starter project
+
+**A starter project is available in the [`lab-1`](https://github.com/ftsrg-edu/ase-labs/tree/lab-1) branch of this repository.**
+
+Use the contents of this branch to initialize your own solution.
+
+## Preliminaries
 
 ### Suggested reading
 
