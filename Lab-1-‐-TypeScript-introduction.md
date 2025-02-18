@@ -26,7 +26,7 @@ The `-g` flag signifies that `npm` should be upgraded _globally_ and not just fo
 
 </details>
 
-## Task 1: Simple TypeScript application
+## Task 1: Simple TypeScript application (5 points)
 
 ### Creating an NPM package
 
@@ -145,7 +145,7 @@ What is the meaning of this function signature?
 
 **CHECK:** Implement this function and add it to your repository.
 
-You may add new helper function to `pseudonymize.ts`, but you shouldn't export them.
+You may add new helper functions to `pseudonymize.ts`, but you shouldn't export them.
 
 ### Implementing a CLI application
 
@@ -243,7 +243,7 @@ if (watch) {
 }
 ```
 
-We define a single _entry point_ for the application, `main.ts`. ESBuild will compile
+We define a single _entry point_ for the application, `main.ts`. ESBuild will compile all the code imported from this module into a single output file.
 
 Also modify `tsconfig.js` to prevent TypeScript from outputting JavaScript code, since from now on, this will be ESBuild's job,
 We'll still keep `.d.ts` files to preserve type information.
@@ -358,3 +358,218 @@ If you run `npm run lint` now, ESLint will complain about some files in your pro
 Run `npm run lint` to analyze your project. You can also select the _ESLint: Restart ESLint Server_ from the VSCode command palette (Ctrl+Shift+P) to display warnings and errors in your editor.
 
 **CHECK:** Fix all the warnings and errors in your project and commit the changes to your repository. What was the reason for the errors?
+
+### Continuous Integration
+
+Create a [GitHub Actions](https://github.com/features/actions) workflow to automatically run the **typechecker**, **bundler**, and **linter** on your project.
+
+We recommend the [`actions/setup-node`](https://github.com/actions/setup-node) action for installing Node 20. Remember that you'll need to run `npm ci` to install dependencies from `package-lock.json` before you can run any other command from `"devDependencies"`.
+
+**CHECK:** Add the workflow to your repository and make sure that it completes successfully.
+
+
+## Task 2: REST services (5 points)
+
+In this task, we'll create two services to process our (pseudonymized) data and a client to interact with them.
+
+### Data processing
+
+Create a new module called `statistics.ts`. Implement functions with the following signatures (create new type declarations and export them from `Student.ts` as appropriate):
+
+```typescript
+export function computeAverages(data: readonly PseudonymizedStudent[]): StudentAverages[];
+
+export function computePassRates(data: readonly PseudonymizedStudent[]): CoursePassRates[];
+```
+
+The output of `computeAverages` should be similar to the following, but contain an object for each (pseudonymized) student:
+
+```json
+[
+  {
+    "studentId": "9R59ir_z_ByCU_mH1OxVu",
+    "averages": [
+      {
+        "semester": [
+          2025,
+          "Spring"
+        ],
+        "credits": 17,
+        "average": 0.47058823529411764,
+        "correctedAverage": 0.5666666666666667
+      },
+      {
+        "semester": [
+          2025,
+          "Fall"
+        ],
+        "credits": 19,
+        "average": 0.631578947368421,
+        "correctedAverage": 0.6333333333333333
+      }
+    ]
+  }
+]
+```
+
+* The number of credits taken by a student is the sum of their courses' credits in particular semester.
+* The `"average"` of a student is the credit weighted average of their passing (2 or better) grades, divided by the number of credits taken.
+* The `"correctedAverage"` of a student is the credit weighted average of their passing (2 or better) grades, divided by 30.
+* If a student hasn't earned any passing grades in a semester, both `"average"` and `"correctedAverage"` should be `0`.
+
+The output of `computePassRates` should be similar to the following, but contain an object for each course:
+
+```json
+[
+  {
+    "courseName": "Data Structures and Algorithms",
+    "passRates": [
+      {
+        "semester": [
+          2025,
+          "Spring"
+        ],
+        "signatureRate": 0.8333333333333334,
+        "passRate": 0.3333333333333333
+      },
+      {
+        "semester": [
+          2024,
+          "Spring"
+        ],
+        "signatureRate": 0.90625,
+        "passRate": 0.375
+      },
+    ]
+  }
+]
+```
+
+* The signature rate of a course is the number of students earning a signature divided by the number of students taking the course in a given semester.
+* The pass rate of a course is the number of students earning a passing (2 or better) grade divided by the number of students taking the course in a given semester.
+
+To test your code, it might be convenient to modify your `index.ts` to act as a command-line interface for the function you're developing.
+
+**NOTE:** In JavaScript, arrays and objects are only considered equal with themselves (there is no deep equality to check the equality of array elements or object members), so you can't use them as keys for a [`Map`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map). However, strings and numbers _can_ be keys, and you can turn a complex object into a key by serializing it as JSON.
+
+Methods such as `.map()` and `.forEach()` (or the `for ( ... of ... )` loop) of [`Array`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array) may also be convenient.
+
+**CHECK:** Save the averages and pass rates from the `computer-engineering.json` (after pseudonymization) into the repository.
+
+### REST service
+
+Implement a new [Express](https://expressjs.com/) web service in a new module called `server.ts`.
+
+The service should expose two [POST](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/POST) endpoints, `/averages` and `/passRates`. The endpoints should read the JSON array of pseudonymized students from the request body, and return the array of student semester averages or course pass rates, respective, as JSON in the response body.
+
+Install `express` v5 as follows. You'll need to install TypeScript type declarations for development separately.
+
+```sh
+npm install express@5
+npm install -D @types/express@5
+```
+
+You may need to restart the ESLint server (Ctrl+Shift+P &gt; _ESLint: Restart ESLint Server_) so that it can pick up the new type declarations.
+
+The following example service parses the JSON request body, wraps it in another object, then returns it as JSON in the response body. The service will run on `http://localhost:3000` or on the port provided in the `PORT` environmental variable. You may use it as a starting point:
+
+```typescript
+import express from 'express';
+
+const PORT = parseInt(process.env['PORT'] ?? '3000', 10);
+
+const app = express();
+
+// Add the JSON parsing middleware to the application to parse JSON request bodies.
+app.use(express.json({ limit: '50mb' }));
+
+app.post('/ping', (req, res) => {
+  const data = req.body as unknown;
+  res.json({
+    success: true,
+    request: data,
+  })
+});
+
+app.listen(PORT);
+```
+
+### Bundling the REST service
+
+In order to run this application, you'll need to add `server.ts` as an entry point to `esbuild.mjs` _in addition to_ `main.ts`. owever, you may encounter the issue when running the resulting `dist/server.js` bundle, because `express` is a CommonJS module that can't be directly included in an ESM bundle.
+
+We can simply mark `express` as `external` to omit it from the bundle. Note that this will require installing `express` separately. Alternatively, we could make ESBuild output a CommonJS bundle, but we would loose a few ECMAScript features, such as top-level `await` expressions.
+
+To mark `express` as `external`, modify `esbuild.mjs` as follows:
+
+```typescript
+const ctx = await esbuild.context({
+  // ...
+  external: ['express'],
+});
+```
+
+**CHECK:** Run the server and verify that it listens on the specified port.
+
+You may use the following command to try the example endpoint:
+
+```sh
+curl -X POST -H 'Content-Type: application/json' -d '[{"a": "b"}, {"c": 1}]' http://localhost:3000/ping
+```
+
+To try your own endpoints, use the `@filename` syntax of the `-d` cURL option, e.g., write `-d @computer-engineering-pseudonymized.json` to send the contents of `computer-engineering-pseudonymized.json`.
+
+### REST client
+
+Create a new module named `ServiceChainClient.ts` and implement the following class:
+
+```typescript
+export default class ServiceChainClient {
+  constructor(apiBase: string);
+
+  async computeAverages(data: readonly PseudonymizedStudent[]): Promise<StudentAverages[]>;
+
+  async computePassRates(data: readonly PseudonymizedStudent[]): Promise<CoursePassRates[]>;
+}
+```
+
+The `apiBase` constructor argument signifies the server where the REST service from the previous task is deployed. 
+For example, if `apiBase === "https://localhost:3000/"`, then `computeAverages` should initiate a request to `https://localhost:3000/averages`.
+
+Use the built-in [`fetch`](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) function to initiate an HTTP POST request. Don't forget to set the `Content-Type: application/json` request header and the request body.
+
+### Service chain client application
+
+Update the command-line application in `index.ts` to perform the following service chain:
+
+1. Read the student data from the _input file_ specified as the first argument.
+2. Pseudonymize the student data locally using the `pseudonymize.ts` module.
+3. Initiate two requests to the REST server **in parallel** to compute student semester averages and course pass rates. The REST server is deployed to the location indicated by the `API_BASE` environmental variable.
+4. Write the output of the two requests to the _output file_ specified as the second argument.
+
+The output files should have the following format:
+
+```json
+{
+  "averages": /* Add the student semester averages here */,
+  "passRages": /* Add the course pass rates here */
+}
+```
+
+**NOTE:** To manage parallel requests, the static methods of [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) may be useful.
+
+**CHECK**: Add the application to your repository and verify that it runs successfully by issuing the `API_BASE=http://localhost:3000/ node dist/index.js computer-engineering.json computer-engineering-statistics.json` command.
+
+## Extra task: JSON validation (3 IMsc points)
+
+Up until this point, we've been simply casting incoming JSON data (of type `unknown`) to our declared types (e.g., `as Student[]`). This is prone to errors, since TypeScript doesn't check at runtime whether the data conforms to the type. Invalid incoming data will lead to crashes in our service.
+
+Manually checking whether the incoming JSON data conforms to a type declaration requires tedious, repetitive coding, and we'd have to make sure that the validation actually matches our type declarations. This creates a maintenance problem.
+
+A better alternative is to use a library to create a validator and type declarations at the same time. Use the [`zod`](https://zod.dev/) library to create a type-safe JSON validator!
+
+In order to do this, you'll need to replace your type declaration with `zod` schemas. Use `z.infer<T>` to create TypeScript types from your schema.
+
+Modify your REST service to validate input data. Also modify your REST client to validate data returned by the service.
+
+**CHECK:** Create the schemas and update your server and client. Build and run the server and the client to make sure that they are still able to communicate.
