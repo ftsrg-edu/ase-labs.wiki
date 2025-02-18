@@ -1,6 +1,6 @@
 ## Introduction
 
-Throughout this course, we'll develop and Domain-Specific Language (DSL) and VSCode-based tooling for [dataspaces](https://en.wikipedia.org/wiki/Dataspace), Personally Identifying Information- (PII) and consent-aware data integration environment. A central concept in a dataspace is a _service chain_, an orchestration of various data sources and services performing a data analysis task while ensuring data subject privacy and regulatory compliance.
+Throughout this course, we'll develop a Domain-Specific Language (DSL) and VSCode-based tooling for [dataspaces](https://en.wikipedia.org/wiki/Dataspace), Personally Identifying Information- (PII) and consent-aware data integration environment. A central concept in a dataspace is a _service chain_, an orchestration of various data sources and services performing a data analysis task while ensuring data subject privacy and regulatory compliance.
 
 In this lab, you’ll build a foundational service chain component for educational data pseudonymization and aggregation. This exercise introduces the **TypeScript toolchain** and **modern JavaScript environments**, critical for developing the DSL and VSCode-based tooling in later labs. Below are the core concepts and tools you’ll master:
 
