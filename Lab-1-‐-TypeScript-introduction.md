@@ -7,13 +7,13 @@ In this lab, you’ll build a foundational service chain component for education
 ### Key Concepts
 1. **JavaScript Runtime Environments**  
    - **Node.js**: The backend runtime for CLI tools and REST services (used here for file I/O and HTTP handling).  
-   - **Browser vs. Node**: While browsers focus on DOM/UI, Node.js enables system-level operations (file access, servers) – essential for dataspace tooling.  
+   - **Browser vs. Node**: While browsers focus on DOM/UI, Node.js enables system-level operations (file access, servers) – essential for dataspace tooling.
+   - Different environments often support different language features or built-in functions, so we need _transpilers_ to convert between language versions and _polyfills_ to add missing buult-in functions.
 
 2. **Module Systems**  
-   - **ESM (ECMAScript Modules)**: Modern standard using `import`/`export` syntax. Required for:  
-     - Tree-shaking (dead code elimination) in bundlers like ESBuild.  
-     - Static analysis for TypeScript type-checking.  
-   - **CommonJS**: Legacy Node.js system (`require()`/`module.exports`). We avoid it except for compatibility with older libraries (e.g., `express`).  
+   - **ESM (ECMAScript Modules)**: Modern standard using `import`/`export` syntax.
+   - **CommonJS**: Legacy Node.js system (`require()`/`module.exports`). We avoid it except for compatibility with older libraries (e.g., `express`). 
+   - Converting between different module systems is usually the responsibility of _transpilers_ or _bundlers_. 
 
 3. **Dataspace Relevance**  
    - **Type Safety**: Critical for handling PII (e.g., ensuring `studentId` is pseudonymized before aggregation).  
@@ -361,7 +361,6 @@ To try out the new workflow, remove all the files in `dist/` and run `npm run bu
 
 **CHECK:** Write your observations to your documentation about the following questions:
 * What can you see in the `dist/index.js` file?
-* What could be the role of `dist/index.js.map`?
 * Try passing the `--minimize` argument (i.e., `npm run build -- --minify`). How does `dist/index.js` change?
 * What happens if you run `npm run build -- --watch` in the background, then edit your source files?
 * How did the behavior of `npm run typecheck` change?
