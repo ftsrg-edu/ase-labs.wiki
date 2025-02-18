@@ -388,6 +388,7 @@ Run `npm run lint` to analyze your project. You can also select the _ESLint: Res
 
 **CHECK:** Fix all the warnings and errors in your project and commit the changes to your repository. What was the reason for the errors?
 
+<!--
 ### Continuous Integration
 
 Create a [GitHub Actions](https://github.com/features/actions) workflow to automatically run the **typechecker**, **bundler**, and **linter** on your project.
@@ -395,7 +396,7 @@ Create a [GitHub Actions](https://github.com/features/actions) workflow to autom
 We recommend the [`actions/setup-node`](https://github.com/actions/setup-node) action for installing Node 20. Remember that you'll need to run `npm ci` to install dependencies from `package-lock.json` before you can run any other command from `"devDependencies"`.
 
 **CHECK:** Add the workflow to your repository and make sure that it completes successfully.
-
+-->
 
 ## Task 2: REST services (5 points)
 
@@ -482,6 +483,49 @@ To test your code, it might be convenient to modify your `index.ts` to act as a 
 **NOTE:** In JavaScript, arrays and objects are only considered equal with themselves (there is no deep equality to check the equality of array elements or object members), so you can't use them as keys for a [`Map`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map). However, strings and numbers _can_ be keys, and you can turn a complex object into a key by serializing it as JSON.
 
 Methods such as `.map()` and `.forEach()` (or the `for ( ... of ... )` loop) of [`Array`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array) may also be convenient.
+
+<details>
+<summary><b>HINT</b></summary>
+
+Here is an example implementation of the `computeAverages` function:
+
+```typescript
+interface StudentAccumulator {
+  credits: number;
+
+  sumGrades: number;
+}
+
+export function computeAverages(data: readonly PseudonymizedStudent[]): StudentAverages[] {
+  return data.map(({ studentId, grades }) => {
+    const map = new Map<string, StudentAccumulator>();
+    for (const grade of grades) {
+      const key = JSON.stringify(grade.semester);
+      let accumulator = map.get(key);
+      if (accumulator === undefined) {
+        accumulator = { credits: 0, sumGrades: 0 };
+        map.set(key, accumulator);
+      }
+      accumulator.credits += grade.credits;
+      if ('grade' in grade && grade.grade !== undefined && grade.grade >= 2) {
+        accumulator.sumGrades = grade.credits * grade.grade;
+      }
+    }
+
+    return {
+      studentId,
+      averages: Array.from(map.entries()).map(([semesterString, { credits, sumGrades }]) => ({
+          semester: JSON.parse(semesterString) as Semester,
+          credits,
+          average: credits > 0 ? sumGrades / credits : 0,
+          correctedAverage: credits / 30,
+        })),
+      };
+  });
+}
+
+```
+</details>
 
 **CHECK:** Save the averages and pass rates from the `computer-engineering.json` (after pseudonymization) into the repository.
 
