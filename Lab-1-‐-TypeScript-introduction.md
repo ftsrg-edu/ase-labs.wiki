@@ -232,7 +232,7 @@ export default function pseudonymize<
 >(data: readonly T[]): Omit<T, 'name'>[];
 ```
 
-What is the meaning of this function signature?
+What is the meaning of this function signature? Use `nanoid` to replace the value of the PII field `studentId` with newly generated random identifiers.
 
 **CHECK:** Implement this function and add it to your repository.
 
@@ -336,7 +336,7 @@ if (watch) {
 
 We define a single _entry point_ for the application, `main.ts`. ESBuild will compile all the code imported from this module into a single output file.
 
-Also modify `tsconfig.js` to prevent TypeScript from outputting JavaScript code, since from now on, this will be ESBuild's job,
+Also modify `tsconfig.json` to prevent TypeScript from outputting JavaScript code, since from now on, this will be ESBuild's job,
 We'll still keep `.d.ts` files to preserve type information.
 
 ```json
@@ -361,7 +361,7 @@ To try out the new workflow, remove all the files in `dist/` and run `npm run bu
 
 **CHECK:** Write your observations to your documentation about the following questions:
 * What can you see in the `dist/index.js` file?
-* Try passing the `--minimize` argument (i.e., `npm run build -- --minify`). How does `dist/index.js` change?
+* Try passing the `--minify` argument (i.e., `npm run build -- --minify`). How does `dist/index.js` change?
 * What happens if you run `npm run build -- --watch` in the background, then edit your source files?
 * How did the behavior of `npm run typecheck` change?
 
@@ -668,7 +668,7 @@ export default class ServiceChainClient {
 ```
 
 The `apiBase` constructor argument signifies the server where the REST service from the previous task is deployed. 
-For example, if `apiBase === "https://localhost:3000/"`, then `computeAverages` should initiate a request to `https://localhost:3000/averages`.
+For example, if `apiBase === "http://localhost:3000/"`, then `computeAverages` should initiate a request to `http://localhost:3000/averages`.
 
 Use the built-in [`fetch`](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) function to initiate an HTTP POST request. Don't forget to set the `Content-Type: application/json` request header and the request body.
 
