@@ -8,7 +8,7 @@ In this lab, you’ll build a foundational service chain component for education
 1. **JavaScript Runtime Environments**  
    - **Node.js**: The backend runtime for CLI tools and REST services (used here for file I/O and HTTP handling).  
    - **Browser vs. Node**: While browsers focus on DOM/UI, Node.js enables system-level operations (file access, servers) – essential for dataspace tooling.
-   - Different environments often support different language features or built-in functions, so we need _transpilers_ to convert between language versions and _polyfills_ to add missing buult-in functions.
+   - Different environments often support different language features or built-in functions, so we need _transpilers_ to convert between language versions and _polyfills_ to add missing built-in functions.
 
 2. **Module Systems**  
    - **ESM (ECMAScript Modules)**: Modern standard using `import`/`export` syntax.
