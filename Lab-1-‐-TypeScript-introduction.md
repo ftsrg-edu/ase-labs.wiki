@@ -486,8 +486,8 @@ The output of `computeAverages` should be similar to the following, but contain 
           "Spring"
         ],
         "credits": 17,
-        "average": 0.47058823529411764,
-        "correctedAverage": 0.5666666666666667
+        "average": 4.529411764705882,
+        "correctedAverage": 2.5666666666666667
       },
       {
         "semester": [
@@ -495,8 +495,8 @@ The output of `computeAverages` should be similar to the following, but contain 
           "Fall"
         ],
         "credits": 19,
-        "average": 0.631578947368421,
-        "correctedAverage": 0.6333333333333333
+        "average": 2.578947368421052,
+        "correctedAverage": 1.6333333333333333
       }
     ]
   }
@@ -569,7 +569,7 @@ export function computeAverages(data: readonly PseudonymizedStudent[]): StudentA
       }
       accumulator.credits += grade.credits;
       if ('grade' in grade && grade.grade !== undefined && grade.grade >= 2) {
-        accumulator.sumGrades = grade.credits * grade.grade;
+        accumulator.sumGrades += grade.credits * grade.grade;
       }
     }
 
