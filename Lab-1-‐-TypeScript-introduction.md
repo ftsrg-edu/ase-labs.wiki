@@ -706,4 +706,6 @@ In order to do this, you'll need to replace your type declaration with `zod` sch
 
 Modify your REST service to validate input data. Also modify your REST client to validate data returned by the service.
 
+**NOTE:** Make sure that you haven't deleted `{ "compilerOptions": { "strict": true } }` from `tsconfig.json`, as `zod` requires this setting to function properly.
+
 **CHECK:** Create the schemas and update your server and client. Build and run the server and the client to make sure that they are still able to communicate.
