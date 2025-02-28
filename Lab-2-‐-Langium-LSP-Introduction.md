@@ -1,20 +1,21 @@
 ## Introduction
 
-In the last laboratory session, we developed a rudimentary TypeScript application for the processing of students' grade data with Personally Identifying Information (PII) in a consent-aware data integration environment: namely, the average and pass-rate calculator components are given a data-set without PII data, because the students did not give them consent to use their personal information.
+In the last laboratory session, you developed a rudimentary TypeScript application for processing students' grade data with Personally Identifying Information (PII) in a consent-aware data integration environment. Namely, the average and pass-rate calculator components are given a data set without PII data because the students did not give them consent to use their personal information.
 
-In this laboratory session, we will create a domain-specific language to 1) describe the data, stakeholders, and service chains **without implementation detail**; and 2) implement **automated compliance checks** to ensure the stakeholders' **consents are respected**.
+In this laboratory session, you will create a domain-specific language to 1) describe the data, stakeholders, and service chains **without implementation detail**; and 2) implement **automated compliance checks** to ensure the stakeholders' **consents are respected**.
 
 The expected learning outcomes of this session are the following.
 
  - 🎯 You should have sufficient skill to define grammar with custom scoping logic.
  - 🎯 You should be able to create compliance validation checks.
- - 🎯 You should have a grasp on how to create basic language support using web technologies.
+ - 🎯 You should grasp how to create basic language support using web technologies.
 
 ### Notation
 
-We try to annotate parts of the guide using the following notation:
+> [!TIP]
+> Parts of the guide are annotated using the following notation.
 
-ℹ️ Needed information about the exercise.
+Regular text: Information related to the laboratory.
 
 💡 Extra insights about the current topic.
 
@@ -22,15 +23,12 @@ We try to annotate parts of the guide using the following notation:
 
 📋 You should check something and write down your experience.
 
-🔍 You shoud do some research to continue.
-
-⚠️ Alert, you should be careful!
-
-🆘 What to do if something goes wrong.
+🔍 You should do some research to continue.
 
 ### Suggested Reading
 
- - **Related practice materials**: [Practice 4 - Textual editors](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-4-%E2%80%90-Textual-editors)
+ - **Related practice material**: [Practice 4 - Textual editors](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-4-%E2%80%90-Textual-editors)
+ - **LSP Overview**: https://microsoft.github.io/language-server-protocol/overviews/lsp/overview/
  - **Langium docs**: https://langium.org/docs/
    - [Grammar specification](https://langium.org/docs/learn/workflow/write_grammar/)
    - [Resolve cross-references](https://langium.org/docs/learn/workflow/resolve_cross_references/)
@@ -42,13 +40,15 @@ We try to annotate parts of the guide using the following notation:
 
 ## Starter Project
 
-ℹ️ Langium provides a project generator using the [Yeoman generator](https://www.npmjs.com/package/yeoman-generator), however, it uses outdated and vulnerable packages, which are not recommended to use today. To save time, we have put together a starter project with all the required scaffolding already in place and up-to-date, so you don't have to. **You can find the starter project at the [`lab-2`](https://github.com/ftsrg-edu/ase-labs/tree/lab-2) branch of this repository.**
+Developing domain-specific languages is a difficult process, which is made even more complex if we want to support multiple frontend applications. The [Language Server Protocol](https://microsoft.github.io/language-server-protocol/overviews/lsp/overview/) has been created as an abstraction between the language processing logic (tokenizing, lexing, linking, validating, content assist, etc.) and the presentation logic. Doing so allows the reuse of the same LSP server between multiple presentation technologies.
 
-ℹ️ We are using Langium to define the grammar and generate the necessary infrastructure to run our language server. We have defined three entrypoints for specific platforms: 1) a CLI application that validates the `.dataspace` files and writes out the result; 2) a VS Code extension to develop `.dataspace` models; and 3) a web application showcasing the browser support.
+Langium is a modern language engineering tool with first-class support for LSP, written for the web. Langium provides a project generator using the [Yeoman generator](https://www.npmjs.com/package/yeoman-generator). However, it uses outdated and vulnerable packages, which are not recommended today. To save time, we have assembled a starter project with all the required scaffolding already in place and up-to-date, so you don't have to. **You can find the starter project at the [`lab-2`](https://github.com/ftsrg-edu/ase-labs/tree/lab-2) branch of this repository.**
+
+We use Langium to define the grammar and generate the necessary infrastructure to run our language server. We are using three applications: 1) a CLI application that validates the `.dataspace` files and writes out the result; 2) a VS Code extension to develop `.dataspace` models; and 3) a web application showcasing the browser support.
 
 ### Project Structure
 
-ℹ️ The structure of the project is outlined in the following. Relevant files, which you will need to edit, are marked with `*`.
+The structure of the project is outlined below. Relevant files, which you must edit, are marked with `*`.
 
 ```plaintext
 data-space-editor/
@@ -72,13 +72,13 @@ data-space-editor/
 └─ .gitignore
 ```
 
-ℹ️ **data-space.langium (*)**: The grammar of the data-space language lives here. It contains an initial grammar for the definition of basic, flat schemas.
+**data-space.langium (*)**: The grammar of the data-space language lives here. It contains an initial grammar for the definition of basic, flat schemas.
 
-ℹ️ **data-space-validator.ts (*)**: All of the validation checks are implemented here. There are some predefined validation checks to start from.
+**data-space-validator.ts (*)**: All validation checks are implemented here. There are some predefined validation checks to start from.
 
-ℹ️ **data-space-scope-provider.ts (*)**: By default references are resolved using the FQN of the elements. However, there are some cases, when we want to resolve to specific parts of the model based on semantic data. The skeleton of the scope providing logic is prepared for you here.
+**data-space-scope-provider.ts (*)**: By default, references are resolved using the FQN of the elements. However, there are some cases when we want to resolve specific parts of the model based on semantic data. We have prepared the skeleton of the scope providing logic for you here.
 
-💡 If you are interested, feel free to look around in the code-base, and figure out how the LSP is set up to run accross the 3 platforms.
+💡 If you are interested, feel free to look around in the code base and figure out how the LSP is set up to run across the 3 platforms.
 
 ### Build Workflow
 
@@ -95,99 +95,114 @@ graph LR
   H --> I[Browser Runtime]  
 ```  
 
-ℹ️ We are running the same *Type Checker* and *Linter* steps as before, but now our bundling is performed for the *cli* and *VSCode* environments by *esbuild* and for the *web* by *vite*. All of the build scripts are defined inside the *package.json* file, e.g., `build` or `check`.
+We are running the same *Type Checker* and *Linter* steps as before, but now our bundling is performed for the *cli* and *VSCode* environments by *esbuild* and for the *web* by *vite*. All build scripts are defined inside the *package.json* file, e.g., `build` or `check`.
 
-## Task 1: Familiarizing Yourself (2 points)
+## Tasks
 
-ℹ️ As first task, let's familiarize yourself with the build and development environment! The starter project contains some *launch* configurations that can be used to run and debug the VSCode extension.
+### Running Example
 
-✏️ First, let's initialize the project by executing `npm install` then `npm run build`. Next, open the `Run and Debug` view (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>), and choose the `Run Extension (without LSP debug)` launch configuration!
+QSWorldUniversity ranking is a well-known ranking of universities across the world. This running example describes a service chain that connects an imagined University to this ranking service while respecting the Students' PII consents.
 
-ℹ️ This launch configuration starts a new VSCode instance, called the **extension host**, with our `data-space-editor` extension installed.
+The system has multiple stakeholders. The **University** has a list of their **Student**s, but their grades are stored in the **Moodle** system: Moodle can map each student to their grades. Since **QSWorldUniversity** does not (and should not) trust the University to calculate the aggregate data, we offload the task to a mutually agreed upon **AnalyticsCompany**. Finally, the aggregate results are sent to the QSWorldUniversity database.
 
-⚠️ Your host VSCode may complain that the launch takes longer than usual. Be patient, the build should complete, and the extension host will eventually start.
+PII concerns arise as the **Students** only gave consent to the Moodle system, and do not give consent to use their data annotated with PII to neither the **AnalyticsCompany**, nor the **QSWorldUniversity**. Thus, you need to ensure the aggregate reaches the database without PII consent violation.
 
-ℹ️ The first time your extension host is started it will show an empty workspace. Due to the way how VSCode extensions are created, the extension itself is not started until a `.dataspace` file is found. 
+### Task 1: Project Onboarding (2 points)
 
-✏️ To start our extension, open a new folder in the extension host, and then create a new `students.dataspace` file inside. Paste the following code inside your newly created file:
+As the first task, let's familiarize yourself with the build and development environment! The starter project contains some *launch* configurations that can be used to run and debug the VSCode extension.
+
+✏️ First, let's initialize the project by executing `npm install` and then `npm run build`. Next, open the `Run and Debug` view (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>), and choose the `Run Extension (without LSP debug)` launch configuration!
+
+This launch configuration builds the project and starts a new VSCode instance called the **extension host** with the `data-space-editor` extension installed.
+
+> [!WARNING]
+> Your host VSCode may complain that the launch takes longer than usual. Be patient; the build should complete, and the extension host will eventually start.
+
+The first time your extension host is started, it will show an empty workspace. Due to how VSCode extensions are loaded, the extension is not started until a `.dataspace` file is found. 
+
+✏️ To start the extension, open a new folder in the extension host and create a new `students.dataspace` file. Paste the following code inside your newly created file:
 
 ```
 schema dataType
 schema StudentData {
     age: number
     age: number
-    @PPI Id: string
+    @PII Id: string
 }
 schema StudentData
 ```
 
-📋 Check: the file should be syntax hightlighted, and the editor should give you content assist. Do you notice anything strange? What are the yellow/red markers? What section of the code causes them?
+📋 The file should be syntax highlighted, and the editor should give you content assist. Do you notice anything strange? What are the yellow/red markers? What section of the code causes them?
 
 ---
 
-✏️ Now, that we have a working extension host, we can try to debug our code! To do so, open the `Run and Debug` view (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>), and choose the `Run Extension (LSP debug) + Attach to Language Server` launch configuration!
+✏️ Now that you have a working extension host, you can try to debug your code! To do so, open the `Run and Debug` view (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>), and choose the `Run Extension (LSP debug) + Attach to Language Server` launch configuration!
 
-ℹ️ This launch configuration starts an extension host with our `data-space-editor` extension installed, and attaches a debugger to it. It also configures the LSP server to run in debug mode, and starts a second **attach** task, which connects to the LSP server itself. 
+This launch configuration builds the project, starts an extension host with the `data-space-editor` extension installed, and attaches a debugger. It also configures the LSP server to run in debug mode and starts a second **attach** task, which connects to the LSP server. 
 
-⚠️ Please, make sure to have a `.dataspace` file in the workspace before running the debugger launch configurations! Some synchronization is needed between the extension, lsp, and the two debuggers. Since the LSP server will wait for a debugger, it will only start after someone attaches to it (even though the extension is already running). However, the extension only activates if there is a `.dataspace` file present in the workspace, otherwise the LSP server is not started. Altough the LSP debugger is configured with a 2 minute timeout window, there is a possibility it timeouts before the LSP server is started, deadlocking the language service. 
+> [!CAUTION]
+> Please make sure to have a `.dataspace` file in the workspace before running the debugger launch configurations! Synchronization is needed between the extension, LSP server, and the two debuggers. Since the LSP server will wait for a debugger, it will only start after someone attaches to it (even though the extension is already running). However, the extension only activates if there is a `.dataspace` file present in the workspace; otherwise, the LSP server will not be started. Although the LSP debugger is configured with a 2-minute timeout window, there is a possibility it timeouts before the LSP server is started, deadlocking the language service. 
+> 
+> To fix, stop the started processes, create a `.dataspace` file using the previous launch configuration, and retry.
 
-🆘 To fix, stop the started processes, create a `.dataspace` file using the previous launch configuration, and retry this one.
+If everything works correctly, VSCode should break at the first character of the `is.js` file. Resume execution to start the language services. You can start the last launched configuration using <kbd>F5</kbd> whenever you need to restart the extension.
 
-📋 If everything worked correctly, VSCode should break at the first character of the `is.js` file. Resume execution to start the language services.
+✏️ Next, place a breakpoint at the first line of the `data-space-validator.ts#validateCapitalizedSchemas()` function, and edit your `.dataspace` file.
 
-✏️ Next, place a break point in the `data-space-validator.ts#validateCapitalizedSchemas()` function, and edit your `.dataspace` file.
+> [!WARNING]
+> Due to a limitation in VSCode, compound launch configurations do not stop as one. As a result, if you stop the extension host, the remote debugger will still run, preventing you from starting a new extension host with <kbd>F5</kbd>. To fix it, make sure to always stop it manually.
 
-📋 If done correctly, VSCode should break at the set breakpoint. Try out the debugger, write down your experiences!
-
-⚠️ Due to a limitation in VSCode, compound launch configurations do not stop as one. As a result, if you stop the extension host, the remote debugger will still run, and this prevents you from starting a new extension host with <kbd>F5</kbd>. To fix it, make sure to always stop it manually.
+📋 If done correctly, VSCode should break at the set breakpoint. Play around with the debugger, and write down your experiences!
 
 ---
 
-ℹ️ The CLI and Web components serve as examples of how to use the technology in different contexts. In the next laboratory sessions, the CLI component will be used to generate code, however, in the current one we will use it to validate `.dataspace` files.
+The CLI and Web components are examples of how to use the technology in different contexts. In the next laboratory sessions, the CLI component will be used to generate code, however, in the current one we will use it to validate `.dataspace` files.
 
-✏️ To do so, run it using the familiar `node dist/cli/main.cjs validate path/to/your/file.dataspace` command. Try it with some deliberately incorrect files (syntacically, semantically).
+✏️ To do so, run it using the familiar `node dist/cli/main.cjs validate path/to/your/file.dataspace` command. Try it with some deliberately (syntactically and semantically) incorrect files.
 
-📋 Document your results! Try it with syntacical and semantical errors. Make sure to store your example models as well!
+📋 Document your results! Make sure to store your example models as well!
 
-💡 Optionally, you can also try out the web editor, by starting a development server using the `npm run web:dev` command, and navigating to the specified url. Make sure to stop the server once done, as it consumes a lot of resources!
+💡 Optionally, you can also try out the web editor by starting a development server using the `npm run web:dev` command and navigating to the specified URL. Make sure to stop the server once done, as it consumes a lot of resources!
 
-## Task 2: Stakeholder Specification (3 points)
+💡 There are additional scripts inside the `package.json` file providing various useful configurations. You can play around with them, but note that misuse may break your project!
 
-ℹ️ The Schema language allows you to define data in a *flat record* form: instead of hierarchical data with composite schema definitions, each datapoint can be considered a record of that data, containing all the necessary information to peace it back together. This way, the data can be streamed in real time through the service chain, but it also simplifies the language for the purposes of this laboratory session.
+### Task 2: Stakeholder Specification (3 points)
 
-ℹ️ Here is the StudentData in record form, introduced in the previous laboratory session. You can use basic built-in types, and can annotate *PPI* fields with `@PPI`.
+The Schema language allows you to define data in a *flat record* form. Instead of hierarchical data with composite schema definitions, each data point can be considered a record of that data, containing all the necessary information to piece it back together. This way, the data can be streamed in real-time through the service chain, and it also simplifies the language for the purposes of this laboratory session.
+
+Here is the StudentData in record form, similar to how it was introduced in the last laboratory session.
 
 ```
 schema StudentData {
-    @PPI name: string
-    @PPI id: string
+    @PII name: string
+    @PII studentId: string
     age: number
 }
 ```
 
-ℹ️ Stakeholders are people or agancies, that can *own*, be a *subject of*, *provide services* to process, or *consume* data sets. If a stakeholder is a *subject of* another stakeholder's data, it may give *constent to* specific stakeholders to access their personal information. Consent is explicit: not giving consent means the given stakeholder **MUST NOT** gain access PPI data!
+Stakeholders are people or agencies that can *own*, be a *subject of*, *provide services* to process, or *consume* data sets. If a stakeholder is a *subject of* another stakeholder's data, it may give *consent to* specific stakeholders to access their personal information **in the specified data set**. Consent is explicit: not giving consent means the given stakeholder **MUST NOT** gain access to their PII data in the specified data set!
 
 ```
 stakeholder University {
-    owns dataset studentData : StudentData
+    owns dataset students: StudentData
 }
 stakeholder Student {
-    subject of University.studentData {
+    subject of University.students {
         gives consent to Moodle
     }
 }
-stakeholder Moodle // can receive University.studentData with PPI data
-stakeholder AnalyticsCompany // must not receive UniversityDataBank.studentData with PPI data
-stakeholder QSWorldUniversity // must not receive UniversityDataBank.studentData with PPI data
+stakeholder Moodle // can receive University.students with PII data
+stakeholder AnalyticsCompany // must not receive University.students with PII data
+stakeholder QSWorldUniversity // must not receive University.students with PII data
 ```
 
-ℹ️ In Langium, references are resolved by the **Scope Provider**. The default scope provider implementation resolves to the *fully qualified names* available in the model. This works well enough by default, however, there are cases when we want to calculate the scope based on language *semantics*. For example, `BME.studentData` does not resolve by default, because there is no element with that FQN, but we know, that after the dot we have access to the properties of `BME`. To fix this, we can extend `data-space-scope-provider.ts` to return the the data sets contained in the references stakeholder in the scope, so Langium can find and link the elements.
+In Langium, references are resolved by the **Scope Provider**. The default scope provider implementation resolves to the *fully qualified names* available in the model. This works well enough by default, however, there are cases when we want to calculate the scope based on language *semantics*. For example, `University.students` is not resolved by default because there is no element with that FQN, but we know that after the dot, we have access to the properties of `University`. To fix this, we can extend `data-space-scope-provider.ts` to return the data sets contained in the referenced stakeholder so Langium can find and link the elements.
 
-✏️ Extend `data-space.langium` with Stakeholders using the example provided. For now, just implement the `owns dataset ...` and `subject of ...` parts.
+✏️ Extend `data-space.langium` with Stakeholders using the example provided. For now, only implement the `owns dataset ...` and `subject of ...` parts.
 
 🔍 If stuck, you should consult the Langium reference and examples documentation.
 
-📋 You should be able to parse the example model. Try to play with the editor. Does it function like you expected?
+📋 You should be able to parse the example model defined above. Try to play with the editor. Does it function like you expected?
 
 <details>
 <summary>Hint for the Grammar</summary>
@@ -236,12 +251,12 @@ if (context.property === 'dataSet' && isSubjectOfRelation(context.container)) {
 
 ---
 
-ℹ️ Stakeholders may also *provide services* and *consume datasets*. Services take incoming *records* and return other *records*, both specified in terms of Schema definitions.
+Stakeholders may also *provide services* and *consume datasets*. Services take incoming *records* and return other *records*, both specified in terms of Schema definitions.
 
 ```
 schema StudentGrade {
-    @PPI name: string
-    @PPI id: string
+    @PII name: string
+    @PII studentId: string
     year: number
     term: string
     courseName: string
@@ -267,39 +282,162 @@ schema StudentAggregate {
     correctedAverage: number
 }
 stakeholder Moodle {
-    // can receive University.studentData with PPI data
-    provides service grade: StudentData -> StudentGrade
+    // can receive 'University.students' with PII data
+    provides service calculateGrades: StudentData -> StudentGrade
 }
 stakeholder AnalyticsCompany {
-    // must not receive University.studentData with PPI data
-    provides service aggregate: PseudonymizedStudentGrade -> StudentAggregate
+    // must not receive 'University.students' with PII data
+    provides service calculateAggregate: PseudonymizedStudentGrade -> StudentAggregate
 }
 stakeholder QSWorldUniversity {
-    // must not receive University.studentData with PPI data
-    consumes dataset record: StudentAggregate
+    // must not receive 'University.students' with PII data
+    consumes dataset recordAggregate: StudentAggregate
 }
 ```
 
-✏️ Extend the language with `provies service` and `consumes dataset` elements.
+✏️ Extend the language with `provides service` and `consumes dataset` elements.
 
-📋 You should be able to parse the extended example model.
+📋 You should be able to parse the extended example model defined above.
 
 ---
 
-ℹ️ Validation rules provide a mechanism to automatically evaluate the compliance of the model to certain well-formedness rules. There are some example validation checks in `data-space-validator.ts`.
+Validation rules provide a mechanism to evaluate the model's compliance with certain well-formedness rules automatically. There are some example validation checks in `data-space-validator.ts`.
 
-✏️ Extend `data-space-validator.ts` with checks that give `error` markers when defining duplicate services and consumes, and define checks that give *warning* markers if services' or consumes' name starts with a capitalized letter.
+✏️ Extend `data-space-validator.ts` with checks that give `error` markers when defining duplicate elements in stakeholders. Next, create 1 custom validation rule that returns `warning` markers, e.g., incorrect name capitalization.
 
-📋 Create models that trigger specific validation checks. Try them with the extension and the CLI validator components. Document your models and your findings.
+📋 Create 2 models that trigger specific validation checks. Try them with the extension and the CLI validator components. Document your models and your findings.
 
-## Task 3: Service Chain Specification (5 points)
+<details>
+<summary>Hint for the Validator</summary>
 
-✏️ Extend with service chain definition (language + grammar)
+```typescript
+export function registerValidationChecks(services: DataSpaceServices) {
+    const checks: ValidationChecks<DataSpaceAstType> = {
+        Stakeholder: [
+            validator.validateUniqueElementsInStakeholder,
+        ]
+    }
+}
+export class DataSpaceValidator {
+    validateUniqueElementsInStakeholder(this: void, stakeholder: Stakeholder, accept: ValidationAcceptor): void {
+        const names = new Set();
+        stakeholder.services.forEach(s => {
+            if (s.name) {
+                if (names.has(s.name)) {
+                    accept('error',  `Service has non-unique name '${s.name}'.`,  {node: s, property: 'name'});
+                }
+                names.add(s.name);
+            }
+        });
+        stakeholder.dataSets.forEach(s => {
+            if (s.name) {
+                if (names.has(s.name)) {
+                    accept('error',  `Dataset has non-unique name '${s.name}'.`,  {node: s, property: 'name'});
+                }
+                names.add(s.name);
+            }
+        });
+        // ... services and consumes
+    }
+}
+```
+</details>
 
-✏️ Implement validation rules checking the compliant passing of PPI data.
+### Task 3: Service Chain Specification (5 points)
 
-📋 Check your implementation. Create models
+With the defined schemas and stakeholders, custom **service chains** can be defined that specify how data flows through the system.
+
+```
+service chain CollectUniversityRankingData {
+    first University.students
+    then Moodle.calculateGrades
+    then AnalyticsCompany.calculateAggregate
+    then QSWorldUniversity.recordAggregate
+}
+```
+
+✏️ Extend the language with service chain definitions. Ensure (with either the grammar or by specifying validation checks) that the chain must start with a dataset, go through services, and end with a consumer.
+
+📋 You should be able to parse the model extended with the provided service chain. Create 2 simple models that violate some chain rules and document them.
+
+The system can automatically pass information between services with the same schemas (output = input). However, it can not perform an implicit conversion between different types. The example `AnalyticsCompany.calculateAggregate` requires a different type of input than what `Moodle.calculateGrades` returns. An explicit conversion can be specified using a `mapping` during the step.
+
+```
+// Without mapping
+service chain CollectUniversityRankingData {
+    first University.students
+    then Moodle.calculateGrades
+    // Error: incompatible data types: 
+    //  Moodle.calculateGrades returns (StudentGrade) while 
+    //  AnalyticsCompany.calculateAggregate requires (PseudonymizedStudentGrade)!
+    then AnalyticsCompany.calculateAggregate
+    then QSWorldUniversity.recordAggregate
+}
+// With mapping
+service chain CollectUniversityRankingData {
+    first University.students
+    then Moodle.calculateGrades
+    then AnalyticsCompany.calculateAggregate {
+        id <- studentId
+        year <- year
+        term <- term
+        courseName <- courseName
+        credits <- credits
+        signature <- signature
+        finalGrade <- finalGrade
+    }
+    then QSWorldUniversity.recordAggregate
+}
+```
+
+✏️ Extend the steps with optional mappings. Make sure to correctly implement the scoping between the arrows' left and right sides. Write a validation check that returns `error` markers where implicit conversion is not allowed!
+
+📋 You should be able to parse the provided example without errors.
+
+With the type-compatibility issue handled, the consent violation problem remains. In the above example, we can see that although Student did not give consent to AnalyticsCompany to handle their data, they have indirectly received it. Notice that even though `schema PseudonymizedStudentGrade.id` is not annotated as PII, its value is derived from one (studentId), which is a consent violation!
+
+```
+service chain CollectUniversityRankingData {
+    then Moodle.calculateGrades
+    then AnalyticsCompany.calculateAggregate {
+        // Error: AnalyticsCompany.calculateAggregate receives unconsented PII data through 'studentId'!
+        id <- studentId
+    }
+}
+```
+
+PII violations can be handled by pseudonymizing data inside a mapping using the `pseudonymize(value)` keyword.
+
+```
+service chain CollectUniversityRankingData {
+    then Moodle.calculateGrades
+    then AnalyticsCompany.calculateAggregate {
+        id <- pseudonymize(studentId)
+    }
+}
+```
+
+✏️ Next, implement a validation check returning `error` markers at PII consent violations and extend the language with the `pseudonymize` keyword, which solves the error.
+
+✏️ Finally, consider additional ways private information may leak to non-consented stakeholders and create validation checks for them.
+
+<details>
+<summary>Hint</summary>
+What about PII data in implicit conversions?
+</details>
+
+📋 Create 3 models showcasing the final suite of consent violation checks, and document your findings. Would you consider this DSL helpful in defining complex consent-aware PII service chains? What would make it more helpful?
 
 ## Extra Task: VSCode Extension Package (3 IMSc points)
 
-✏️ Bundle the VSCode extension in a `.vsix` file, and install it directly to your VSCode. Try it out.
+In this session, we used development-grade bundles of our application to run and debug them; however, this is not optimal in production. Additionally, users of the extension may not want to compile the extension themselves but install it from the [VSCode extension marketplace](https://code.visualstudio.com/docs/editor/extension-marketplace). [Publishing an extension](https://code.visualstudio.com/api/working-with-extensions/publishing-extension) makes it available to any user with compatible VSCode installation.
+
+✏️ Bundle the VSCode extension into a `.vsix` file using the `vsce` tool created by Microsoft. Make sure to configure the tool correctly (e.g., which files to include?), and do not bundle development-grade artifacts!
+
+> [!TIP]
+> Look around in the `package.json` file for predefined scripts. You can also define your own bundling scripts as needed!
+
+📋 Install the resulting `.vsix` file into your host VSCode application, and try your models created before! Does it function as the development version?
+
+> [!CAUTION]
+> Do not try to run the `web:build` script to build a production-grade bundle of the web application! Unfortunately, it seems the current version does not work correctly due to a library loading error.
