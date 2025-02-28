@@ -112,12 +112,16 @@ graph LR
 ✏️ To start our extension, open a new folder in the extension host, and then create a new `students.dataspace` file inside. Paste the following code inside your newly created file:
 
 ```
+schema dataType
 schema StudentData {
-    
+    age: number
+    age: number
+    @PPI Id: string
 }
+schema StudentData
 ```
 
-📋 Check: the file should be syntax hightlighted, and the editor should give you content assist. Do you notice anything strange? What are the yellow markers? What section of the code causes them?
+📋 Check: the file should be syntax hightlighted, and the editor should give you content assist. Do you notice anything strange? What are the yellow/red markers? What section of the code causes them?
 
 ---
 
@@ -125,11 +129,11 @@ schema StudentData {
 
 ℹ️ This launch configuration starts an extension host with our `data-space-editor` extension installed, and attaches a debugger to it. It also configures the LSP server to run in debug mode, and starts a second **attach** task, which connects to the LSP server itself. 
 
-ℹ️ If everything worked correctly, VSCode should break at the first character of the `is.js` file. Resume execution to start the language services.
-
 ⚠️ Please, make sure to have a `.dataspace` file in the workspace before running the debugger launch configurations! Some synchronization is needed between the extension, lsp, and the two debuggers. Since the LSP server will wait for a debugger, it will only start after someone attaches to it (even though the extension is already running). However, the extension only activates if there is a `.dataspace` file present in the workspace, otherwise the LSP server is not started. Altough the LSP debugger is configured with a 2 minute timeout window, there is a possibility it timeouts before the LSP server is started, deadlocking the language service. 
 
 🆘 To fix, stop the started processes, create a `.dataspace` file using the previous launch configuration, and retry this one.
+
+📋 If everything worked correctly, VSCode should break at the first character of the `is.js` file. Resume execution to start the language services.
 
 ✏️ Next, place a break point in the `data-space-validator.ts#validateCapitalizedSchemas()` function, and edit your `.dataspace` file.
 
@@ -143,50 +147,47 @@ schema StudentData {
 
 ✏️ To do so, run it using the familiar `node dist/cli/main.cjs validate path/to/your/file.dataspace` command. Try it with some deliberately incorrect files (syntacically, semantically).
 
-📋 Document your results! Try it with syntacical and semantical errors. Make sure to keep your models in separate files!
+📋 Document your results! Try it with syntacical and semantical errors. Make sure to store your example models as well!
 
 💡 Optionally, you can also try out the web editor, by starting a development server using the `npm run web:dev` command, and navigating to the specified url. Make sure to stop the server once done, as it consumes a lot of resources!
 
 ## Task 2: Stakeholder Specification (3 points)
 
-ℹ️ The Schema language has already been defined for you, now, you will extend it with *Stakeholders*. The Schema language allows you to define data in a *flat record* form: instead of hierarchical data with composite schema definitions, each datapoint can be considered a record of that data, containing all the necessary information. This way, the data can be streamed in real time through the service chain.
+ℹ️ The Schema language allows you to define data in a *flat record* form: instead of hierarchical data with composite schema definitions, each datapoint can be considered a record of that data, containing all the necessary information to peace it back together. This way, the data can be streamed in real time through the service chain, but it also simplifies the language for the purposes of this laboratory session.
+
+ℹ️ Here is the StudentData in record form, introduced in the previous laboratory session. You can use basic built-in types, and can annotate *PPI* fields with `@PPI`.
 
 ```
 schema StudentData {
     @PPI name: string
     @PPI id: string
     age: number
-    year: number
-    term: string
-	courseName: string
-	credits: number
-	signature: boolean
-	finalGrade: number
 }
 ```
 
-ℹ️ Stakeholders are people or agancies, that can *own*, be a *subject of*, *provide services* to process, or *consume* data. If a stakeholder is a *subject of* another stakeholder's data, it may give *constent to* specific stakeholders. Consent is explicit: not giving consent means the given stakeholder **MUST NOT** gain access to data annotated with `@PPI`.
+ℹ️ Stakeholders are people or agancies, that can *own*, be a *subject of*, *provide services* to process, or *consume* data sets. If a stakeholder is a *subject of* another stakeholder's data, it may give *constent to* specific stakeholders to access their personal information. Consent is explicit: not giving consent means the given stakeholder **MUST NOT** gain access PPI data!
 
 ```
-stakeholder BME {
+stakeholder University {
     owns dataset studentData : StudentData
 }
 stakeholder Student {
-    subject of BME.studentData {
-        gives consent to S1
+    subject of University.studentData {
+        gives consent to Moodle
     }
 }
-stakeholder S1 // can receive BME.studentData with PPI data
-stakeholder S2 // must not receive BME.studentData with PPI data
+stakeholder Moodle // can receive University.studentData with PPI data
+stakeholder AnalyticsCompany // must not receive UniversityDataBank.studentData with PPI data
+stakeholder QSWorldUniversity // must not receive UniversityDataBank.studentData with PPI data
 ```
 
-ℹ️ In Langium, references are resolved by the **Scope Provider**. The default scope provider implementation resolves the *fully qualified names* available in the model. However, there are cases when we want to calculate the scope based on *semantics*. For example, `BME.studentData` does not resolve by default, because there is no element with that FQN. To fix this, we can extend `data-space-scope-provider.ts` to return the the data sets contained in the references stakeholder in the scope, so Langium can find and link the elements.
+ℹ️ In Langium, references are resolved by the **Scope Provider**. The default scope provider implementation resolves to the *fully qualified names* available in the model. This works well enough by default, however, there are cases when we want to calculate the scope based on language *semantics*. For example, `BME.studentData` does not resolve by default, because there is no element with that FQN, but we know, that after the dot we have access to the properties of `BME`. To fix this, we can extend `data-space-scope-provider.ts` to return the the data sets contained in the references stakeholder in the scope, so Langium can find and link the elements.
 
-✏️ Extend `data-space.langium` with Stakeholders using the example provided, and extend `data-space-scope-provider.ts` to return the relevant scope when resolving `stakeholder.dataset` references. For now, just implement the `owns dataset ...` and `subject of ...` parts.
+✏️ Extend `data-space.langium` with Stakeholders using the example provided. For now, just implement the `owns dataset ...` and `subject of ...` parts.
 
 🔍 If stuck, you should consult the Langium reference and examples documentation.
 
-📋 You should be able to parse the example model.
+📋 You should be able to parse the example model. Try to play with the editor. Does it function like you expected?
 
 <details>
 <summary>Hint for the Grammar</summary>
@@ -237,17 +238,48 @@ if (context.property === 'dataSet' && isSubjectOfRelation(context.container)) {
 
 ℹ️ Stakeholders may also *provide services* and *consume datasets*. Services take incoming *records* and return other *records*, both specified in terms of Schema definitions.
 
+TODO: BETTER EXAMPLES
+
 ```
-stakeholder BME {
-    owns dataset studentData : StudentData
+schema StudentGrade {
+    @PPI name: string
+    @PPI id: string
+    year: number
+    term: string
+	courseName: string
+	credits: number
+	signature: boolean
+	finalGrade: number
 }
-stakeholder Student {
-    subject of BME.studentData {
-        gives consent to S1
-    }
+schema PseudonymizedStudentGrade {
+    id: string
+    year: number
+    term: string
+	courseName: string
+	credits: number
+	signature: boolean
+	finalGrade: number
 }
-stakeholder S1 // can receive BME.studentData with PPI data
-stakeholder S2 // must not receive BME.studentData with PPI data
+schema StudentAggregate {
+    id: string
+    year: number
+    term: string
+	credits: number
+    average: number
+    correctedAverage: number
+}
+stakeholder Moodle {
+    // can receive University.studentData with PPI data
+    provides service grade: StudentData -> StudentGrade
+}
+stakeholder AnalyticsCompany {
+    // must not receive University.studentData with PPI data
+    provides service aggregate: PseudonymizedStudentGrade -> StudentAggregate
+}
+stakeholder QSWorldUniversity {
+    // must not receive University.studentData with PPI data
+    consumes dataset record: StudentAggregate
+}
 ```
 
 ✏️ Extend the language with `provies service` and `consumes dataset` elements.
