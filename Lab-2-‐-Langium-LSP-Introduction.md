@@ -238,33 +238,31 @@ if (context.property === 'dataSet' && isSubjectOfRelation(context.container)) {
 
 ℹ️ Stakeholders may also *provide services* and *consume datasets*. Services take incoming *records* and return other *records*, both specified in terms of Schema definitions.
 
-TODO: BETTER EXAMPLES
-
 ```
 schema StudentGrade {
     @PPI name: string
     @PPI id: string
     year: number
     term: string
-	courseName: string
-	credits: number
-	signature: boolean
-	finalGrade: number
+    courseName: string
+    credits: number
+    signature: boolean
+    finalGrade: number
 }
 schema PseudonymizedStudentGrade {
     id: string
     year: number
     term: string
-	courseName: string
-	credits: number
-	signature: boolean
-	finalGrade: number
+    courseName: string
+    credits: number
+    signature: boolean
+    finalGrade: number
 }
 schema StudentAggregate {
     id: string
     year: number
     term: string
-	credits: number
+    credits: number
     average: number
     correctedAverage: number
 }
@@ -296,4 +294,12 @@ stakeholder QSWorldUniversity {
 
 ## Task 3: Service Chain Specification (5 points)
 
+✏️ Extend with service chain definition (language + grammar)
+
+✏️ Implement validation rules checking the compliant passing of PPI data.
+
+📋 Check your implementation. Create models
+
 ## Extra Task: VSCode Extension Package (3 IMSc points)
+
+✏️ Bundle the VSCode extension in a `.vsix` file, and install it directly to your VSCode. Try it out.
