@@ -44,7 +44,7 @@ Developing domain-specific languages is a difficult process, which is made even 
 
 Langium is a modern language engineering tool with first-class support for LSP, written for the web. Langium provides a project generator using the [Yeoman generator](https://www.npmjs.com/package/yeoman-generator). However, it uses outdated and vulnerable packages, which are not recommended today. To save time, we have assembled a starter project with all the required scaffolding already in place and up-to-date, so you don't have to. **You can find the starter project at the [`lab-2`](https://github.com/ftsrg-edu/ase-labs/tree/lab-2) branch of this repository.**
 
-We use Langium to define the grammar and generate the necessary infrastructure to run our language server. We are using three applications: 1) a CLI application that validates the `.dataspace` files and writes out the result; 2) a VS Code extension to develop `.dataspace` models; and 3) a web application showcasing the browser support.
+We use Langium to define the grammar and generate the necessary infrastructure to run our language server. We have defined three applications: 1) a CLI application that validates the `.dataspace` files and writes out the result; 2) a VS Code extension to develop `.dataspace` models; and 3) a web application showcasing the browser support.
 
 ### Project Structure
 
@@ -78,7 +78,7 @@ data-space-editor/
 
 **data-space-scope-provider.ts (*)**: By default, references are resolved using the FQN of the elements. However, there are some cases when we want to resolve specific parts of the model based on semantic data. We have prepared the skeleton of the scope providing logic for you here.
 
-💡 If you are interested, feel free to look around in the code base and figure out how the LSP is set up to run across the 3 platforms.
+💡 If you are interested, look around the code base and figure out how the LSP is set up to run across the 3 platforms.
 
 ### Build Workflow
 
@@ -101,23 +101,18 @@ We are running the same *Type Checker* and *Linter* steps as before, but now our
 
 ### Running Example
 
-The QS World University ranking is a well-known ranking of universities across the world. This running example describes a service chain that connects an imagined University to this ranking service while respecting the Students' PII consents.
+The QS World University ranking is a well-known ranking of universities worldwide. This running example describes a service chain that connects an imagined University to this ranking service while respecting the Students' PII consent.
 
-The system has multiple stakeholders. The **University** has a list of their **Student**s and their personal information, but their grades are stored in the **Moodle** system. Moodle can map each student to their grades. Since **QSWorldUniversity** does not (and should not) trust the University to calculate the aggregate data, we offload the task to a mutually agreed upon **AnalyticsCompany**. Finally, the aggregate results are sent to the QSWorldUniversity database.
+The system has multiple stakeholders. The **University** has a list of their **Students** and their personal information, but their grades are stored in the **Moodle** system. Moodle can map each student's grades. Since **QSWorldUniversity** does not (and should not) trust the University to calculate the aggregate data, we offload the task to a mutually agreed upon **AnalyticsCompany**. Finally, the aggregate results are sent to the QSWorldUniversity database.
 
 ```mermaid  
 flowchart TB
   A[University] -->|students| B(Moodle)
   B -->|student grades| C(AnalyticsCompany)
   C -->|aggregate| D[QSWorldUniversity]
-  style A stroke:#000000,fill:#E1F0D4 
-  style B stroke:#000000,fill:#C3EFE0 
-  style C stroke:#000000,fill:#F6ACD8
-  style D stroke:#000000,fill:#F6ACD8
 ```
 
-PII concerns arise from the fact that Students are *subject of* the University's student data, and they can decide who they consent to process their personal data. In this example, the Students gave explicit permission to Moodle (and University, since they hold the data). In this laboratory, your job will be to create a domain-specific language using which we can describe this model, and which provides automatic validation checks, such as complience to the PII consents of the relevant stakeholders.
-
+PII concerns arise from the fact that Students are *subject of* the University's student data, and they can decide who they consent to process their personal data. In this example, the Students gave explicit permission to Moodle (and University, since they hold the data). Now, your job will be to create a domain-specific language that allows the specification of models such as this example while providing compliance validation checks to ensure PII consents are respected.
 
 ### Task 1: Project Onboarding (2 points)
 
@@ -148,7 +143,7 @@ schema StudentData
 
 ---
 
-✏️ Now that you have a working extension host, you can try to use the debugger! To do so, open the `Run and Debug` view (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>), and choose the `Run Extension (LSP debug) + Attach to Language Server` launch configuration!
+✏️ Now that you have a working extension host, you can use the debugger! To do so, open the `Run and Debug` view (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>), and choose the `Run Extension (LSP debug) + Attach to Language Server` launch configuration!
 
 This launch configuration builds the project, starts an extension host with the `data-space-editor` extension installed, and attaches a debugger. It also configures the LSP server to run in debug mode and starts a second **attach** task, which connects to the LSP server. 
 
@@ -168,19 +163,19 @@ If everything works correctly, VSCode should pause execution at the first charac
 
 ---
 
-The CLI and Web components are examples of how to use the technology in different contexts. In the next laboratory sessions, the CLI component will be used to generate code, however, in the current one we will use it to validate `.dataspace` files.
+The Cli and Web components are examples of how to use the technology in different contexts. In the next laboratory sessions, the CLI component will be used to generate code, however, in the current one we will use it to validate `.dataspace` files.
 
 ✏️ To do so, run it using the familiar `node dist/cli/main.cjs validate path/to/your/file.dataspace` command. Try it with 1 deliberately (syntactically and semantically) incorrect file.
 
 📋 **CHECK:** Document your results!
 
-💡 Optionally, you can also try out the web editor by starting a development server using the `npm run web:dev` command and navigating to the specified URL. Make sure to stop the server once done, as it consumes a lot of resources!
+💡 Optionally, you can try out the web editor by starting a development server using the `npm run web:dev` command and navigating to the specified URL. Stop the server once done, as it consumes a lot of resources!
 
-💡 There are additional scripts inside the `package.json` file providing various useful configurations. You can play around with them, but note that misuse may break your project!
+💡 There are additional scripts inside the `package.json` file providing various useful configurations. You can play around with them, but misuse may break your project!
 
 ### Task 2: Stakeholder Specification (3 points)
 
-The starting project contains a schema language for specifying the structure of the used data in a *flat record* form. Instead of hierarchical data with composite schema definitions, each data point can be considered a record of that data, containing all the necessary information to piece it back together. This way, the data can be streamed in real-time through the service chain, and it also simplifies the language for the purposes of this laboratory session.
+The starting project contains a schema language for specifying the structure of the used data in a *flat record* form. Instead of hierarchical data with composite schema definitions, each data point can be considered a record of that data, containing all the necessary information to piece it back together. This way, the data can be streamed in real time through the service chain, and it also simplifies the language for the purposes of this laboratory session.
 
 Here is the StudentData in record form, similar to how it was introduced in the last laboratory session. `name` and `studentId` are annotated with `@PII`, as they are identifying information of the students. 
 
@@ -192,7 +187,7 @@ schema StudentData {
 }
 ```
 
-Stakeholders are people or agencies that can *own*, be a *subject of*, *provide services* to process, or *consume* data sets. If a stakeholder is a *subject of* another stakeholder's data, it may give *consent to* specific stakeholders to access their personal information **in the specified data set**. Consent is explicit: not giving consent means the given stakeholder **MUST NOT** gain access to their PII data in the specified data set! The only exception is the owner of the data set, as they are implicitly given consent (otherwise they could not own it).
+Stakeholders are people or agencies that can *own*, be a *subject of*, *provide services* to process, or *consume* data sets. If a stakeholder is a *subject of* another stakeholder's data, it may give *consent to* specific stakeholders to access their personal information **in the specified data set**. Consent is explicit: not giving consent means the given stakeholder **MUST NOT** gain access to their PII data in the specified data set! The only exception is the owner of the data set, as they are implicitly given consent (otherwise, they could not own it).
 
 ```
 stakeholder University {
@@ -208,16 +203,14 @@ stakeholder AnalyticsCompany // must not receive University.students with PII da
 stakeholder QSWorldUniversity // must not receive University.students with PII data
 ```
 
-In Langium, references are resolved by the **Scope Provider**. The default scope provider implementation resolves to the *fully qualified names* available in the model. This works well enough by default, however, there are cases when we want to calculate the scope based on language *semantics*. For example, `University.students` is not resolved by default because there is no element with that FQN, but we know that after the dot, we have access to the properties of `University`. To fix this, we can extend `data-space-scope-provider.ts` to return the data sets contained in the referenced stakeholder, so Langium can find and link the elements.
+In Langium, references are resolved by the **Scope Provider**. The default scope provider implementation resolves to the *fully qualified names* available in the model. This works well enough by default. However, there are cases when we want to calculate the scope based on language *semantics*. For example, `University.students` is not resolved by default because there is no element with that FQN. Still, we know that after the dot, we have access to the properties of `University`. To fix this, we can extend `data-space-scope-provider.ts` to return the data sets contained in the referenced stakeholder so Langium can find and link the elements.
 
 ✏️ Extend `data-space.langium` with Stakeholders using the example provided. For now, only implement the `owns dataset ...` and `subject of ...` parts.
 
 🔍 If stuck, you should consult the Langium reference and examples documentation.
 
 > [!TIP]
-> VSCode may get out of sync with the generated Langium files, and the integrated ESLint extension may find problems that are not real anymore. You can restart the ESLint extension by opening the Command Palette (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>), and running the `ESLint: Restart ESLint Server` command.
-
-📋 **CHECK:** You should be able to parse the example model defined above. Try to play with the editor. Does it function like you expected?
+> VSCode may get out of sync with the generated Langium files, and the integrated ESLint extension may find problems that are not real anymore. You can restart the ESLint extension by opening the Command Palette (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) and running the `ESLint: Restart ESLint Server` command.
 
 <details>
 <summary>Hint for the Grammar</summary>
@@ -264,9 +257,11 @@ if (context.property === 'dataSet' && isSubjectOfRelation(context.container)) {
 ```
 </details>
 
+📋 **CHECK:** You should be able to parse the example model defined above. Try to play with the editor. Does it function like you expected?
+
 ---
 
-Stakeholders can *provide services* and *consume datasets*. With Services, stakeholders can provide additional functionality. Services take input and provide some output, both in the specified Schema. Data set consumpion works similarly, except, they do not return any data.
+Stakeholders can *provide services* and *consume datasets*. With Services, stakeholders can provide additional functionality. Services take input and provide some output, both in the specified Schema. Data set consumpion works similarly, except they do not return any data.
 
 ```
 schema StudentGrade {
@@ -365,7 +360,7 @@ export class DataSpaceValidator {
 
 ### Task 3: Service Chain Specification (5 points)
 
-Modeling of the dataflow inside the system can be done using **service chain**s. Service chains start at some owned data set, go through steps of services, mapping outputs to inputs, and end when some stakeholder consumes it.
+The data flow inside the system can be modeled using **service chain**s. Service chains start at some owned data set, go through steps of services, map outputs to inputs, and end when some stakeholder consumes it.
 
 ```
 service chain CollectUniversityRankingData {
@@ -376,7 +371,7 @@ service chain CollectUniversityRankingData {
 }
 ```
 
-This service chain models the dataflow of the running example system.
+This service chain models the data flow of the running example system.
 
 ✏️ Extend the language with service chain definitions. Ensure (with either the grammar or by specifying validation checks) that the chain must start with a dataset, go through services, and end with a consumer.
 
@@ -384,7 +379,7 @@ This service chain models the dataflow of the running example system.
 
 ---
 
-The system can automatically forward information between services with the same schemas (output schema = input schema). However, it can not perform implicit conversion between types. The example `AnalyticsCompany.calculateAggregate` requires a different type of input than what `Moodle.calculateGrades` returns. An explicit conversion can be specified using a `mapping` during the step.
+The system can automatically forward information between services with the same schemas (output schema = input schema). However, it can not perform implicit conversion between types. The example `AnalyticsCompany.calculateAggregate` requires a different type of input than what `Moodle.calculateGrades` returns. As part of the step, an explicit conversion can be specified using a `mapping`.
 
 ```
 // Without mapping
@@ -414,12 +409,12 @@ service chain CollectUniversityRankingData {
 }
 ```
 
-✏️ Write a validation check that returns `error` markers where implicit conversion is not allowed! The message does not have to be as detailed as in the example above!
+✏️ Write a validation check that returns `error` markers where implicit conversion is not allowed! The message does not have to be as detailed as the example above!
 
-✏️ Extend the steps with value mappings. Make sure to correctly implement the scoping between the arrows' left and right sides.
+✏️ Extend the steps with value mappings. Make sure to correctly implement the scoping between the arrows' left and right sides: the left should scope the input, while the right should scope the output schema.
 
 > [!TIP]
-> You should define a helper function for calculating any step's (first, intermediate, final) input/output types.
+> You should define helper functions for calculating any step's (first, intermediate, final) input/output types.
 
 ✏️ Extend the validation check to check if the mapping is incomplete, i.e., there are fields in the input schema that do not have an associated value mapping!
 
@@ -443,14 +438,14 @@ service chain CollectUniversityRankingData {
 
 <details>
 <summary>Hint</summary>
-The fields of last step's output schema minus the fields of the current step's input schema must be zero.
+The fields of the last step's output schema minus the fields of the current step's input schema must be empty.
 </details>
 
 📋 **CHECK:** You should be able to parse the provided example without errors.
 
 ---
 
-With the type-compatibility issue handled, the consent violation problem remains. In the below example, we can see that although Student did not give consent to AnalyticsCompany to handle their data, they have indirectly received it. Notice that even though `schema PseudonymizedStudentGrade.id` is not annotated as PII, its value is derived from one (studentId), which is a consent violation!
+With the type-compatibility issue handled, the consent violation problem remains. In the below example, we can see that although Student did not give consent to AnalyticsCompany to handle their data, they have indirectly received it. Notice that even though `PseudonymizedStudentGrade.id` is not annotated as PII, its value is derived from one (studentId), which is a consent violation!
 
 ```
 service chain CollectUniversityRankingData {
@@ -487,41 +482,41 @@ service chain CollectUniversityRankingData {
 }
 ```
 
-PII data is propagated through the system one-by-one through the steps. The propagation starts at the first step, initiated from the owned data set. If there is no mapping specified (so the types are equivalent) between steps, the tracked PII fields stay the same. Otherwise, PII-ness is propagated to the fields specified on the left hand side of the mappings. For example, 'id' becomes a PII data holder, since it is on the left hand side of 'studentId' in the mapping. If the right hand side is surrounded by a `pseudonymize` keyword, the PII-ness is not propagated to the left hand side.
+PII data is propagated through the system one by one through the steps. The propagation starts at the first step, initiated from the owned data set. If no mapping is specified (so the types are equivalent) between steps, the tracked PII fields stay the same. Otherwise, PII-ness is propagated to the fields specified on the left-hand side of the mappings. For example, 'id' becomes a PII data holder since it is on the left-hand side of 'studentId' in the mapping. If the right-hand side is surrounded by a `pseudonymize` keyword, the PII-ness is not propagated to the left-hand side.
 
-If a Service receives any PII data we must assume it returns it in its output as well. As an over-approximation, each of the PII fields of the output schema will be tracked as PII, since we know nothing about the internal logic of the services.
+When a Service receives any PII data, we must assume it returns it in its output as well. As an over-approximation, each of the PII fields of the output schema will be tracked as PII since we know nothing about the internal logic of the services.
 
-Validation error should arise whenever a PII value reaches a Stakeholder (through a Service or Consume) that is not explicitly on the `gives consent to` list of the described Stakeholder.
+A validation error should arise whenever a PII value reaches a Stakeholder (through a Service or Consume) not explicitly on the `gives consent to` list of the described Stakeholder.
 
 ✏️ Implement a validation check returning `error` markers at PII consent violations and extend the language with the `pseudonymize` keyword, which solves the error.
 
 <details>
 <summary>Hint 1</summary>
-First step: calculate the stakeholders whoose PII data the service chain can leak, and the stakeholders that are consented to use it.
+First step: calculate the stakeholders whose PII data the service chain can leak and the stakeholders that are allowed to use it.
 </details>
 
 <details>
 <summary>Hint 2</summary>
-Second step: propagate the fields' PII-ness through the steps (and mappings). The use of `pseudonymize()` keyword or omitting the field on the rights hand sides of mappings stops the propagation.
+Second step: propagate the fields' PII-ness through the steps (and mappings). The use of `pseudonymize()` keyword or omitting the field on the right-hand sides of mappings stops the propagation.
 </details>
 
 <details>
 <summary>Hint 3</summary>
-Last step: at each step, check if the current propagated PII data arrived at a non-consented stakeholder. If yes, mark the place with error, and stop the validation.
+Last step: check if the current propagated PII data arrived at a non-consented stakeholder at each step. If yes, mark the place with an error and stop the validation.
 </details>
 
-📋 **CHECK:** Create 3 models showcasing the final suite of consent violation checks, and document your findings. Try 1-1 model in the validator CLI component and the Web component as well.
+📋 **CHECK:** Create 3 models showcasing the final suite of consent violation checks, and document your findings. Try 1-1 models in the validator Cli component and the Web component as well.
 
 ## Extra Task: VSCode Extension Package (3 IMSc points)
 
-In this session, we used development-grade bundles of our application to run and debug them; however, this is not optimal in production. Additionally, users of the extension may not want to compile the extension themselves but install it from the [VSCode extension marketplace](https://code.visualstudio.com/docs/editor/extension-marketplace). [Publishing an extension](https://code.visualstudio.com/api/working-with-extensions/publishing-extension) makes it available to any user with compatible VSCode installation.
+In this session, you used development-grade bundles of your application to run and debug them; however, this is not optimal in production. Additionally, users of the extension may not want to compile the extension themselves, but install it from the [VSCode extension marketplace](https://code.visualstudio.com/docs/editor/extension-marketplace). [Publishing an extension](https://code.visualstudio.com/api/working-with-extensions/publishing-extension) makes it available to any user with a compatible VSCode installation.
 
 ✏️ Bundle the VSCode extension into a `.vsix` file using the `vsce` tool created by Microsoft. Make sure to configure the tool correctly (e.g., which files to include?), and do not bundle development-grade artifacts!
 
 > [!TIP]
 > Look around in the `package.json` file for predefined scripts. You can also define your own bundling scripts as needed!
 
-📋 Install the resulting `.vsix` file into your host VSCode application, and try your models created before! Does it function as the development version?
-
 > [!CAUTION]
-> Do not try to run the `web:build` script to build a production-grade bundle of the web application! Unfortunately, it seems the current version does not work correctly due to a library loading error.
+> Do not try to run the `web:build` script to build a production-grade bundle of the web application! Unfortunately, the current version does not work correctly due to a library loading error.
+
+📋 Install the resulting `.vsix` file into your host VSCode application, and try your models created before! Does it function as the development version?
