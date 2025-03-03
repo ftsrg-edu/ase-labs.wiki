@@ -465,6 +465,7 @@ service chain CollectUniversityRankingData {
         signature <- signature
         finalGrade <- finalGrade
     }
+    then QSWorldUniversity.recordAggregate
 }
 ```
 
@@ -482,6 +483,7 @@ service chain CollectUniversityRankingData {
         signature <- signature
         finalGrade <- finalGrade
     }
+    then QSWorldUniversity.recordAggregate
 }
 ```
 
