@@ -358,6 +358,8 @@ export class DataSpaceValidator {
 ```
 </details>
 
+📋 **CHECK:** You should be able to parse the example model defined above. Construct 1 deliberately incorrect model, to showcase the validation checks. Document your results!
+
 ### Task 3: Service Chain Specification (5 points)
 
 The data flow inside the system can be modeled using **service chain**s. Service chains start at some owned data set, go through steps of services, map outputs to inputs, and end when some stakeholder consumes it.
@@ -519,4 +521,4 @@ In this session, you used development-grade bundles of your application to run a
 > [!CAUTION]
 > Do not try to run the `web:build` script to build a production-grade bundle of the web application! Unfortunately, the current version does not work correctly due to a library loading error.
 
-📋 Install the resulting `.vsix` file into your host VSCode application, and try your models created before! Does it function as the development version?
+📋 **CHECK:** Install the resulting `.vsix` file into your host VSCode application, and try your models created before! Does it function as the development version?
