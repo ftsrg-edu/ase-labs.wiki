@@ -507,7 +507,7 @@ Second step: propagate the fields' PII-ness through the steps (and mappings). Th
 Last step: check if the current propagated PII data arrived at a non-consented stakeholder at each step. If yes, mark the place with an error and stop the validation.
 </details>
 
-📋 **CHECK:** Create 3 models showcasing the final suite of consent violation checks, and document your findings. Try 1-1 models in the validator Cli component and the Web component as well.
+📋 **CHECK:** Create 3 models showcasing the final suite of consent violation checks, and document your findings. Try the models in the validator Cli component as well.
 
 ## Extra Task: VSCode Extension Package (3 IMSc points)
 
