@@ -207,7 +207,7 @@ In Langium, references are resolved by the **Scope Provider**. The default scope
 
 ✏️ Extend `data-space.langium` with Stakeholders using the example provided. For now, only implement the `owns dataset ...` and `subject of ...` parts.
 
-> [!TIP]
+> [!NOTE]
 > For the changes to take effect in the `.langium` file, make sure to run the `npm run build` or `npm run langium` (which is a part of `build`) to generate the associated TS code.
 
 🔍 If stuck, you should consult the Langium reference and examples documentation.
