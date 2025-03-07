@@ -97,6 +97,14 @@ graph LR
 
 We are running the same *Type Checker* and *Linter* steps as before, but now our bundling is performed for the *cli* and *VSCode* environments by *esbuild* and for the *web* by *vite*. All build scripts are defined inside the *package.json* file, e.g., `build` or `check`.
 
+To decrease compilation time and compute cost, the `assemble` script skips the linting and typecheck steps. You can use this script to assemble a working version of the project, you should execute `check` from time to time, to make sure the project does not contain ill-formed code!
+
+#### Watching
+
+As with most web-based toolchains, this build workflow also supports the watch-based building of the project. Watch means the files are continuously scanned for changes, and the project is (incrementally) rebuilt if a change is detected. You can run the `watch:all` script in the background to use this functionality. Make sure to remove the `Build` dependency from the launch configuration!
+
+Although it is supported, we only recommend this build mode if you have experience with the technology - there are peculiar ways it can break if you are not careful.
+
 ## Tasks
 
 ### Running Example
@@ -114,7 +122,7 @@ flowchart TB
 
 PII concerns arise from the fact that Students are *subject of* the University's student data, and they can decide who they consent to process their personal data. In this example, the Students gave explicit permission to Moodle (and University, since they hold the data). Now, your job will be to create a domain-specific language that allows the specification of models such as this example while providing compliance validation checks to ensure PII consents are respected.
 
-### Task 1: Project Onboarding (2 points)
+### Task 0: Project Onboarding (0 points)
 
 As the first task, let's familiarize yourself with the build and development environment! The starter project contains some *launch* configurations that can be used to run and debug the VSCode extension.
 
@@ -139,7 +147,7 @@ schema StudentData {
 schema StudentData
 ```
 
-📋 **CHECK:** The file should be syntax highlighted, and the editor should give you content assist. Do you notice anything strange? What are the yellow/red markers? What section of the code causes them?
+📋 **CHECK:** The file should be syntax highlighted, and the editor should give you content assist. Do you notice anything strange? What are the yellow/red markers?
 
 ---
 
@@ -156,24 +164,32 @@ If everything works correctly, VSCode should pause execution at the first charac
 
 ✏️ Next, place a breakpoint at the first line of the `data-space-validator.ts#validateCapitalizedSchemas()` function, and edit your `.dataspace` file.
 
+📋 **CHECK:** If done correctly, VSCode should break at the set breakpoint.
+
 > [!WARNING]
 > Due to a limitation in VSCode, compound launch configurations do not stop as one. As a result, if you stop the extension host, the remote debugger will still run, preventing you from starting a new extension host with <kbd>F5</kbd>. To fix it, make sure to always stop it manually.
 
-📋 **CHECK:** If done correctly, VSCode should break at the set breakpoint. Feel free to play around with the debugger!
+---
+
+Whenever you change your code and rebuild the project, you can skip restarting the extension host by instead reloading it (<kbd>Ctrl</kbd> + <kbd>R</kbd>).
+
+✏️ Change some code in the extension (e.g,. the validation function), rebuild the project by running `npm run assemble`, and reload the extension.
+
+📋 **CHECK:** The extension host should restart, and your changes should take effect almost instantly.
 
 ---
 
 The Cli and Web components are examples of how to use the technology in different contexts. In the next laboratory sessions, the CLI component will be used to generate code, however, in the current one we will use it to validate `.dataspace` files.
 
-✏️ To do so, run it using the familiar `node dist/cli/main.cjs validate path/to/your/file.dataspace` command. Try it with 1 deliberately (syntactically and semantically) incorrect file.
+✏️ To do so, run it using the familiar `node dist/cli/main.cjs validate path/to/your/file.dataspace` command.
 
-📋 **CHECK:** Document your results!
+📋 **CHECK:** The application should list all syntactical and semantical issues in the model.
 
 💡 Optionally, you can try out the web editor by starting a development server using the `npm run web:dev` command and navigating to the specified URL. Stop the server once done, as it consumes a lot of resources!
 
 💡 There are additional scripts inside the `package.json` file providing various useful configurations. You can play around with them, but misuse may break your project!
 
-### Task 2: Stakeholder Specification (3 points)
+### Task 1: Stakeholder Specification (2 points)
 
 The starting project contains a schema language for specifying the structure of the used data in a *flat record* form. Instead of hierarchical data with composite schema definitions, each data point can be considered a record of that data, containing all the necessary information to piece it back together. This way, the data can be streamed in real time through the service chain, and it also simplifies the language for the purposes of this laboratory session.
 
@@ -203,23 +219,9 @@ stakeholder AnalyticsCompany // must not receive University.students with PII da
 stakeholder QSWorldUniversity // must not receive University.students with PII data
 ```
 
-In Langium, references are resolved by the **Scope Provider**. The default scope provider implementation resolves to the *fully qualified names* available in the model. This works well enough by default. However, there are cases when we want to calculate the scope based on language *semantics*. For example, `University.students` is not resolved by default because there is no element with that FQN. Still, we know that after the dot, we have access to the properties of `University`. To fix this, we can extend `data-space-scope-provider.ts` to return the data sets contained in the referenced stakeholder so Langium can find and link the elements.
+✏️ The grammar definition of the language is contained in the `data-space.langium` file. First, let's add the new Stakeholder definitions to the grammar by inserting the following code into the file.
 
-✏️ Extend `data-space.langium` with Stakeholders using the example provided. For now, only implement the `owns dataset ...` and `subject of ...` parts.
-
-> [!NOTE]
-> For the changes to take effect in the `.langium` file, make sure to run the `npm run build` or `npm run langium` (which is a part of `build`) to generate the associated TS code.
-
-🔍 If stuck, you should consult the Langium reference and examples documentation.
-
-> [!TIP]
-> VSCode may get out of sync with the generated Langium files, and the integrated ESLint extension may find problems that are not real anymore. You can restart the ESLint extension by opening the Command Palette (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) and running the `ESLint: Restart ESLint Server` command.
-
-<details>
-<summary>Hint for the Grammar</summary>
-
-```
-
+```langium
 entry Model:
     (
         schemas += Schema
@@ -246,10 +248,15 @@ Stakeholder:
     '}')?
 ;
 ```
-</details>
 
-<details>
-<summary>Hint for the Scope Provider</summary>
+✏️ For the changes in the Grammar definition to take effect in the implementation, you must regenerate the TS code using the `npm run langium` script. 
+
+> [!TIP]
+> VSCode may get out of sync with the generated Langium files, and the integrated ESLint extension may find problems that are not real anymore. You can restart the ESLint extension by opening the Command Palette (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) and running the `ESLint: Restart ESLint Server` command.
+
+In Langium, references are resolved by the **Scope Provider**. The default scope provider implementation resolves to the *fully qualified names* available in the model. This works well enough by default. However, there are cases when we want to calculate the scope based on language *semantics*. For example, `University.students` is not resolved by default because there is no element with that FQN. Still, we know that after the dot, we have access to the properties of `University`. To fix this, we can extend `data-space-scope-provider.ts` to return the data sets contained in the referenced stakeholder so Langium can find and link the elements.
+
+✏️ To resolve the `datasets` defined in the referenced `stakeholder`, extend the `data-space-scope-provider.ts#getScope` function with the following code.
 
 ```typescript
 // if the reference's name is 'dataSet', and the container is a 'SubjectOfRelation'
@@ -266,13 +273,66 @@ if (context.property === 'dataSet' && isSubjectOfRelation(context.container)) {
     }
 }
 ```
-</details>
 
-📋 **CHECK:** You should be able to parse the example model defined above. Try to play with the editor. Does it function like you expected?
+The code first checks if the to-be-resolved property is called `dataSet`, and ensures the context's container is a `SubjectOfRelation` element. The latter is done by calling the `isSubjectOfRelation` function, which is generated by the Langium generator. Next, the used stakeholder is resolved using the `subjectOfRelation.stakeholder.ref` property, which returns a `Stakeholder | undefined` type. If the stakeholder is defined, we create a scope containing the elements in the `stakeholder.dataSets` list. Otherwise, we return an `EMPTY_SCOPE`.
+
+📋 **CHECK:** You should be able to parse the example model defined above.
 
 ---
 
-Stakeholders can *provide services* and *consume datasets*. With Services, stakeholders can provide additional functionality. Services take input and provide some output, both in the specified Schema. Data set consumpion works similarly, except they do not return any data.
+Validation checks provide a mechanism to evaluate the model's compliance with certain well-formedness rules automatically. There are some example validation checks in `data-space-validator.ts`.
+
+Langium validation is done as a core service in the Langium architecture. After parsing, lexing, and linking the model, Langium goes through each registered type in the model (registered in the `data-space-validator.ts#registerValidationChecks` function), calls the associated validation functions, and presents the results on the client.
+
+✏️ Extend the `data-space-validator.ts#validateUniqueElementsInModel` with checks that give `error` markers when defining duplicate stakeholder elements.
+
+```typescript
+validateUniqueElementsInModel(this: void, model: Model, accept: ValidationAcceptor): void {
+    // add the following lines
+    model.stakeholders.forEach(s => {
+        if (s.name) {
+            if (names.has(s.name)) {
+                accept('error',  `Stakeholder has non-unique name '${s.name}'.`,  {node: s, property: 'name'});
+            }
+            names.add(s.name);
+        }
+    });
+}
+```
+
+This validation check is registered to the `Model` type, which is the root element in our model. It goes through each directly contained element in the model, and adds its name to a set. If the set already contains the given name, the `accept` function is called with the severity (error), a message, and the associated AST specifications.
+
+✏️ Next, add checks that give `warning` markers when defining stakeholders with uncapitalized names.
+
+```typescript
+export function registerValidationChecks(services: DataSpaceServices) {
+    const checks: ValidationChecks<DataSpaceAstType> = {
+        // extend with Stakeholder validation registration
+        Stakeholder: [
+            validator.validateCapitalizedStakeholders,
+        ]
+    }
+}
+export class DataSpaceValidator {
+
+    // add the validation function
+    validateCapitalizedStakeholders(this: void, stakeholder: Stakeholder, accept: ValidationAcceptor): void {
+        const firstChar = stakeholder.name?.charAt(0);
+        if (firstChar?.toUpperCase() !== firstChar) {
+            accept('warning', 'Stakeholder name should start with a capital.', { node: stakeholder, property: 'name' });
+        }
+    }
+
+}
+```
+
+First, we define a new `validateCapitalizedStakeholders` function in the `DataSpaceValidator` class. The function sets the `this` parameter to void type to ensure it can be used in any context as a function reference. The function will be called for each defined Stakeholder. All it does is calculate the first character of the stakeholder's name and check whether it is upper case or not. If not, then a warning marker is set at the stakeholder node.
+
+📋 **CHECK:** Try to set off the validation rule by adding stakeholders with lowercase names.
+
+### Task 2: Stakeholder Service Specification (3 points)
+
+Stakeholders can *provide services* and *consume datasets*. With Services, stakeholders can provide additional functionality. Services take input and provide some output, both in the specified Schema. Data set consumption works similarly, except they do not return any data.
 
 ```
 schema StudentGrade {
@@ -322,54 +382,11 @@ stakeholder QSWorldUniversity {
 
 ---
 
-Validation checks provide a mechanism to evaluate the model's compliance with certain well-formedness rules automatically. There are some example validation checks in `data-space-validator.ts`.
+✏️ Extend `data-space-validator.ts` with checks that give `error` markers when defining duplicate elements (datasets, services, consumes) in stakeholders.
 
-✏️ Extend `data-space-validator.ts` with checks that give `error` markers when defining duplicate elements in stakeholders.
+✏️ Extend `data-space-validator.ts` with checks that give `warning` markers when defining capitalized internal elements (datasets, services, consumes) in stakeholders.
 
-<details>
-<summary>Hint for the Validator</summary>
-
-```typescript
-export function registerValidationChecks(services: DataSpaceServices) {
-    const checks: ValidationChecks<DataSpaceAstType> = {
-        Stakeholder: [
-            validator.validateUniqueElementsInStakeholder,
-        ]
-    }
-}
-export class DataSpaceValidator {
-    validateUniqueElementsInStakeholder(this: void, stakeholder: Stakeholder, accept: ValidationAcceptor): void {
-        const names = new Set();
-        stakeholder.services.forEach(s => {
-            if (s.name) {
-                if (names.has(s.name)) {
-                    accept('error',  `Service has non-unique name '${s.name}'.`,  {node: s, property: 'name'});
-                }
-                names.add(s.name);
-            }
-        });
-        stakeholder.dataSets.forEach(s => {
-            if (s.name) {
-                if (names.has(s.name)) {
-                    accept('error',  `Dataset has non-unique name '${s.name}'.`,  {node: s, property: 'name'});
-                }
-                names.add(s.name);
-            }
-        });
-        stakeholder.consumes.forEach(s => {
-            if (s.name) {
-                if (names.has(s.name)) {
-                    accept('error',  `Consume has non-unique name '${s.name}'.`,  {node: s, property: 'name'});
-                }
-                names.add(s.name);
-            }
-        });
-    }
-}
-```
-</details>
-
-📋 **CHECK:** You should be able to parse the example model defined above. Construct 1 deliberately incorrect model, to showcase the validation checks. Document your results!
+📋 **CHECK:** You should be able to parse the example model defined above. Construct 1 deliberately incorrect model to showcase the validation checks. Document your results!
 
 ### Task 3: Service Chain Specification (5 points)
 
@@ -388,11 +405,14 @@ This service chain models the data flow of the running example system.
 
 ✏️ Extend the language with service chain definitions. Ensure (with either the grammar or by specifying validation checks) that the chain must start with a dataset, go through services, and end with a consumer.
 
+> [!TIP]
+> The steps (first, intermediate, last) should all be collected in the same list to simplify future tasks.
+
 📋 **CHECK:** You should be able to parse the model extended with the provided service chain.
 
 ---
 
-The system can automatically forward information between services with the same schemas (output schema = input schema). However, it can not perform implicit conversion between types. The example `AnalyticsCompany.calculateAggregate` requires a different type of input than what `Moodle.calculateGrades` returns. As part of the step, an explicit conversion can be specified using a `mapping`.
+The system can automatically forward information between services with the same schemas (output schema = input schema). However, it can not perform implicit conversion between types. The example `AnalyticsCompany.calculateAggregate` requires a different type of input than what `Moodle.calculateGrades` returns. An explicit conversion can be specified using a `value mapping` as part of the step.
 
 ```
 // Without mapping
@@ -422,12 +442,13 @@ service chain CollectUniversityRankingData {
 }
 ```
 
-✏️ Write a validation check that returns `error` markers where implicit conversion is not allowed! The message does not have to be as detailed as the example above!
+Value mappings can be placed in intermediate and final steps. They specify how the previous step's output is mapped to the current step's input. E.g., in the above example, the `AnalyticsCompany.calculateAggregate` service will receive the output of the `Moodle.calculateGrades` service after a mapping: `id` will take the `studentId` value, `year` (PseudonymizedStudentGrade) will take the `year` (StudentGrade) value, and so on.
 
-✏️ Extend the steps with value mappings. Make sure to correctly implement the scoping between the arrows' left and right sides: the left should scope the input, while the right should scope the output schema.
+✏️ Create a new file (e.g., `step-utils.ts`) and implement helper functions for calculating the input/output schemas of the three kinds of steps.
 
-> [!TIP]
-> You should define helper functions for calculating any step's (first, intermediate, final) input/output types.
+✏️ Extend the steps with value mappings. Make sure to correctly implement the scoping between the arrows' left and right sides: the left should scope the input schema of the current step, while the right should scope the output schema of the previous step.
+
+✏️ Write a validation check that returns `error` markers at steps where implicit conversion is not allowed (i.e., the input schema != output schema), but no explicit mapping is defined! The message does not have to be as detailed as the example above.
 
 ✏️ Extend the validation check to check if the mapping is incomplete, i.e., there are fields in the input schema that do not have an associated value mapping!
 
@@ -451,7 +472,7 @@ service chain CollectUniversityRankingData {
 
 <details>
 <summary>Hint</summary>
-The fields of the last step's output schema minus the fields of the current step's input schema must be empty.
+The fields of the last step's output schema minus the fields of the current step's input schema should be empty.
 </details>
 
 📋 **CHECK:** You should be able to parse the provided example without errors.
@@ -499,30 +520,32 @@ PII data is propagated through the system one by one through the steps. The prop
 
 When a Service receives any PII data, we must assume it returns it in its output as well. As an over-approximation, each of the PII fields of the output schema will be tracked as PII since we know nothing about the internal logic of the services.
 
-A validation error should arise whenever a PII value reaches a Stakeholder (through a Service or Consume) not explicitly on the `gives consent to` list of the described Stakeholder.
+A validation error should arise whenever a PII value reaches a Stakeholder (through a Service or Consume) that is not explicitly on the `gives consent to` list of the described Stakeholder.
 
 ✏️ Implement a validation check returning `error` markers at PII consent violations and extend the language with the `pseudonymize` keyword, which solves the error.
 
 <details>
 <summary>Hint 1</summary>
-First step: calculate the stakeholders whose PII data the service chain can leak and the stakeholders that are allowed to use it.
+First step: calculate the stakeholders whose PII data the service chain can leak and those allowed to use it. Track the PII fields in a `Set`, whose initial values are the `PII` fields of the first step's output schema.
 </details>
 
 <details>
 <summary>Hint 2</summary>
 Second step: propagate the fields' PII-ness through the steps (and mappings). The use of `pseudonymize()` keyword or omitting the field on the right-hand sides of mappings stops the propagation.
+
+You should create a dedicated function that calculates the PII fields based on the last PII fields and the current step.
 </details>
 
 <details>
 <summary>Hint 3</summary>
-Last step: check if the current propagated PII data arrived at a non-consented stakeholder at each step. If yes, mark the place with an error and stop the validation.
+Last step: if the PII fields set is not empty, and the current step uses an unconsented stakeholder, then create a validation error and return.
 </details>
 
 📋 **CHECK:** Create 3 models showcasing the final suite of consent violation checks, and document your findings. Try the models in the validator Cli component as well.
 
 ## Extra Task: VSCode Extension Package (3 IMSc points)
 
-In this session, you used development-grade bundles of your application to run and debug them; however, this is not optimal in production. Additionally, users of the extension may not want to compile the extension themselves, but install it from the [VSCode extension marketplace](https://code.visualstudio.com/docs/editor/extension-marketplace). [Publishing an extension](https://code.visualstudio.com/api/working-with-extensions/publishing-extension) makes it available to any user with a compatible VSCode installation.
+In this session, you used development-grade bundles of your application to run and debug them; however, this is not optimal in production. Additionally, users of the extension may not want to compile the extension themselves but install it from the [VSCode extension marketplace](https://code.visualstudio.com/docs/editor/extension-marketplace). [Publishing an extension](https://code.visualstudio.com/api/working-with-extensions/publishing-extension) makes it available to any user with a compatible VSCode installation.
 
 ✏️ Bundle the VSCode extension into a `.vsix` file using the `vsce` tool created by Microsoft. Make sure to configure the tool correctly (e.g., which files to include?), and do not bundle development-grade artifacts!
 
