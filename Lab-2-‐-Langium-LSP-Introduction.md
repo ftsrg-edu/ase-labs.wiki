@@ -449,8 +449,8 @@ Value mappings can be placed in intermediate and final steps. They specify how t
 Headers for the functions:
 
 ```typescript
-export function stepInputSchema(step: Step | FinalStep): Schema
-export function stepOutputSchema(step: FirstStep | Step): Schema
+export function stepInputSchema(step: Step | FinalStep): Schema | undefined
+export function stepOutputSchema(step: FirstStep | Step): Schema | undefined
 ```
 
 ✏️ Extend the steps with value mappings. Make sure to correctly implement the scoping between the arrows' left and right sides: the left should scope the input schema of the current step, while the right should scope the output schema of the previous step.
