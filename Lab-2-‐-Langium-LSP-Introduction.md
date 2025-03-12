@@ -442,9 +442,16 @@ service chain CollectUniversityRankingData {
 }
 ```
 
-Value mappings can be placed in intermediate and final steps. They specify how the previous step's output is mapped to the current step's input. E.g., in the above example, the `AnalyticsCompany.calculateAggregate` service will receive the output of the `Moodle.calculateGrades` service after a mapping: `id` will take the `studentId` value, `year` (PseudonymizedStudentGrade) will take the `year` (StudentGrade) value, and so on.
+Value mappings can be placed in intermediate and final steps. They specify how the previous step's output is mapped to the current step's input. E.g., in the above example, the `AnalyticsCompany.calculateAggregate` service will receive the output of the `Moodle.calculateGrades` service after a mapping: `id` (PseudonymizedStudentGrade) will take the `studentId` (StudentGrade) value, `year` (PseudonymizedStudentGrade) will take the `year` (StudentGrade) value, and so on.
 
 ✏️ Create a new file (e.g., `step-utils.ts`) and implement helper functions for calculating the input/output schemas of the three kinds of steps.
+
+Headers for the functions:
+
+```typescript
+export function stepInputSchema(step: Step | FinalStep): Schema
+export function stepOutputSchema(step: FirstStep | Step): Schema
+```
 
 ✏️ Extend the steps with value mappings. Make sure to correctly implement the scoping between the arrows' left and right sides: the left should scope the input schema of the current step, while the right should scope the output schema of the previous step.
 
