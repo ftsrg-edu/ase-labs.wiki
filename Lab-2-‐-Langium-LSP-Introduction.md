@@ -288,7 +288,7 @@ Langium validation is done as a core service in the Langium architecture. After 
 
 ```typescript
 validateUniqueElementsInModel(this: void, model: Model, accept: ValidationAcceptor): void {
-    // add the following lines
+    const names = new Set();
     model.stakeholders.forEach(s => {
         if (s.name) {
             if (names.has(s.name)) {
