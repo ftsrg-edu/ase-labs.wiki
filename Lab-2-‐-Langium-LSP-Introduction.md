@@ -490,6 +490,7 @@ With the type-compatibility issue handled, the consent violation problem remains
 
 ```
 service chain CollectUniversityRankingData {
+    first University.students
     then Moodle.calculateGrades
     then AnalyticsCompany.calculateAggregate {
         // Error: 'AnalyticsCompany.calculateAggregate' receives unconsented PII data through 'studentId'!
@@ -509,6 +510,7 @@ PII violations can be handled by pseudonymizing data inside a mapping using the 
 
 ```
 service chain CollectUniversityRankingData {
+    first University.students
     then Moodle.calculateGrades
     then AnalyticsCompany.calculateAggregate {
         id <- pseudonymize(studentId)
