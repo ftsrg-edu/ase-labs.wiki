@@ -2,7 +2,7 @@
 
 * [Lab 1 ‐ TypeScript introduction](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-1-%E2%80%90-TypeScript-introduction)
 * [Lab 2 - Langium LSP Introduction](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-2-%E2%80%90-Langium-LSP-Introduction)
-* Lab 3
+* [Lab 3 ‐ Code Generation](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-3-%E2%80%90-Code-Generation)
 * Lab 4
 * Lab 5
 * Lab 6
