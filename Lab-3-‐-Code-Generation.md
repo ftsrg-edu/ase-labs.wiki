@@ -1,6 +1,6 @@
 ## Introduction
 
-Continuing on the LSP and IDE developed in the last laboratory session, you will implement the `.dataspace` to `.ts` code generator components in this session to realize the modeled service chains.
+Continuing on the LSP and IDE developed in the last laboratory session, you will implement the `.dataspace` to `.ts` code generator components to realize the modeled service chains in this session.
 
 The expected learning outcomes of this session are the following.
 
@@ -25,6 +25,7 @@ Regular text: Information related to the laboratory.
 ### Suggested Reading
 
  - **Related practice material**: [Practice 6 ‐ Code Generation](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-6-%E2%80%90-Code-Generation)
+ - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals
 
 ## Starter Project
 
@@ -126,13 +127,13 @@ service chain CollectUniversityRankingData {
 
 📋 **CHECK:** The file should be syntax highlighted, and the editor should give you content assist.
 
-Notice that the value mapping is slightly modified: in this version, implicit value mappings (same name on the left and right sides) are not needed to be specified.
+Notice that the value mapping is slightly modified: in this version, implicit value mappings (same name and type on the left and right sides) are not needed to be specified.
 
 ---
 
-For this session, we added a new launch configuration called `Run Generator`. It builds the project, and then executes the Cli application with the `generator --configuration dataspace-example/data-space-config.json`. By default, if no `--configuration` flag is specified, the generator looks for a `data-space-config.json` file in the directory where it is executed. However, it can be overwritten in the Cli options.
+For this session, we added a new launch configuration called `Run Generator`. It builds the project, and then executes the Cli application with the `generator --configuration dataspace-example/data-space-config.json` arguments. By default, if no `--configuration` flag is specified, the generator looks for a `data-space-config.json` file in the directory where it is executed. However, it is overridden to use the one in the `dataspace-example` directory.
 
-The `data-space-config.json` file configures the input `.dataspace` model, what files the application will generate, and where they will be placed. The initial version specifies `students.dataspace` and `gen` as the model and output directories, both relative from the location of the configuration file.
+The `data-space-config.json` file configures the input `.dataspace` model, what files the application will generate, and where they will be placed. The initial version specifies `students.dataspace` and `gen` as the model and output directories, both relative to the location of the configuration file.
 
 ✏️ Run the generator from your VSCode instance using the `Run Generator` launch configuration!
 
@@ -145,11 +146,11 @@ dataspace-example/gen
 ├─ base-client.ts           # Contains the BaseClient class, which all *Client implementations will extend.
 ├─ base-server.ts           # Contains the BaseServer class, which all *Server implementations will extend.
 ├─ base-service-chain.ts    # Contains the BaseServiceChain class, which all service chain implementations will extend.
-├─ clients.ts               # Contains all *Client implementations generated from the model.
 ├─ schemas.ts               # Contains all Schema definitions generated from the model.
-├─ servers.ts               # Contains all *Server implementations generated from the model.
+└─ stakeholders.ts          # Contains an interface for each Stakeholder implementation, defining its methods.
+├─ clients.ts               # Contains all *Client implementations generated from the model, implementing their relevant Stakeholder classes.
+├─ servers.ts               # Contains all *Server implementations generated from the model, forwarding the calls to the specified Stakeholder logic instance.
 ├─ service-chains.ts        # Contains all service chain implementations generated from the model.
-└─ stakeholders.ts          # Contains an interface for each *Client implementation.
 ```
 
  - The `base-*.ts` files have already been implemented, so you do not need to edit them. However, the generated files will use them, so you should familiarize yourself with them.
@@ -157,34 +158,37 @@ dataspace-example/gen
  - The `clients.ts` and `servers.ts` files are partially generated; you will need to extend their generators.
  - Finally, `service-chains.ts` is almost empty; you will need to implement the generator mostly yourself.
 
-✏️ To familiarize yourself with the generation process, place a breakpoint at the first line of the `generate.ts#generateAction` function, and step through the generation process.
+✏️ To familiarize yourself with the generation process, place a breakpoint at the first line of the `generate.ts#generateAction` function and step through the generation process.
+
+📋 **CHECK:** You should have an understanding about which functions are called, which functions you will need to edit, and which functions you can take inspiration from.
 
 ### Task 1: Client Generator (2 points)
 
-To generate the files, in contrast with the template engines used in the practice sessions, we will use JavaScript's [string interpolation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#string_interpolation), extended with some [Tag functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#tagged_templates) created to simplify the process of well-formatted code.
+In contrast with the template engines used in the practice sessions, we will use JavaScript's [string interpolation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#string_interpolation) to generate our files, extended with some [Tag functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#tagged_templates) created to simplify the creation of well-formatted code.
 
 The two tag functions used are the following. 
 
 ```typescript
 expandToNode`
-    this is some inner string, ${this is typescript code}
-    multiline string is also supported.
+    export interface ${schema.name} {
+        ${joinToNode(schema.fields, mapFieldToDefinition, { appendNewLineIfNotEmpty: true })}
+    }
 `
 ```
 
 The `expandToNode` tag function takes the template literal specified between the '`' (backtick) characters and returns a `GeneratorNode` out of it. This node encodes the internal indentation information, which allows this literal to be indented consistently.
 
 ```typescript
-joinToNode(stakeholder.dataSets, mapDataSetToMethod, { appendNewLineIfNotEmpty: true })
+joinToNode(model.schemas, mapSchemaToInterface, { appendNewLineIfNotEmpty: true })
 ```
 
-The `joinToNode` function takes a collection, a mapping function, and some options as arguments. For each element in the collection, the mapping function will be called. The options can specify how to `stringify` the resulting `GeneratorNode`, e.g., appending new lines or inserting separators. 
+The `joinToNode` function takes a collection, a mapping function, and some options as arguments. For each element in the collection, the mapping function will be called. The options can specify how to `stringify` the resulting `GeneratorNode`, e.g., appending new lines or inserting separators in between the strings.
 
-Of course both functions can compose each other as needed.
+Of course both functions can compose each other as needed, see `generate-schemas.ts` and `generate-stakeholders.ts` for reference.
 
 ---
 
-Client implementation classes should implement the relevant `Stakeholder` class by forwarding the call to some server implementation using an HTTP server. Since most of the logic is repeated, a `BaseClient` class has been implemented, which implements the `getMethod` and `postMethod` functions.
+`*Client` classes should *implement* their relevant Stakeholder interfaces by connecting to some HTTP server using a specific Url + endpoint. To increase code reuse, it should extend the `BaseClient` class, which defines the `getMethod` and `postMethod` methods, simplifying the implementation of the class.
 
 ✏️ Extend the `generate-client.ts` file at the `// TODO: ` comments according to the following reference `clients.ts` output file.
 
@@ -219,76 +223,68 @@ export class QSWorldUniversityClient extends BaseClient implements stakeholders.
 }
 ```
 
-Data sets are implemented using `GET` HTTP method, while services and consumes are implemented using `POST`. Make sure to use the proper input and output types.
+Data sets are implemented using `GET` HTTP method, while services and consumes are implemented using `POST`. Make sure to use the proper input and output types, according to the generated `schemas.ts` and `stakeholders.ts` files!
 
 📋 **CHECK:** Rerun the generator. The generated `clients.ts` file should be similar to the provided reference.
 
+💡 Note how you don't need to worry about name clashes accross the generated classes and their methods! This is why we needed all those naming convention validation rules, as they ensure the generated code will be correct as well.
+
 ### Task 2: Server Generator (3 points)
 
-Server implementation classes should implement the routes used by the Client classes. Similarly to the `BaseClient` class, a `BaseServer` class is implemented that abstracts away the configuration of the HTTP server.
+The `*Server` classes will be the counterparts to the generated `*Client` classes. Similarly to the `BaseClient` class, a `BaseServer` class is implemented that abstracts away the setup of the HTTP server, simplifying the generated classes.
 
-The base class has a `registerEndpoints(app: Express): void` function, which should be implemented by child classes to register their own routes.
+The `BaseServer` class has a `registerEndpoints(app: Express): void` method, which should be implemented by child classes to register their own routes. The routes should be the same as the ones the `*Client` classes used.
 
-Since the Server will serve the actual implementation to the Clients, they specify a `logic` field with the associated Stakeholder interface, in order to allow the customization of the actual logic without user modification inside the `generate-servers.ts` file.
+To allow the customization of the actual *logic* behind the server implementations, they take an instance of the associated Stakeholder interface as parameter (called `logic`). Later in the session, we will implement custom `*Logic` classes to customize the behaviour of our servers!
 
-✏️ Extend the `generate-server.ts` file at the `// TODO: implement mapStakeholderToClass!` line to generate server implementations compatible with the Client classes. Make sure to forward each call to the `logic` instance's appropriate function!
+✏️ Extend the `generate-server.ts` file at the `// TODO: implement mapStakeholderToClass!` line to generate server implementations compatible with the Client classes. Make sure to forward each call to the `logic` instance's appropriate method!
 
-📋 **CHECK:** Rerun the generator. The generated `server.ts` file should implement all endpoints, and be compatible with the generated client classes!
+📋 **CHECK:** Rerun the generator. The generated `server.ts` file should be compatible with the generated client classes!
 
 ### Task 3: Service Chain Generator (4 points)
 
+Finally, service chain classes put all of the above together, and orchestrates the data-transfer between the stakeholders. The generated service chain classes take one instance of each used `Stakeholder` interfaces, and call their respective functions with the last output as parameter.
+
+The `BaseServiceChain` class has an abstract `execute` method, which is overridden in each service chain class. It also implements a `pseudonymize` method, which can be used to generate randomized id for a specific PII value.
+
+The partial generator implementation generates the `execute` method implementation calling `stepN()` methods one-by-one, and forwarding their outputs to the next step.
+
+✏️ Extend the `generate-service-chains.ts` file at the `// TODO: implement step method generator!` line to generate the `stepN()` methods with the correct signature (parameter, return type) as used in the `execute` method! Make sure to handle the `valueMapping` of the step, if it exists!
+
+<details>
+<summary>Hint</summary>
+You can implement value mappings similarly as in the first laboratory session:
+
 ```typescript
-/* eslint-disable */
-import { BaseServiceChain } from './base-service-chain.js';
-
-import * as schemas from './schemas.js';
-import * as stakeholders from './stakeholders.js';
-
-export class CollectUniversityRankingData extends BaseServiceChain {
-    constructor(
-        private readonly university: stakeholders.University,
-        private readonly moodle: stakeholders.Moodle,
-        private readonly analyticsCompany: stakeholders.AnalyticsCompany,
-        private readonly qSWorldUniversity: stakeholders.QSWorldUniversity
-    ) {
-        super();
-    }
-
-    async execute() {
-        const data0 = await this.step0();
-        const data1 = await this.step1(data0);
-        const data2 = await this.step2(data1);
-        await this.step3(data2);
-    }
-
-    private async step0(): Promise<schemas.StudentData[]> {
-        return await this.university.students();
-    }
-    private async step1(data: schemas.StudentData[]): Promise<schemas.StudentGrade[]> {
-        const mapped = data;
-
-        return await this.moodle.calculateGrades(mapped);
-    }
-    private async step2(data: schemas.StudentGrade[]): Promise<schemas.StudentAggregate[]> {
-        const mapped = data.map(({ 
-            studentId, 
-            ...rest 
-        }) => ({
-            ...rest,
-            id: this.pseudonymize(studentId)
-        }));
-
-        return await this.analyticsCompany.calculateAggregate(mapped);
-    }
-    private async step3(data: schemas.StudentAggregate[]): Promise<void> {
-        const mapped = data;
-
-        return await this.qSWorldUniversity.recordAggregate(mapped);
-    }
-}
+const mapped = data.map(({ 
+    studentId, // specified right hand fields
+    ...rest 
+}) => ({
+    ...rest,
+    id: this.pseudonymize(studentId) // specified value mappings
+}));
 ```
+</details>
+
+📋 **CHECK:** Run the generator. The generated service chain implementation should be valid TypeScript code, that passes the required data between the stakeholders, respecting the value mappings defined in the model!
 
 ### Task 4: Logic Implementation (1 points)
+
+Now, that the generator components are implemented, it is time to try out the generated code as well!
+
+✏️ To do so, open the `dataspace-example` folder in your VSCode. 
+
+The folder has a similar preconfigured structure, with the `package.json` file containing the necessary scripts to compile, build, and run the examples. The compile script executes the Dataspace Cli generator (from the `../dist/cli/main.cjs` file) to generate the TypeScript code, and then builds the project.
+
+✏️ Run the usual initialization scripts `npm install` and `npm run build`.
+
+You may have noticed, that no `.js` file has been created. The reason is that the project contains no entrypoints, no code that uses the generated infrastructure.
+
+How to solve this issue? One idea could be to generate the runner code as well, but that would eliminate our customization ability. The other could be to manually implement the code, but we can do better than that.
+
+With code generators, one interesting use case is *stub* generation. Stubs are basically initial implementations of user-code based on some configuration. The benefit of using stubs is that they are only generated if the given file does not exist, meaning, our manual modifications will remain in the code.
+
+✏️ To enable stub generation extend the `data-space-config.json` file with the following settings.
 
 ```json
 {
@@ -331,5 +327,139 @@ export class CollectUniversityRankingData extends BaseServiceChain {
     }
 }
 ```
+
+This configuration allows the generation of stub code into the `src` directory, and configures the server runner and service chain stubs to be generated. Some default ports and urls are also defined, making it easier to extend and customize it in the future.
+
+✏️ To include the stubs in the build process uncomment the following lines in `esbuild.mjs`.
+
+```javascript
+    // entryPoints: [
+    //     'src/service-chain/*.ts',
+    //     'src/server-runner/*.ts',
+    // ],
+```
+
+📋 **CHECK:** Run `npm run build` again. This time you should see the initial logic, server runner, and service chain runner files generated, as well as their corresponding `.js` files in the `dist` directory.
+
+✏️ Finally, customize the generated *logic* classes with the following implementations.
+
+```typescript
+export class AnalyticsCompanyLogic implements stakeholders.AnalyticsCompany {
+    calculateAggregate(input: schemas.PseudonymizedStudentGrade[]): Promise<schemas.StudentAggregate[]> {
+        console.log('Logging received student grades:', JSON.stringify(input, null, 2));
+
+        const groups = new Map<string, {
+            id: string;
+            year: number;
+            term: string;
+            sumCredits: number;
+            sumWeightedGrades: number;
+        }>();
+
+        for (const grade of input) {
+            const key = `${grade.id}-${grade.year}-${grade.term}`;
+            let group = groups.get(key);
+            if (!group) {
+                group = {
+                    id: grade.id,
+                    year: grade.year,
+                    term: grade.term,
+                    sumCredits: 0,
+                    sumWeightedGrades: 0,
+                };
+                groups.set(key, group);
+            }
+
+            group.sumCredits += grade.credits;
+
+            if (grade.signature && grade.finalGrade >= 2) {
+                group.sumWeightedGrades += grade.credits * grade.finalGrade;
+            }
+        }
+
+        const aggregates: schemas.StudentAggregate[] = Array.from(groups.values()).map(group => ({
+            id: group.id,
+            year: group.year,
+            term: group.term,
+            credits: group.sumCredits,
+            average: group.sumCredits > 0 ? group.sumWeightedGrades / group.sumCredits : 0,
+            correctedAverage: group.sumWeightedGrades / 30,
+        }));
+
+        return Promise.resolve(aggregates);
+    }
+}
+```
+
+```typescript
+export class MoodleLogic implements stakeholders.Moodle {
+    calculateGrades(input: schemas.StudentData[]): Promise<schemas.StudentGrade[]> {
+        console.log('Logging received student data:', JSON.stringify(input, null, 2));
+        const grades = input.flatMap(student => [{
+            name: student.name,
+            studentId: student.studentId,
+            year: 2023,
+            term: 'Fall',
+            courseName: 'Mathematics',
+            credits: 4,
+            signature: true,
+            finalGrade: 85
+        }, {
+            name: student.name,
+            studentId: student.studentId,
+            year: 2023,
+            term: 'Fall',
+            courseName: 'Physics',
+            credits: 3,
+            signature: true,
+            finalGrade: 78
+        }, {
+            name: student.name,
+            studentId: student.studentId,
+            year: 2023,
+            term: 'Spring',
+            courseName: 'Chemistry',
+            credits: 5,
+            signature: true,
+            finalGrade: 92
+        }, {
+            name: student.name,
+            studentId: student.studentId,
+            year: 2024,
+            term: 'Fall',
+            courseName: 'Biology',
+            credits: 4,
+            signature: false,
+            finalGrade: 45
+        }]);
+        return Promise.resolve(grades);
+    }
+}
+```
+
+```typescript
+export class QSWorldUniversityLogic implements stakeholders.QSWorldUniversity {
+    recordAggregate(input: schemas.StudentAggregate[]): Promise<void> {
+        console.log('Logging received aggregated data:', JSON.stringify(input, null, 2));
+        return Promise.resolve();
+    }
+}
+```
+
+```typescript
+export class UniversityLogic implements stakeholders.University {
+    students(): Promise<schemas.StudentData[]> {
+        return Promise.resolve([
+            { name: 'Alice Smith', studentId: '1', age: 20 },
+            { name: 'Bob Johnson', studentId: '2', age: 22 },
+            { name: 'Charlie Brown', studentId: '3', age: 21 }
+        ]);
+    }
+}
+```
+
+✏️ In a separate terminal, run `npm run servers` to start the 4 servers on the specified ports. In another terminal, run `npm run servicechain` to execute the service chain.
+
+📋 **CHECK:** Check the logs of the servers and the service chain. Make sure that each step was executed successfuly, and no PII data was passed to non-consented stakeholders!
 
 ## Extra Task: OpenAPI Generator (3 IMSc points)
