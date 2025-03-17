@@ -29,7 +29,7 @@ Regular text: Information related to the laboratory.
 
 ## Starter Project
 
-Since the last session, we have extended the starter project with a slightly modified final version of the LSP server (grammar and validation), as well as a new `generate` command in the Cli application.
+Since the last session, we have extended the starter project with the final version of the LSP server (grammar and validation) and a new `generate` command in the Cli application.
 
 We have also added an example project called `dataspace-example` inside the root directory, which serves as an example for using the code generation capabilities.
 
@@ -120,14 +120,18 @@ service chain CollectUniversityRankingData {
     then Moodle.calculateGrades
     then AnalyticsCompany.calculateAggregate {
         id <- pseudonymize(studentId)
+        year <- year
+        term <- term
+        courseName <- courseName
+        credits <- credits
+        signature <- signature
+        finalGrade <- finalGrade
     }
     then QSWorldUniversity.recordAggregate
 }
 ```
 
 📋 **CHECK:** The file should be syntax highlighted, and the editor should give you content assist.
-
-Notice that the value mapping is slightly modified: in this version, implicit value mappings (same name and type on the left and right sides) are not needed to be specified.
 
 ---
 
@@ -156,11 +160,11 @@ dataspace-example/gen
  - The `base-*.ts` files have already been implemented, so you do not need to edit them. However, the generated files will use them, so you should familiarize yourself with them.
  - The `stakeholders.ts` and `schemas.ts` files are fully generated; their generators do not need to be implemented.
  - The `clients.ts` and `servers.ts` files are partially generated; you will need to extend their generators.
- - Finally, `service-chains.ts` is almost empty; you will need to implement the generator mostly yourself.
+ - Finally, `service-chains.ts` is almost empty; you will need to implement the generator yourself.
 
 ✏️ To familiarize yourself with the generation process, place a breakpoint at the first line of the `generate.ts#generateAction` function and step through the generation process.
 
-📋 **CHECK:** You should have an understanding about which functions are called, which functions you will need to edit, and which functions you can take inspiration from.
+📋 **CHECK:** You should understand which functions are called, which functions you need to edit, and which functions you can take inspiration from.
 
 ### Task 1: Client Generator (2 points)
 
@@ -182,7 +186,7 @@ The `expandToNode` tag function takes the template literal specified between the
 joinToNode(model.schemas, mapSchemaToInterface, { appendNewLineIfNotEmpty: true })
 ```
 
-The `joinToNode` function takes a collection, a mapping function, and some options as arguments. For each element in the collection, the mapping function will be called. The options can specify how to `stringify` the resulting `GeneratorNode`, e.g., appending new lines or inserting separators in between the strings.
+The `joinToNode` function takes a collection, a mapping function, and some options as arguments. The mapping function will be called for each element in the collection. The options can specify how to `stringify` the resulting `GeneratorNode`, e.g., appending new lines or inserting separators in between the strings.
 
 Of course both functions can compose each other as needed, see `generate-schemas.ts` and `generate-stakeholders.ts` for reference.
 
@@ -223,19 +227,21 @@ export class QSWorldUniversityClient extends BaseClient implements stakeholders.
 }
 ```
 
-Data sets are implemented using `GET` HTTP method, while services and consumes are implemented using `POST`. Make sure to use the proper input and output types, according to the generated `schemas.ts` and `stakeholders.ts` files!
+Data sets are implemented using `GET` HTTP method, while services and consumes are implemented using `POST`. Use the proper input and output types according to the generated `schemas.ts` and `stakeholders.ts` files!
 
 📋 **CHECK:** Rerun the generator. The generated `clients.ts` file should be similar to the provided reference.
 
-💡 Note how you don't need to worry about name clashes accross the generated classes and their methods! This is why we needed all those naming convention validation rules, as they ensure the generated code will be correct as well.
+💡 Note how you don't need to worry about name clashes across the generated classes and their methods! This is why we needed all those naming convention validation rules, as they ensure the generated code will also be correct.
 
 ### Task 2: Server Generator (3 points)
 
 The `*Server` classes will be the counterparts to the generated `*Client` classes. Similarly to the `BaseClient` class, a `BaseServer` class is implemented that abstracts away the setup of the HTTP server, simplifying the generated classes.
 
-The `BaseServer` class has a `registerEndpoints(app: Express): void` method, which should be implemented by child classes to register their own routes. The routes should be the same as the ones the `*Client` classes used.
+The `BaseServer` class has a `registerEndpoints(app: Express): void` method, which child classes should implement to register their own routes. The routes should be the same as those used by the `*Client` classes.
 
-To allow the customization of the actual *logic* behind the server implementations, they take an instance of the associated Stakeholder interface as parameter (called `logic`). Later in the session, we will implement custom `*Logic` classes to customize the behaviour of our servers!
+To allow the customization of the actual *logic* behind the server implementations, they take an instance of the associated Stakeholder interface as a parameter (called `logic`). Later in the session, we will implement custom `*Logic` classes to customize the behavior of our servers!
+
+💡 This pattern is called "dependency inversion", and could be extended with "dependency injection" technologies. We are not using any DI tools in this session.
 
 ✏️ Extend the `generate-server.ts` file at the `// TODO: implement mapStakeholderToClass!` line to generate server implementations compatible with the Client classes. Make sure to forward each call to the `logic` instance's appropriate method!
 
@@ -243,48 +249,35 @@ To allow the customization of the actual *logic* behind the server implementatio
 
 ### Task 3: Service Chain Generator (4 points)
 
-Finally, service chain classes put all of the above together, and orchestrates the data-transfer between the stakeholders. The generated service chain classes take one instance of each used `Stakeholder` interfaces, and call their respective functions with the last output as parameter.
+Finally, service chain classes put all of the above together and orchestrate the data transfer between the stakeholders. The generated service chain classes take one instance of each used `Stakeholder` interface and call their respective functions with the last output as a parameter.
 
-The `BaseServiceChain` class has an abstract `execute` method, which is overridden in each service chain class. It also implements a `pseudonymize` method, which can be used to generate randomized id for a specific PII value.
+The `BaseServiceChain` class has an abstract `execute` method, which is overridden in each service chain class. It also implements a `pseudonymize` method, which can generate randomized IDs for specific PII values, ensuring the same ID is returned for the same PII value.
 
-The partial generator implementation generates the `execute` method implementation calling `stepN()` methods one-by-one, and forwarding their outputs to the next step.
+The partial generator implementation generates the `execute` method implementation, calling `stepN()` methods one by one and forwarding their outputs to the next step.
 
-✏️ Extend the `generate-service-chains.ts` file at the `// TODO: implement step method generator!` line to generate the `stepN()` methods with the correct signature (parameter, return type) as used in the `execute` method! Make sure to handle the `valueMapping` of the step, if it exists!
+✏️ Extend the `generate-service-chains.ts` file at the `// TODO: implement step method generator!` line to generate the `stepN()` methods with the correct signature (parameter, return type) as used in the `execute` method! Make sure to handle the `valueMapping` of the step if it exists!
 
-<details>
-<summary>Hint</summary>
-You can implement value mappings similarly as in the first laboratory session:
-
-```typescript
-const mapped = data.map(({ 
-    studentId, // specified right hand fields
-    ...rest 
-}) => ({
-    ...rest,
-    id: this.pseudonymize(studentId) // specified value mappings
-}));
-```
-</details>
-
-📋 **CHECK:** Run the generator. The generated service chain implementation should be valid TypeScript code, that passes the required data between the stakeholders, respecting the value mappings defined in the model!
+📋 **CHECK:** Run the generator. The generated service chain implementation should be valid TypeScript code that passes the required data between the stakeholders, respecting the value mappings defined in the model!
 
 ### Task 4: Logic Implementation (1 points)
 
-Now, that the generator components are implemented, it is time to try out the generated code as well!
+Now that the generator components are implemented, it is time to also try out the generated code!
 
 ✏️ To do so, open the `dataspace-example` folder in your VSCode. 
 
-The folder has a similar preconfigured structure, with the `package.json` file containing the necessary scripts to compile, build, and run the examples. The compile script executes the Dataspace Cli generator (from the `../dist/cli/main.cjs` file) to generate the TypeScript code, and then builds the project.
+The folder has a similar preconfigured structure, with the `package.json` file containing the necessary scripts to compile, build, and run the examples. The `dataspace` script executes the Dataspace Cli generator (from the `../dist/cli/main.cjs` file) to generate the TypeScript code. To use it, ensure that the root project is built.
 
-✏️ Run the usual initialization scripts `npm install` and `npm run build`.
+💡 In real-life projects, the generator component should be published with some specific versions to ensure loose coupling between the generator implementation and its usage.
 
-You may have noticed, that no `.js` file has been created. The reason is that the project contains no entrypoints, no code that uses the generated infrastructure.
+✏️ Run the usual initialization scripts: `npm install` and `npm run build`.
 
-How to solve this issue? One idea could be to generate the runner code as well, but that would eliminate our customization ability. The other could be to manually implement the code, but we can do better than that.
+You may have noticed that no `.js` file has been created. The reason is that the project contains no entrypoints and no code that uses the generated infrastructure.
 
-With code generators, one interesting use case is *stub* generation. Stubs are basically initial implementations of user-code based on some configuration. The benefit of using stubs is that they are only generated if the given file does not exist, meaning, our manual modifications will remain in the code.
+How do we solve this issue? One idea could be to generate the runner code as well, but that would eliminate our customization ability. The other could be to implement the code manually, but we can do better than that.
 
-✏️ To enable stub generation extend the `data-space-config.json` file with the following settings.
+With code generators, one interesting use case is *stub* generation. Stubs are basically initial implementations of user code based on some configuration. The benefit of using stubs is that they are only generated if the given file does not exist, meaning our manual modifications will remain in the code. You may remember this pattern as the "Generation Gap" pattern from the lectures.
+
+✏️ To enable stub generation, extend the `data-space-config.json` file with the following settings.
 
 ```json
 {
@@ -328,9 +321,9 @@ With code generators, one interesting use case is *stub* generation. Stubs are b
 }
 ```
 
-This configuration allows the generation of stub code into the `src` directory, and configures the server runner and service chain stubs to be generated. Some default ports and urls are also defined, making it easier to extend and customize it in the future.
+This configuration allows stub code generation into the `src` directory and configures the server runner and service chain stubs to be generated. Some default ports and URLs are also defined, making it easier to extend and customize it in the future.
 
-✏️ To include the stubs in the build process uncomment the following lines in `esbuild.mjs`.
+✏️ To include the stubs in the build process, uncomment the following lines in `esbuild.mjs`.
 
 ```javascript
     // entryPoints: [
@@ -339,7 +332,7 @@ This configuration allows the generation of stub code into the `src` directory, 
     // ],
 ```
 
-📋 **CHECK:** Run `npm run build` again. This time you should see the initial logic, server runner, and service chain runner files generated, as well as their corresponding `.js` files in the `dist` directory.
+📋 **CHECK:** Run `npm run build` again. This time, you should see the initial logic, server runner, and service chain runner files generated and their corresponding `.js` files in the `dist` directory.
 
 ✏️ Finally, customize the generated *logic* classes with the following implementations.
 
@@ -449,6 +442,7 @@ export class QSWorldUniversityLogic implements stakeholders.QSWorldUniversity {
 ```typescript
 export class UniversityLogic implements stakeholders.University {
     students(): Promise<schemas.StudentData[]> {
+        console.log('Logging sending Student data.');
         return Promise.resolve([
             { name: 'Alice Smith', studentId: '1', age: 20 },
             { name: 'Bob Johnson', studentId: '2', age: 22 },
@@ -460,6 +454,14 @@ export class UniversityLogic implements stakeholders.University {
 
 ✏️ In a separate terminal, run `npm run servers` to start the 4 servers on the specified ports. In another terminal, run `npm run servicechain` to execute the service chain.
 
-📋 **CHECK:** Check the logs of the servers and the service chain. Make sure that each step was executed successfuly, and no PII data was passed to non-consented stakeholders!
+📋 **CHECK:** Check the logs of the servers and the service chain. Ensure that each step was executed successfully and that no PII data was passed on to non-consented stakeholders!
 
 ## Extra Task: OpenAPI Generator (3 IMSc points)
+
+Our code generator is now capable of generating ExpressJS client and server codes in the TypeScript language. However, this locks us into this particular technology stack; to use JVM or other technologies we must reimplement the generator to those as well.
+
+Luckily, there are open technologies out there that allow the definition of platform-independent HTTP APIs, and the generation of specific server or client implementations. One major benefit of using such a technology is that the actual logic does not depend on us, and we can inherit the development efforts of the community.
+
+✏️ Generate an OpenAPI definition out of the `.dataspace` model that can be used to generate client and server code for various platforms.
+
+📋 **CHECK:** Try to generate a server and client code for some platform, e.g., the JVM. https://openapi-generator.tech/docs/generators/java/
