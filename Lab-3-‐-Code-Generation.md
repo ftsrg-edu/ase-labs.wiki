@@ -72,6 +72,7 @@ schema StudentData {
     age: number
 }
 schema StudentGrade {
+    @PII name: string
     @PII studentId: string
     year: number
     term: string
@@ -95,6 +96,7 @@ schema StudentAggregate {
     term: string
     credits: number
     average: number
+    correctedAverage: number
 }
 
 stakeholder University {
@@ -129,6 +131,7 @@ service chain CollectUniversityRankingData {
     }
     then QSWorldUniversity.recordAggregate
 }
+
 ```
 
 📋 **CHECK:** The file should be syntax highlighted, and the editor should give you content assist.
