@@ -183,7 +183,7 @@ expandToNode`
 `
 ```
 
-The `expandToNode` tag function takes the template literal specified between the '`' (backtick) characters and returns a `GeneratorNode` out of it. This node encodes the internal indentation information, which allows this literal to be indented consistently.
+The `expandToNode` tag function takes the template literal specified between the '\`' (backtick) characters and returns a `GeneratorNode` out of it. This node encodes the internal indentation information, which allows this literal to be indented consistently.
 
 ```typescript
 joinToNode(model.schemas, mapSchemaToInterface, { appendNewLineIfNotEmpty: true })
@@ -464,6 +464,8 @@ export class UniversityLogic implements stakeholders.University {
 Our code generator is now capable of generating ExpressJS client and server codes in the TypeScript language. However, this locks us into this particular technology stack; to use JVM or other technologies we must reimplement the generator to those as well.
 
 Luckily, there are open technologies out there that allow the definition of platform-independent HTTP APIs, and the generation of specific server or client implementations. One major benefit of using such a technology is that the actual logic does not depend on us, and we can inherit the development efforts of the community.
+
+To define the definition, you can use the [openapi-types](https://www.npmjs.com/package/openapi-types) npm package. OpenApi uses YAML by default, but since YAML is a superset of JSON, you can output a JSON file as well.
 
 ✏️ Generate an OpenAPI definition out of the `.dataspace` model that can be used to generate client and server code for various platforms.
 
