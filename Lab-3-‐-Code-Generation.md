@@ -193,6 +193,9 @@ The `joinToNode` function takes a collection, a mapping function, and some optio
 
 Of course both functions can compose each other as needed, see `generate-schemas.ts` and `generate-stakeholders.ts` for reference.
 
+> [!TIP]
+> You can insert backticks using the <kbd>Alt Gr</kbd> + <kbd>7</kbd> combination!
+
 ---
 
 `*Client` classes should *implement* their relevant Stakeholder interfaces by connecting to some HTTP server using a specific Url + endpoint. To increase code reuse, it should extend the `BaseClient` class, which defines the `getMethod` and `postMethod` methods, simplifying the implementation of the class.
