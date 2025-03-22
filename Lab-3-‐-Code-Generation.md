@@ -52,92 +52,6 @@ PII concerns arise from the fact that Students are *subject of* the University's
 
 ### Task 0: Project Onboarding (0 points)
 
-As the first task, let's familiarize yourself with the build and development environment! The starter project contains some *launch* configurations that can be used to run and debug the VSCode extension.
-
-✏️ First, let's initialize the project by executing `npm install` and then `npm run build`. Next, open the `Run and Debug` view (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>), and choose the `Run Extension (without LSP debug)` launch configuration!
-
-This launch configuration builds the project and starts a new VSCode instance called the **extension host** with the `data-space-editor` extension installed.
-
-> [!WARNING]
-> Your host VSCode may complain that the launch takes longer than usual. Be patient; the build should complete, and the extension host will eventually start.
-
-The first time your extension host is started, it will show an empty workspace. Due to how VSCode extensions are loaded, the extension is not started until a `.dataspace` file is found. 
-
-✏️ To start the extension, open a new folder in the extension host and create a new `students.dataspace` file. Paste the running example inside the file.
-
-```
-schema StudentData {
-    @PII name: string
-    @PII studentId: string
-    age: number
-}
-schema StudentGrade {
-    @PII name: string
-    @PII studentId: string
-    year: number
-    term: string
-    courseName: string
-    credits: number
-    signature: boolean
-    finalGrade: number
-}
-schema PseudonymizedStudentGrade {
-    id: string
-    year: number
-    term: string
-    courseName: string
-    credits: number
-    signature: boolean
-    finalGrade: number
-}
-schema StudentAggregate {
-    id: string
-    year: number
-    term: string
-    credits: number
-    average: number
-    correctedAverage: number
-}
-
-stakeholder University {
-    owns dataset students: StudentData
-}
-stakeholder Student {
-    subject of University.students {
-        gives consent to Moodle
-    }
-}
-stakeholder Moodle {
-    provides service calculateGrades: StudentData -> StudentGrade
-}
-stakeholder AnalyticsCompany {
-    provides service calculateAggregate: PseudonymizedStudentGrade -> StudentAggregate
-}
-stakeholder QSWorldUniversity {
-    consumes dataset recordAggregate: StudentAggregate
-}
-
-service chain CollectUniversityRankingData {
-    first University.students
-    then Moodle.calculateGrades
-    then AnalyticsCompany.calculateAggregate {
-        id <- pseudonymize(studentId)
-        year <- year
-        term <- term
-        courseName <- courseName
-        credits <- credits
-        signature <- signature
-        finalGrade <- finalGrade
-    }
-    then QSWorldUniversity.recordAggregate
-}
-
-```
-
-📋 **CHECK:** The file should be syntax highlighted, and the editor should give you content assist.
-
----
-
 For this session, we added a new launch configuration called `Run Generator`. It builds the project, and then executes the Cli application with the `generator --configuration dataspace-example/data-space-config.json` arguments. By default, if no `--configuration` flag is specified, the generator looks for a `data-space-config.json` file in the directory where it is executed. However, it is overridden to use the one in the `dataspace-example` directory.
 
 The `data-space-config.json` file configures the input `.dataspace` model, what files the application will generate, and where they will be placed. The initial version specifies `students.dataspace` and `gen` as the model and output directories, both relative to the location of the configuration file.
@@ -145,6 +59,8 @@ The `data-space-config.json` file configures the input `.dataspace` model, what 
 ✏️ Run the generator from your VSCode instance using the `Run Generator` launch configuration!
 
 📋 **CHECK:** Some initial files should be generated into the `dataspace-example/gen` directory.
+
+✏️ Now, open the `dataspace-example` folder in a new VSCode instance. Initialize the project with `npm install`, and check out the generated files. 
 
 The generated files should consist of the following.
 
@@ -165,6 +81,8 @@ dataspace-example/gen
  - The `clients.ts` and `servers.ts` files are partially generated; you will need to extend their generators.
  - Finally, `service-chains.ts` is almost empty; you will need to implement the generator yourself.
 
+Throughout the session, you will develop the code generator in the first VSCode instance and will only use the second to check out the generated files and, at the end, to run an example project.
+
 ✏️ To familiarize yourself with the generation process, place a breakpoint at the first line of the `generate.ts#generateAction` function and step through the generation process.
 
 📋 **CHECK:** You should understand which functions are called, which functions you need to edit, and which functions you can take inspiration from.
@@ -178,7 +96,7 @@ The two tag functions used are the following.
 ```typescript
 expandToNode`
     export interface ${schema.name} {
-        ${joinToNode(schema.fields, mapFieldToDefinition, { appendNewLineIfNotEmpty: true })}
+        // TODO
     }
 `
 ```
@@ -198,7 +116,7 @@ Of course both functions can compose each other as needed, see `generate-schemas
 
 ---
 
-`*Client` classes should *implement* their relevant Stakeholder interfaces by connecting to some HTTP server using a specific Url + endpoint. To increase code reuse, it should extend the `BaseClient` class, which defines the `getMethod` and `postMethod` methods, simplifying the implementation of the class.
+First code to generate are the `*Client` classes. `*Client` classes should *implement* their relevant Stakeholder interfaces by connecting to some HTTP server using a specific Url + endpoint. To increase code reuse, it extends the `BaseClient` class, which defines the `getMethod` and `postMethod` methods, simplifying the implementation of the class.
 
 ✏️ Extend the `generate-client.ts` file at the `// TODO: ` comments according to the following reference `clients.ts` output file.
 
@@ -241,13 +159,28 @@ Data sets are implemented using `GET` HTTP method, while services and consumes a
 
 ### Task 2: Server Generator (3 points)
 
-The `*Server` classes will be the counterparts to the generated `*Client` classes. Similarly to the `BaseClient` class, a `BaseServer` class is implemented that abstracts away the setup of the HTTP server, simplifying the generated classes.
+The next task is to generate the corresponding Server classes. The `*Server` classes will be the counterparts to the generated `*Client` classes. Similarly to the `BaseClient` class, the `BaseServer` class is implemented to abstract away the setup of the HTTP server, simplifying the generated classes.
 
 The `BaseServer` class has a `registerEndpoints(app: Express): void` method, which child classes should implement to register their own routes. The routes should be the same as those used by the `*Client` classes.
 
-To allow the customization of the actual *logic* behind the server implementations, they take an instance of the associated Stakeholder interface as a parameter (called `logic`). Later in the session, we will implement custom `*Logic` classes to customize the behavior of our servers!
+```typescript
+class SomeServer extends BaseServer {
+    registerEndpoints(app: Express): void {
+        app.get('/get-endpoint', async (req: Request, res: Response) => {
+            const result = await this.logic.calculateSomeGetMethod();
+            res.json(result);
+        });
+        app.post('/post-endpoint', async (req: Request, res: Response) => {
+            const result = await this.logic.calculateSomePostMethod(req.body);
+            res.json(result);
+        });
+    }
+}
+```
 
-💡 This pattern is called "dependency inversion", and could be extended with "dependency injection" technologies. We are not using any DI tools in this session.
+To allow the customization of the actual *logic* behind the server implementations, they take an instance of the associated Stakeholder interface as a parameter (called `logic`). Make sure to forward the actual calls to the `logic` property!
+
+💡 This pattern is called "dependency inversion" and can be simplified using "dependency injection" technologies. We are not using any DI tools in this session.
 
 ✏️ Extend the `generate-server.ts` file at the `// TODO: implement mapStakeholderToClass!` line to generate server implementations compatible with the Client classes. Make sure to forward each call to the `logic` instance's appropriate method!
 
@@ -263,21 +196,24 @@ The partial generator implementation generates the `execute` method implementati
 
 ✏️ Extend the `generate-service-chains.ts` file at the `// TODO: implement step method generator!` line to generate the `stepN()` methods with the correct signature (parameter, return type) as used in the `execute` method! Make sure to handle the `valueMapping` of the step if it exists!
 
+> [!TIP]
+> You should first try to implement the `service-chains.ts` file inside the `dataspace-example` directory and then write the actual generator implementation. Decide how you will handle the value mapping between steps and what types you will use as parameters and return types.
+
 📋 **CHECK:** Run the generator. The generated service chain implementation should be valid TypeScript code that passes the required data between the stakeholders, respecting the value mappings defined in the model!
 
 ### Task 4: Logic Implementation (1 points)
 
-Now that the generator components are implemented, it is time to also try out the generated code!
+Now that the generator components are implemented, it is time to try out the generated code!
 
-✏️ To do so, open the `dataspace-example` folder in your VSCode. 
+✏️ To do so, open your `dataspace-example` VSCode instance. 
 
 The folder has a similar preconfigured structure, with the `package.json` file containing the necessary scripts to compile, build, and run the examples. The `dataspace` script executes the Dataspace Cli generator (from the `../dist/cli/main.cjs` file) to generate the TypeScript code. To use it, ensure that the root project is built.
 
-💡 In real-life projects, the generator component should be published with some specific versions to ensure loose coupling between the generator implementation and its usage.
+💡 In real-life projects, the generator component should be published with specific versions to ensure loose coupling between the generator's implementation and the user project.
 
-✏️ Run the usual initialization scripts: `npm install` and `npm run build`.
+✏️ Try to build the project using `npm run build`.
 
-You may have noticed that no `.js` file has been created. The reason is that the project contains no entrypoints and no code that uses the generated infrastructure.
+You may have noticed that no `.js` file has been created. The reason is that the project contains no entry points and no code that uses the generated infrastructure.
 
 How do we solve this issue? One idea could be to generate the runner code as well, but that would eliminate our customization ability. The other could be to implement the code manually, but we can do better than that.
 
