@@ -166,12 +166,12 @@ The `BaseServer` class has a `registerEndpoints(app: Express): void` method, whi
 ```typescript
 class SomeServer extends BaseServer {
     registerEndpoints(app: Express): void {
-        app.get('/get-endpoint', async (req: Request, res: Response) => {
-            const result = await this.logic.calculateSomeGetMethod();
+        app.get('/students', async (req, res) => {
+            const result = await this.logic.students();
             res.json(result);
         });
-        app.post('/post-endpoint', async (req: Request, res: Response) => {
-            const result = await this.logic.calculateSomePostMethod(req.body);
+        app.post('/calculateAggregate', async (req, res) => {
+            const result = await this.logic.calculateAggregate(req.body);
             res.json(result);
         });
     }
