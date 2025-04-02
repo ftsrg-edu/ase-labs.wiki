@@ -78,7 +78,7 @@ set OPENAI_API_KEY=<your api key here>
 
 💡 Per-token pricing of most LLM providers is in the $0.2-$20 per 1 million token range. As we will process much less than 1 million tokens, the API key with a $1 limit should be sufficient for completing the exercises in this lab.
 
-✏️ Build the application with `npm run build`, that start the chat application with `node dist/cli/cli.js chat dataspace-example/students.dataspace`.
+✏️ Build the application with `npm run build`, that start the chat application with `node dist/cli/main.cjs chat dataspace-example/students.dataspace`.
 
 📋 **CHECK:** The application should display an LLM-generated summary of the `dataspace-example/students.dataspace` model.
 
@@ -235,7 +235,7 @@ We split the reasoning and coding parts of the workflow into two separate comman
 
 ### Task 2: Specification summarization (2 points)
 
-🔍 Open the `src/cli/ai/chat.ts` file and study how we would like to extract a written specification from PDF file.
+🔍 Open the `src/cli/ai/extract.ts` file and study how we would like to extract a written specification from PDF file.
 
 The role of this program is to take all the PDF files in the `dirName` directory, and create a short natural language (textual) summary, which is saved to the `outPath` file.
 
@@ -247,7 +247,7 @@ The chat application uses a "reasoning" LLM, [`deepseek/deepseek-r1`](https://op
 
 🔍 Study the LangChain [PDFLoader](https://js.langchain.com/docs/integrations/document_loaders/file_loaders/pdf/) documentation, especially the parts on [reading PDF files from a directory](https://js.langchain.com/docs/integrations/document_loaders/file_loaders/pdf/#loading-directories).
 
-✏️ Implement the PDF file extraction from the `dirName` directory in the `src/cli/ai/chat.ts` file. Concatenate all PDF files into a single prompt.
+✏️ Implement the PDF file extraction from the `dirName` directory in the `src/cli/ai/extract.ts` file. Concatenate all PDF files into a single prompt.
 
 > [!TIP]
 > By default, LangChain will split PDF files into separate pages. You can disable this by passing the `{ splitPages: false }` option.
@@ -256,7 +256,7 @@ The chat application uses a "reasoning" LLM, [`deepseek/deepseek-r1`](https://op
 
 We will use the generated summary in Task 3 with a different LLM to generate syntactically valid code.
 
-📋 **CHECK:** After compiling with `npm run build`, run the application with `node dist/cli/cli.js extract specification extracted.txt` to extract a summary from the PDF files in the `specification` directory. Save the resulting `extracted.txt` into your repository.
+📋 **CHECK:** After compiling with `npm run build`, run the application with `node dist/cli/main.cjs extract specification extracted.txt` to extract a summary from the PDF files in the `specification` directory. Save the resulting `extracted.txt` into your repository.
 
 What do you think about the specification? Does it look reasonable? How could we make the LLM improve it? Is this a viale approach for summarizing a large amound of documentation?
 
@@ -282,7 +282,7 @@ Instead of writing JSON schemas directly, we will use a TypeScript library calle
 
 ✏️Also write the corresponding prompt, and make the LLM generate the service chains with structural output. Print the resuling JSON file to the console.
 
-📋 **CHECK:** After compiling with `npm run build`, run the application with `node dist/cli/cli.js generate extracted.txt` to print the service chains (without mappings) in JSON format to the console. Save the output to your documentation.
+📋 **CHECK:** After compiling with `npm run build`, run the application with `node dist/cli/main.cjs generate extracted.txt` to print the service chains (without mappings) in JSON format to the console. Save the output to your documentation.
 
 Do the generated service chains look reasonable? How could we use the structured output from the previous workflow steps (schemas, stakeholders) to improve them?
 
@@ -300,7 +300,7 @@ At this step, you can ignore situations where the actual and expected input sche
 
 You may see that mapping generation does not need all previous generated mappings in its context to function. Therefore, you can use the context from service chain generation and extend it with a single `user` message every time, which enable parallelizing mapping generation requests.
 
-📋 **CHECK:** After compiling with `npm run build`, run the application with `node dist/cli/cli.js generate extracted.txt` to print the service chains and mappings in JSON format to the console. Save the output to your documentation.
+📋 **CHECK:** After compiling with `npm run build`, run the application with `node dist/cli/main.cjs generate extracted.txt` to print the service chains and mappings in JSON format to the console. Save the output to your documentation.
 
 Do the generated mappings look reasonable? How could we use the structured output from the previous workflow steps to improve them? Is this a viable approach for turning a specification into a formal model?
 
