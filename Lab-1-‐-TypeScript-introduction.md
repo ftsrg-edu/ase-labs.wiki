@@ -630,7 +630,7 @@ app.listen(PORT);
 
 ### Bundling the REST service
 
-In order to run this application, you'll need to add `server.ts` as an entry point to `esbuild.mjs` _in addition to_ `main.ts`. owever, you may encounter the issue when running the resulting `dist/server.js` bundle, because `express` is a CommonJS module that can't be directly included in an ESM bundle.
+In order to run this application, you'll need to add `server.ts` as an entry point to `esbuild.mjs` _in addition to_ `main.ts`. However, you may encounter the issue when running the resulting `dist/server.js` bundle, because `express` is a CommonJS module that can't be directly included in an ESM bundle.
 
 We can simply mark `express` as `external` to omit it from the bundle. Note that this will require installing `express` separately. Alternatively, we could make ESBuild output a CommonJS bundle, but we would loose a few ECMAScript features, such as top-level `await` expressions.
 
