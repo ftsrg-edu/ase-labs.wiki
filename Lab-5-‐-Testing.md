@@ -82,7 +82,7 @@ calculateAggregate(input: schemas.PseudonymizedStudentGrade[]): Promise<schemas.
 
 You can run the tests using the `npm run test` command. Observe the information about the test results.
 
-✏️ Implement your test cases in this file. Use some helper methods if needed.
+✏️ Implement your test cases in this file. Use some helper methods if needed. Pay attention to choosing meaningful names for your test methods.
 
 > [!TIP]
 > vitest offers numerous other assertion methods. Check out the [expect](https://vitest.dev/api/expect.html) page in the documentation.
@@ -96,3 +96,4 @@ You can run the tests using the `npm run test` command. Observe the information 
 
 
 ### Task 2: Mocking dependencies (TODO points)
+
