@@ -97,7 +97,7 @@ architecture-beta
 🔍 How can we test that the service chain functions as intended? What parts need to be checked (based on the risks of what can go wrong)?
 
 
-### Task 1: Unit testing (TODO points)
+### Task 1: Unit testing (3 points)
 
 Only the _AnalyticsCompany_ has some actual functionality in its logic. Therefore, we will write some unit tests to check its `calculateAggregate` method independently of the other parts of the project. The method has the following signature and specification:
 
@@ -116,23 +116,48 @@ calculateAggregate(input: schemas.PseudonymizedStudentGrade[]): Promise<schemas.
 > [!TIP]
 > Remember from the Software Engineering course that a test case captures a goal, inputs, execution conditions, and some expected outputs. You can use various test design techniques (equivalence partitioning, boundary values, etc.).
 
-💡 We will implement these test cases using the [vitest](https://vitest.dev/guide/) test framework. As the method is stateless, the structure of the tests will be quite simple.
+---
 
-🔍 Take a look at the `test/logic/analytics-company-logic.unit.test.ts` file that already contains two basic test cases. For example, a test verifying that an input with 1 student having only 1 passing grade gets correctly aggregated can be described in `vitest` with the following code
+We will implement these test cases using the [vitest](https://vitest.dev/guide/) test framework. As the method is stateless, the structure of the tests will be quite simple.
+
+```mermaid
+classDiagram
+    class AnalyticsCompanyLogic {
+        calculateAggregate()
+    }
+
+namespace analytics-logic.unit.test {
+    class testModule["test module"]{
+        test(...)
+    }
+}
+
+AnalyticsCompanyLogic <.. testModule
+```
+
+🔍 Take a look at the `test/logic/analytics-company-logic.unit.test.ts` file that already contains two basic test cases. For example, a test verifying that a dataset with 1 student having only 1 passing grade gets correctly aggregated can be described in `vitest` with the following code:
 
 ```typescript
+    const student1 : PseudonymizedStudentGrade = {id: 'id1', year: 2023, term: 'Fall', courseName: 'Mathematics', credits: 4, signature: true, finalGrade: 3};
+    const student1Aggregate : StudentAggregate = {id: 'id1', year: 2023, term: 'Fall', credits: 4, average: 3, correctedAverage: 0.4};    
+
     test('aggregate 1 student with 1 passing grade', async () => {        
         await expect(logic.calculateAggregate([student1])).resolves.toEqual([student1Aggregate]);
     });
 ```
+A `test` has a name describing its intention and a function implementing the test. As `calculateAggregate` returns a `Promise`, we need the `await` and `async` keywords.
 
-You can run the tests using the `npm run test:unit` command. Observe the information about the test results.
-
-✏️ Implement your test cases in this file. Use some helper methods if needed. Pay attention to choosing meaningful names for your test methods.
+✏️ You can run the tests using the `npm run test:unit` command. Observe the information about the test results.
 
 > [!TIP]
 > vitest offers numerous other assertion methods. Check out the [expect](https://vitest.dev/api/expect.html) page in the documentation.
 > Checking full equality on the results is not the only way to write assertions. It is pretty straightforward this time, but this approach may contain redundant checks and constrains the full structure of the output (i.e., if we would refactor the types used by the method, we would need to refactor all the test cases).
+
+✏️ Implement your test cases in this file. Use some helper methods if needed. Pay attention to choosing meaningful names for your test methods.
+
+📋 **CHECK:** Run your tests and check the output. Have you found any issues with the implementation?
+
+---
 
 💡 Code coverage helps you to identify parts of the code that have not been tested yet. Use `npm run coverage` to collect coverage information for your tests. Check out the HTML report inside the `coverage` folder also.
 
@@ -141,7 +166,7 @@ You can run the tests using the `npm run test:unit` command. Observe the informa
 📋 **CHECK:** Run your tests and check coverage. Have you found any issues with the implementation?
 
 
-### Task 2: Integrating parts of a component (TODO points)
+### Task 2: Integrating parts of a component (2 points)
 
 Now that we are confident that the aggregate calculation works as expected, we should check that the logic can be integrated into the server and be called by the client. As the project uses many generated and hand-written parts, we should have a basic test to check that all parts related to the _AnalyticsCompany_ fit together and there is no interface mismatch.
 
@@ -166,7 +191,7 @@ See [Result verification](http://xunitpatterns.com/ResultVerification.html) for 
 📋 **CHECK:** A test integrating the client-server-logic call chain for the analytics company.
 
 
-### Task 3: Mocking dependencies (TODO points)
+### Task 3: Mocking dependencies (2 points)
 
 Now, we move to testing the `CollectUniversityRankingData` service chain implementation. However, before testing the service chain by calling all the real servers, we want to verify its basic functionality:
  - the service chain calls the nodes in the exact order specified in its definition (university -> moodle -> analytics company -> QS ranking),
@@ -194,7 +219,7 @@ Use the `toHaveBeenCalledWith` method of `expect` to check the arguments the moc
 📋 **CHECK:** Two tests verifying the basic functionality of the service chain using mocks.
 
 
-### Task 4: E2E tests (TODO points)
+### Task 4: E2E tests (3 points)
 
 TODO
 
