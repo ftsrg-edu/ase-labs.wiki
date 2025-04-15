@@ -1,14 +1,14 @@
 ## Introduction
 
-You will go back to the microservice implementation generated in Lab 3, and practice software testing on various test levels.
+You will go back to the microservice implementation generated in [Lab 3](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-3-%E2%80%90-Code-Generation), and practice software testing on various test levels.
 First, we will write unit tests against one of the logic classes in the service chain.
 Next, we will isolate the dependencies of a unit using so-called _test doubles_ (stubs, mocks, or spies).
-Later, we will write end-to-end (E22) tests to verify the functionality of the whole service chain.
+Later, we will write end-to-end (E2E) tests to verify the functionality of the whole service chain.
 
 The expected learning outcomes of this session are the following.
 
  - 🎯 You should have sufficient skill to design test cases based on specification or source code.
- - 🎯 You should have sufficient skill to write tests on various test levels (unit, integration, or E22).
+ - 🎯 You should have sufficient skill to write tests on various test levels (unit, integration, or E2E).
 
 ### Notation
 
