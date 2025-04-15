@@ -228,11 +228,13 @@ If we create a new service chain instance, we would need to implement the servic
 
 <details>
 <summary>Hint 1</summary>
+
 Use the `toHaveBeenCalledAfter` method of `expect` to check the order in which the mocks were called.
 </details>
 
 <details>
 <summary>Hint 2</summary>
+
 Use the `toHaveBeenCalledWith` method of `expect` to check the arguments the mock received in a call.
 </details>
 
