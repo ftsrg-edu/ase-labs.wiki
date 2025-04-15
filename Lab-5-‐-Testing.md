@@ -28,10 +28,11 @@ Regular text: Information related to the laboratory.
 ### Suggested Reading
 
  - **Related practice material**: [Practice 11 ‐ Code Coverage](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-11-%E2%80%90-Code-Coverage)
- - Vitest testing framework: [vitest](https://vitest.dev/)
-    - [Mocking](https://vitest.dev/guide/mocking.html)
- - xUnit Patterns website and book:
-    - [Test Doubles](http://xunitpatterns.com/Test%20Double.html)
+ - [Vitest](https://vitest.dev/) testing framework: one of the numerous Javascript testing frameworks.
+    - [Getting Started](https://vitest.dev/guide/) offers a quick overview about its usage.
+    - We will use its [mocking](https://vitest.dev/guide/mocking.html) functionality in this lab.
+ - [xUnit Patters](http://xunitpatterns.com/) website and book: Lots of information about writing more maintainable and efficient tests.
+    - The [Test Doubles](http://xunitpatterns.com/Test%20Double.html) page describe how you can isolate your code from its dependencies and verify the unit under test independently.
 
 ## Starter Project
 
