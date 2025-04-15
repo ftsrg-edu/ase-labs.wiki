@@ -148,3 +148,26 @@ Use the `toHaveBeenCalledWith` method of `expect` to check the arguments the moc
 
 ### Task 4: E2E tests (TODO points)
 
+TODO
+
+## Extra Task: Mutation testing (3 IMSc points)
+
+> Let's kill some mutants
+
+In many cases, code coverage alone is not enough to measure the quality and thoroughness of tests. For example, even with a simple test you can cover all statements and branches in the `calculateAggregate` method but you might miss important edge cases. _Mutation testing_ is a technique that can help to assess your existing test suite.
+
+> [!TIP]
+> [Mutation testing](https://stryker-mutator.io/docs/) makes small changes in the code resembling typical programming errors (e.g., using `<` instead of `=<`). These changed versions of the code are called _mutants_. Next, all the existing tests are executed for each mutant. If any of the tests fail, then the mutant is killed and we are happy (i.e., existing tests could catch this potential error as they have some assertions to verify that part of the code). On the other hand, mutants that survive represents parts of the code that might need some more testing. If you are more interested in mutation testing, then [Wikipedia](https://en.wikipedia.org/wiki/Mutation_testing) offers a quick introduction or [this survey paper](https://orbilu.uni.lu/bitstream/10993/31612/1/) a deep dive.
+
+💡 We will use the [Stryker](https://stryker-mutator.io/docs/stryker-js/getting-started/) framework for mutation testing.
+
+✏️ Install and initialize Stryker according to its documentation.
+
+> [!WARNING]
+> Use `npm run assemble` when Stryker asks what your build command is instead of `npm run build`.
+
+✏️ Execute Stryker using the `npx stryker run --logLevel trace` command and follow the steps of mutation testing.
+
+🔍 Now inspect the report generated in the `reports` folder. Concentrate on `analytics-company-logic.ts`. Analyze each mutant that survived! Can that part of the code affect some visible external behavior or is it some internal detail? If it affects external behavior, then what kind of test is needed to verify that behavior?
+
+📋 **CHECK:** Implement new tests to kill all the mutants that should be handled. Re-run Stryker to check the results.
