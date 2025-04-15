@@ -152,7 +152,7 @@ AnalyticsCompanyLogic <.. testModule
 
 A `test` has a name describing its intention and a function implementing the test. As `calculateAggregate` returns a `Promise`, we need the `await` and `async` keywords. The test uses two predefined JSON objects as input and expected output.
 
-✏️ You can run the tests using the `npm run test:unit` command. Observe the information about the test results.
+✏️ Run the tests using the `npm run test:unit` command. Observe the information about the test results.
 
 > [!TIP]
 > vitest offers numerous other assertion methods. Check out the [expect](https://vitest.dev/api/expect.html) page in the documentation.
@@ -168,16 +168,23 @@ A `test` has a name describing its intention and a function implementing the tes
 
 _Code coverage_ helps you to identify parts of the code that have not been tested yet.
 
-✏️ Use `npm run coverage` to collect coverage information for your tests. Check out the HTML report inside the `coverage` folder also.
+✏️ Use `npm run coverage` to collect coverage information for your tests. Check the HTML report inside the `coverage` folder also.
 
 ✏️ Extend your tests, if necessary, to reach 100% statement and 100% branch coverage for the `calculateAggregate` method.
 
 📋 **CHECK:** Run your tests and check coverage. Have you found any issues with the implementation?
 
 
-### Task 2: Integrating parts of a component (2 points)
+### Task 2: Integrating components for one stakeholder (2 points)
 
 Now that we are confident that the aggregate calculation works as expected, we should check that the logic can be integrated into the server and be called by the client. As the project uses many generated and hand-written parts, we should have a basic test to check that all parts related to the _AnalyticsCompany_ fit together and there is no interface mismatch.
+
+```mermaid
+sequenceDiagram
+    test -) AnalyticsCompanyClient: calculateAggregate
+    AnalyticsCompanyClient -) AnalyticsCompanyServer: POST: /calculateAggregate
+    AnalyticsCompanyServer -) AnalyticsCompanyLogic: calculateAggregate
+```
 
 We would like to integrate the `AnalyticsCompanyClient -> AnalyticsCompanyServer -> AnalyticsCompanyLogic` call chain, and check that the `calculateAggregate` method of the logic is called only once if we make a call through the client.
 
@@ -185,9 +192,9 @@ We would like to integrate the `AnalyticsCompanyClient -> AnalyticsCompanyServer
 > The logic class logs to the console if called, but asserting the console output would be cumbersome. A more convenient way is to use a [test spy](http://xunitpatterns.com/Test%20Spy.html) to capture the calls made to a function/object, and verify these calls at the end of the test. Vitest offers the [`vi.spyon`](https://vitest.dev/api/vi.html#vi-spyon) method to create spies.
 
 ✏️ Implement a test in the the `test/server/analytics-company-server.integration.test.ts` file that
- - creates all the necessary instances and starts the analytics server, 
- - calls the client to calculate the aggregates,
- - verifies using the spy that the logic is indeed called only once.
+ - (arrange) creates all the necessary instances, creates a spy on the logic, and starts the analytics server, 
+ - (act) calls the client to calculate the aggregates,
+ - (assert) verifies using the spy that the logic is indeed called only once.
 
 > [!TIP]
 > Vitest offers workspaces to separate different types of test cases and test environments. You can use `npm run test:integration` to run only the integration tests. Note that `npm run test` runs all tests.
@@ -214,7 +221,8 @@ If we create a new service chain instance, we would need to implement the servic
 > [!TIP]
 > A [mock object](http://xunitpatterns.com/Mock%20Object.html) is a test double that replaces a dependency of the SUT. The mock can be configured to return specific values, and it would not call the actual implementation it replaces. Moreover, a mock captures calls and arguments it receives, similar to a spy.
 
-💡 You can use the [`vi.fn`](https://vitest.dev/api/vi.html#vi-fn) call to create a mock. If no function is given as a parameter, then the mock will return `undefined`, when invoked.
+> [!TIP]
+> You can use the [`vi.fn`](https://vitest.dev/api/vi.html#vi-fn) call to create a mock. If no function is given as a parameter, then the mock will return `undefined`, when invoked.
 
 ✏️ Implement two tests to verify the above functionality of the `CollectUniversityRankingData` service chain implementation using mocks. Use the `test/service-chain/collect-university-ranking-data.unit.test.ts` file.
 
