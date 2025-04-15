@@ -118,7 +118,13 @@ calculateAggregate(input: schemas.PseudonymizedStudentGrade[]): Promise<schemas.
 
 💡 We will implement these test cases using the [vitest](https://vitest.dev/guide/) test framework. As the method is stateless, the structure of the tests will be quite simple.
 
-🔍 Take a look at the `test/logic/analytics-company-logic.unit.test.ts` file that already contains some basic test cases.
+🔍 Take a look at the `test/logic/analytics-company-logic.unit.test.ts` file that already contains two basic test cases. For example, a test verifying that an input with 1 student having only 1 passing grade gets correctly aggregated can be described in `vitest` with the following code
+
+```typescript
+    test('aggregate 1 student with 1 passing grade', async () => {        
+        await expect(logic.calculateAggregate([student1])).resolves.toEqual([student1Aggregate]);
+    });
+```
 
 You can run the tests using the `npm run test:unit` command. Observe the information about the test results.
 
@@ -130,7 +136,7 @@ You can run the tests using the `npm run test:unit` command. Observe the informa
 
 💡 Code coverage helps you to identify parts of the code that have not been tested yet. Use `npm run coverage` to collect coverage information for your tests. Check out the HTML report inside the `coverage` folder also.
 
-✏️ Extend your tests, if necessary, to reach 100% statement and 100% branch coverage.
+✏️ Extend your tests, if necessary, to reach 100% statement and 100% branch coverage for the `calculateAggregate` method.
 
 📋 **CHECK:** Run your tests and check coverage. Have you found any issues with the implementation?
 
