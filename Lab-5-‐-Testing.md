@@ -30,7 +30,8 @@ Regular text: Information related to the laboratory.
  - **Related practice material**: [Practice 11 ‐ Code Coverage](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-11-%E2%80%90-Code-Coverage)
  - Vitest testing framework: [vitest](https://vitest.dev/)
     - [Mocking](https://vitest.dev/guide/mocking.html)
- - xUnit Patterns: [Test Doubles](http://xunitpatterns.com/Test%20Double.html)
+ - xUnit Patterns website and book:
+    - [Test Doubles](http://xunitpatterns.com/Test%20Double.html)
 
 ## Starter Project
 
@@ -95,5 +96,27 @@ You can run the tests using the `npm run test` command. Observe the information 
 📋 **CHECK:** Run your tests and check coverage. Have you found any issues with the implementation?
 
 
-### Task 2: Mocking dependencies (TODO points)
+### Task 2: Integrating parts of a component (TODO points)
+
+Now that we are confident that the aggregate calculation works as expected, we should check that the logic can be integrated into the server and be called by the client. As the project uses many generated and hand-written parts, we should have a basic test to check that all parts related to the _AnalyticsCompany_ fit together and there is no interface mismatch.
+
+💡 We would like to integrate the `AnalyticsCompanyClient -> AnalyticsCompanyServer -> AnalyticsCompanyLogic` call chain, and check that the `calculateAggregate` method of the logic is called only once if we make a call trough the client.
+
+> [!TIP]
+> The logic class logs to the console if it is called, but it would be quite cumbersome to assert the console output. A more convenient way is to use a [test spy](http://xunitpatterns.com/Test%20Spy.html) to capture the calls made to a function/object, and verify these calls at the end of the test. Vitest offers the [`vi.spyon`](https://vitest.dev/api/vi.html#vi-spyon) method to create spies.
+
+✏️ Implement a test where an analytics server is started, the test makes a call to the client, and a spy on the logic verifies that the logic is indeed called. Use the `test/server/analytics-company-server.test.ts` file.
+
+✏️ Make a deliberate error in the assertion (e.g., expecting the method to be called twice) to see the output of a failed test using a spy.
+
+💡 We could add all the test cases from Task 1 also to this testing level. However, it would be quite redundant: if we checked at the unit that the method can calculate the aggregation of multiple grades, usually it is not needed to re-check every test case at the integration level. Instead, integration tests should focus on the main scenarios and checking error handling flows.
+
+> [!TIP]
+> In Task 1, we verified the state/output of the system-under-test (SUT). In this task, we verified the behavior/interactions of the SUT. Both approaches are useful, and depending on the situation one or the other could be used. Remember that asserting the return value of the SUT is not the only way for verification in a test.
+See [Result verification](http://xunitpatterns.com/ResultVerification.html) for more details on the topic.
+
+📋 **CHECK:** A test integrating the client-server-logic call chain for the analytics company.
+
+
+### Task 3: Mocking dependencies (TODO points)
 
