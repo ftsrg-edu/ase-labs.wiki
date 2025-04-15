@@ -254,7 +254,7 @@ In many cases, code coverage alone is not enough to measure the quality and thor
 > [!TIP]
 > [Mutation testing](https://stryker-mutator.io/docs/) makes small changes in the code resembling typical programming errors (e.g., using `<` instead of `=<`). These changed versions of the code are called _mutants_. Next, all the existing tests are executed for each mutant. If any of the tests fail, then the mutant is killed, and we are happy (i.e., existing tests could catch this potential error as they have some assertions to verify that part of the code). On the other hand, mutants that survive represent parts of the code that might need some more testing. If you are more interested in mutation testing, then [Wikipedia](https://en.wikipedia.org/wiki/Mutation_testing) offers a quick introduction or [this survey paper](https://orbilu.uni.lu/bitstream/10993/31612/1/) a deep dive.
 
-💡 We will use the [Stryker](https://stryker-mutator.io/docs/stryker-js/getting-started/) framework for mutation testing.
+We will use the [Stryker](https://stryker-mutator.io/docs/stryker-js/getting-started/) framework for mutation testing.
 
 ✏️ Install and initialize Stryker according to its documentation.
 
