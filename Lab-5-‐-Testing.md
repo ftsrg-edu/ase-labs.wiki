@@ -120,3 +120,31 @@ See [Result verification](http://xunitpatterns.com/ResultVerification.html) for 
 
 ### Task 3: Mocking dependencies (TODO points)
 
+Now we move to testing the `CollectUniversityRankingData` service chain implementation. However, before testing the service chain with calling all the real servers, we want to verify its basic functionality:
+ - the service chain calls the nodes in the exact order specified in its definition (university -> moodle -> analytics company -> QS ranking),
+ - the service chain passes only a pseudonymized id to the analytics company and not the real student id returned by Moodle.
+
+If we would create a new instance of the service chain, we would need implementation of the services (the clients making network calls to the servers). We want to avoid making network calls in the current tests. Thus, we would use _mocks_ to replace the dependencies of the service chain.
+
+> [!TIP]
+> A [mock object](http://xunitpatterns.com/Mock%20Object.html) is a test double that replaces a dependency of the SUT. The mock can be configured to return specific values, and it would not call the actual implementation it replaces. Moreover, a mock captures calls and arguments it receives, similarly to a spy.
+
+💡 You can use the [`vi.fn`](https://vitest.dev/api/vi.html#vi-fn) call to create a mock. If no function is given as a parameter, then the mock will return `undefined`, when invoked.
+
+✏️ Implement two tests to verify the above functionality of the `CollectUniversityRankingData` service chain implementation using mocks. Use the `test/service-chain/collect-university-ranking-data.test.ts` file.
+
+<details>
+<summary>Hint 1</summary>
+Use the `toHaveBeenCalledAfter` method of `expect` to check the order in which the mocks were called.
+</details>
+
+<details>
+<summary>Hint 2</summary>
+Use the `toHaveBeenCalledWith` method of `expect` to check the arguments the mock received in a call.
+</details>
+
+📋 **CHECK:** Two tests verifying the basic functionality of the service chain using mocks.
+
+
+### Task 4: E2E tests (TODO points)
+
