@@ -175,7 +175,7 @@ _Code coverage_ helps you to identify parts of the code that have not been teste
 📋 **CHECK:** Run your tests and check coverage. Have you found any issues with the implementation?
 
 
-### Task 2: Integrating components for one stakeholder (2 points)
+### Task 2: Integrating components for the AnalyticsCompany (2 points)
 
 Now that we are confident that the aggregate calculation works as expected, we should check that the logic can be integrated into the server and be called by the client. As the project uses many generated and hand-written parts, we should have a basic test to check that all parts related to the _AnalyticsCompany_ fit together and there is no interface mismatch.
 
@@ -210,7 +210,7 @@ See [Result verification](http://xunitpatterns.com/ResultVerification.html) for 
 📋 **CHECK:** A test integrating the client-server-logic call chain for the analytics company.
 
 
-### Task 3: Mocking dependencies (2 points)
+### Task 3: Mocking service in the service chain (2 points)
 
 Now, we move to testing the `CollectUniversityRankingData` service chain implementation. However, before testing the service chain by calling all the real servers, we want to verify its basic functionality:
  - the service chain calls the nodes in the exact order specified in its definition (university -> moodle -> analytics company -> QS ranking),
