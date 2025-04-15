@@ -54,7 +54,45 @@ The project's current functionality is as follows: There is a simple service cha
 
 💡 Each component has a simple logic (returning built-in logic in the case of _University_ and _Moodle_ and performing the aggregation in the case of _AnalyticsCompany_). Moreover, each component has a server and runner wrapper that can start the component as a service with a REST API. Finally, the implementation of the service chain orchestrates clients calling their respective service part (by simply passing the data between the nodes of the chain and pseudonymizing student IDs if needed).
 
-TODO component diagram
+```mermaid
+architecture-beta
+    group UniversityServer(server)[UniversityServer]
+    group MoodleServer(server)[MoodleServer]
+    group AnalyticsCompanyServer(server)[AnalyticsCompanyServer]
+    group QSWorldUniversityServer(server)[QSWorldUniversityServer]    
+
+    service UniversityLogic(database)[UniversityLogic] in UniversityServer
+    service MoodleLogic(database)[MoodleLogic] in MoodleServer
+    service AnalyticsCompanyLogic(database)[AnalyticsCompanyLogic] in AnalyticsCompanyServer
+    service QSWorldUniversityLogic(database)[QSWorldUniversityLogic] in QSWorldUniversityServer
+
+    service UniversityClient(server)[UniversityClient]
+    service MoodleClient(server)[MoodleClient]
+    service AnalyticsCompanyClient(server)[AnalyticsCompanyClient]
+    service QSWorldUniversityClient(server)[QSWorldUniversityClient]
+    
+    group servicechain(cloud)[servicechain]
+    service curd(server)[CollectUniversityRankingData] in servicechain
+
+    junction junction1
+    junction junction2
+    junction junction3
+    junction junction4
+
+    UniversityClient:T -- B:UniversityLogic
+    MoodleClient:T -- B:MoodleLogic
+    AnalyticsCompanyClient:T -- B:AnalyticsCompanyLogic
+    QSWorldUniversityClient:T -- B:QSWorldUniversityLogic
+
+    curd:R -- L:junction1
+    junction1:T -- B:UniversityClient
+    junction1:R -- L:junction2
+    junction2:T -- B:MoodleClient
+    junction2:R -- L:junction3
+    junction3:T -- B:AnalyticsCompanyClient
+    junction3:R -- L:junction4
+    junction4:T -- B:QSWorldUniversityClient
+```
 
 🔍 How can we test that the service chain functions as intended? What parts need to be checked (based on the risks of what can go wrong)?
 
