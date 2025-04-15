@@ -94,10 +94,12 @@ architecture-beta
     junction4:T -- B:QSWorldUniversityClient
 ```
 
-🔍 How can we test that the service chain functions as intended? What parts need to be checked (based on the risks of what can go wrong)?
+:question: How can we test that the service chain functions as intended? What parts need to be checked (based on the risks of what can go wrong)?
 
 
 ### Task 1: Unit testing (3 points)
+
+#### Unit test design
 
 Only the _AnalyticsCompany_ has some actual functionality in its logic. Therefore, we will write some unit tests to check its `calculateAggregate` method independently of the other parts of the project. The method has the following signature and specification:
 
@@ -117,6 +119,8 @@ calculateAggregate(input: schemas.PseudonymizedStudentGrade[]): Promise<schemas.
 > Remember from the Software Engineering course that a test case captures a goal, inputs, execution conditions, and some expected outputs. You can use various test design techniques (equivalence partitioning, boundary values, etc.).
 
 ---
+
+#### Unit test implementation using vitest
 
 We will implement these test cases using the [vitest](https://vitest.dev/guide/) test framework. As the method is stateless, the structure of the tests will be quite simple.
 
@@ -145,7 +149,8 @@ AnalyticsCompanyLogic <.. testModule
         await expect(logic.calculateAggregate([student1])).resolves.toEqual([student1Aggregate]);
     });
 ```
-A `test` has a name describing its intention and a function implementing the test. As `calculateAggregate` returns a `Promise`, we need the `await` and `async` keywords.
+
+A `test` has a name describing its intention and a function implementing the test. As `calculateAggregate` returns a `Promise`, we need the `await` and `async` keywords. The test uses two predefined JSON objects as input and expected output.
 
 ✏️ You can run the tests using the `npm run test:unit` command. Observe the information about the test results.
 
@@ -159,7 +164,11 @@ A `test` has a name describing its intention and a function implementing the tes
 
 ---
 
-💡 Code coverage helps you to identify parts of the code that have not been tested yet. Use `npm run coverage` to collect coverage information for your tests. Check out the HTML report inside the `coverage` folder also.
+#### Code coverage
+
+_Code coverage_ helps you to identify parts of the code that have not been tested yet.
+
+✏️ Use `npm run coverage` to collect coverage information for your tests. Check out the HTML report inside the `coverage` folder also.
 
 ✏️ Extend your tests, if necessary, to reach 100% statement and 100% branch coverage for the `calculateAggregate` method.
 
@@ -170,22 +179,25 @@ A `test` has a name describing its intention and a function implementing the tes
 
 Now that we are confident that the aggregate calculation works as expected, we should check that the logic can be integrated into the server and be called by the client. As the project uses many generated and hand-written parts, we should have a basic test to check that all parts related to the _AnalyticsCompany_ fit together and there is no interface mismatch.
 
-💡 We would like to integrate the `AnalyticsCompanyClient -> AnalyticsCompanyServer -> AnalyticsCompanyLogic` call chain, and check that the `calculateAggregate` method of the logic is called only once if we make a call through the client.
+We would like to integrate the `AnalyticsCompanyClient -> AnalyticsCompanyServer -> AnalyticsCompanyLogic` call chain, and check that the `calculateAggregate` method of the logic is called only once if we make a call through the client.
 
 > [!TIP]
 > The logic class logs to the console if called, but asserting the console output would be cumbersome. A more convenient way is to use a [test spy](http://xunitpatterns.com/Test%20Spy.html) to capture the calls made to a function/object, and verify these calls at the end of the test. Vitest offers the [`vi.spyon`](https://vitest.dev/api/vi.html#vi-spyon) method to create spies.
 
-✏️ Implement a test where an analytics server is started, the test calls to the client, and a spy on the logic verifies that the logic is indeed called. Use the `test/server/analytics-company-server.integration.test.ts` file.
+✏️ Implement a test in the the `test/server/analytics-company-server.integration.test.ts` file that
+ - creates all the necessary instances and starts the analytics server, 
+ - calls the client to calculate the aggregates,
+ - verifies using the spy that the logic is indeed called only once.
 
 > [!TIP]
 > Vitest offers workspaces to separate different types of test cases and test environments. You can use `npm run test:integration` to run only the integration tests. Note that `npm run test` runs all tests.
 
 ✏️ Make a deliberate error in the assertion (e.g., expecting the method to be called twice) to see a failed test's output using a spy.
 
-💡 We could also add all the test cases from Task 1 to this testing level. However, it would be quite redundant: if we checked at the unit level that the method could calculate the aggregation of multiple grades, it is usually not necessary to re-check every test case at the integration level. Instead, integration tests should focus on the main scenarios and checking error handling flows.
-
 > [!TIP]
-> In Task 1, we verified the state/output of the system-under-test (SUT). In this task, we verified the behavior/interactions of the SUT. Both approaches are useful, and depending on the situation, one or the other could be used. Remember that asserting the return value of the SUT is not the only way to verify the functionality.
+> We could also add all the test cases from Task 1 to this testing level. However, it would be quite redundant: if we checked at the unit level that the method could calculate the aggregation of multiple grades, it is usually not necessary to re-check every test case at the integration level. Instead, integration tests should focus on the main scenarios and checking error handling flows.
+
+💡 In Task 1, we verified the state/output of the system-under-test (SUT). In this task, we verified the behavior/interactions of the SUT. Both approaches are useful, and depending on the situation, one or the other could be used. Remember that asserting the return value of the SUT is not the only way to verify the functionality.
 See [Result verification](http://xunitpatterns.com/ResultVerification.html) for more details on the topic.
 
 📋 **CHECK:** A test integrating the client-server-logic call chain for the analytics company.
