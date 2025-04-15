@@ -1,14 +1,14 @@
 ## Introduction
 
 You will go back to the microservice implementation generated in Lab 3, and practice software testing on various test levels.
-First, we will write unit tests against one of the logic class in the service chain.
-Next, we will isolate the dependencies of a unit using so called _test doubles_ (stubs, mocks or spies).
+First, we will write unit tests against one of the logic classes in the service chain.
+Next, we will isolate the dependencies of a unit using so-called _test doubles_ (stubs, mocks, or spies).
 Later, we will write end-to-end (E22) tests to verify the functionality of the whole service chain.
 
 The expected learning outcomes of this session are the following.
 
  - 🎯 You should have sufficient skill to design test cases based on specification or source code.
- - 🎯 You should have sufficient skill to write tests on various test levels (unit, integration or E22).
+ - 🎯 You should have sufficient skill to write tests on various test levels (unit, integration, or E22).
 
 ### Notation
 
@@ -29,14 +29,14 @@ Regular text: Information related to the laboratory.
 
  - **Related practice material**: [Practice 11 ‐ Code Coverage](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-11-%E2%80%90-Code-Coverage)
  - [Vitest](https://vitest.dev/) testing framework: one of the numerous Javascript testing frameworks.
-    - [Getting Started](https://vitest.dev/guide/) offers a quick overview about its usage.
+    - [Getting Started](https://vitest.dev/guide/) offers a quick overview of its usage.
     - We will use its [mocking](https://vitest.dev/guide/mocking.html) functionality in this lab.
  - [xUnit Patters](http://xunitpatterns.com/) website and book: Lots of information about writing more maintainable and efficient tests.
-    - The [Test Doubles](http://xunitpatterns.com/Test%20Double.html) page describe how you can isolate your code from its dependencies and verify the unit under test independently.
+    - The [Test Doubles](http://xunitpatterns.com/Test%20Double.html) page describes how you can isolate your code from its dependencies and independently verify the unit under test.
 
 ## Starter Project
 
-You may find the starter project in the [`lab-5`](https://github.com/ftsrg-edu/ase-labs/tree/lab-5) branch of lab repository.
+You may find the starter project in the [`lab-5`](https://github.com/ftsrg-edu/ase-labs/tree/lab-5) branch of the lab repository.
 
 ## Tasks
 
@@ -44,19 +44,19 @@ You may find the starter project in the [`lab-5`](https://github.com/ftsrg-edu/a
 
 For this session, we will use the generated `dataspace-example` project of lab-3. Change to that directory.
 
-✏️ Install the dependencies of the project with `npm install`, and build the project using `npm run build`.
+✏️ Install the project's dependencies with `npm install`, and build the project using `npm run build`.
 
-The project's current functionality is the following. There is a simple service chain with 4 components:
+The project's current functionality is as follows: There is a simple service chain with 4 components:
  - a _University_ that supplies student data (name, id...),
  - a _Moodle_ learning management system that supplies grade information for the students,
  - an _AnalyticsCompany_ that can aggregate the grades of the pseudonymized students,
- - and _QSWorldUniversity_ ranking company that receives the aggregated data.
+ - a _QSWorldUniversity_ ranking company that receives the aggregated data.
 
-💡 Each component has a simple logic (returning built-in logic in case of _University_ and _Moodle_ and performing the aggregation in case of _AnalyticsCompany_). Moreover, each component has a server and runner wrapper that can start the component as a service with a REST API. Finally, the implementation of the service chain orchestrates clients calling their respective service part (by simply passing the data between the nodes of the chain and pseudonymizing student ids if needed).
+💡 Each component has a simple logic (returning built-in logic in the case of _University_ and _Moodle_ and performing the aggregation in the case of _AnalyticsCompany_). Moreover, each component has a server and runner wrapper that can start the component as a service with a REST API. Finally, the implementation of the service chain orchestrates clients calling their respective service part (by simply passing the data between the nodes of the chain and pseudonymizing student IDs if needed).
 
 TODO component diagram
 
-🔍 How can we test that the service chain functions as intended? What parts need to checked (based on the risks of what can go wrong)?
+🔍 How can we test that the service chain functions as intended? What parts need to be checked (based on the risks of what can go wrong)?
 
 
 ### Task 1: Unit testing (TODO points)
@@ -66,21 +66,21 @@ Only the _AnalyticsCompany_ has some actual functionality in its logic. Therefor
 ```typescript
 /**
  - The number of credits taken by a student is the sum of their courses' credits in a particular semester.
- - The "average" of a student is the credit weighted average of their passing (2 or better) grades, divided by the number of credits taken.
- - The "correctedAverage" of a student is the credit weighted average of their passing (2 or better) grades, divided by 30.
+ - The "average" of a student is the credit-weighted average of their passing (2 or better) grades, divided by the number of credits taken.
+ - The "correctedAverage" of a student is the credit-weighted average of their passing (2 or better) grades, divided by 30.
  - If a student hasn't earned any passing grades in a semester, both "average" and "correctedAverage" should be 0.
 */
 calculateAggregate(input: schemas.PseudonymizedStudentGrade[]): Promise<schemas.StudentAggregate[]>;
 ```
 
-✏️ Design at most 5 test cases to check that the implementation conforms to this specification. You can use a spreadsheet or a text file to record your test ideas and test cases.
+✏️ Design at most 5 test cases to ensure the implementation conforms to this specification. You can use a spreadsheet or a text file to record your ideas and test cases.
 
 > [!TIP]
-> Remember from the Software Engineering course that a test case captures a goal, inputs, execution conditions and some expected outputs. You can use various test design techniques (equivalence partitioning, boundary values etc.).
+> Remember from the Software Engineering course that a test case captures a goal, inputs, execution conditions, and some expected outputs. You can use various test design techniques (equivalence partitioning, boundary values, etc.).
 
 💡 We will implement these test cases using the [vitest](https://vitest.dev/guide/) test framework. As the method is stateless, the structure of the tests will be quite simple.
 
-🔍 Take a look at the `test/logic/analytics-company-logic.unit.test.ts` file that contains some basic test cases already.
+🔍 Take a look at the `test/logic/analytics-company-logic.unit.test.ts` file that already contains some basic test cases.
 
 You can run the tests using the `npm run test:unit` command. Observe the information about the test results.
 
@@ -88,7 +88,7 @@ You can run the tests using the `npm run test:unit` command. Observe the informa
 
 > [!TIP]
 > vitest offers numerous other assertion methods. Check out the [expect](https://vitest.dev/api/expect.html) page in the documentation.
-> Checking full equality on the results is not the only way to write assertions. It is quite straightforward this time, but this approach may contain redundant checks and constrains the full structure of the output (i.e., if we would refactor the types used by the method, we would need to refactor all the tests cases).
+> Checking full equality on the results is not the only way to write assertions. It is pretty straightforward this time, but this approach may contain redundant checks and constrains the full structure of the output (i.e., if we would refactor the types used by the method, we would need to refactor all the test cases).
 
 💡 Code coverage helps you to identify parts of the code that have not been tested yet. Use `npm run coverage` to collect coverage information for your tests. Check out the HTML report inside the `coverage` folder also.
 
@@ -101,22 +101,22 @@ You can run the tests using the `npm run test:unit` command. Observe the informa
 
 Now that we are confident that the aggregate calculation works as expected, we should check that the logic can be integrated into the server and be called by the client. As the project uses many generated and hand-written parts, we should have a basic test to check that all parts related to the _AnalyticsCompany_ fit together and there is no interface mismatch.
 
-💡 We would like to integrate the `AnalyticsCompanyClient -> AnalyticsCompanyServer -> AnalyticsCompanyLogic` call chain, and check that the `calculateAggregate` method of the logic is called only once if we make a call trough the client.
+💡 We would like to integrate the `AnalyticsCompanyClient -> AnalyticsCompanyServer -> AnalyticsCompanyLogic` call chain, and check that the `calculateAggregate` method of the logic is called only once if we make a call through the client.
 
 > [!TIP]
-> The logic class logs to the console if it is called, but it would be quite cumbersome to assert the console output. A more convenient way is to use a [test spy](http://xunitpatterns.com/Test%20Spy.html) to capture the calls made to a function/object, and verify these calls at the end of the test. Vitest offers the [`vi.spyon`](https://vitest.dev/api/vi.html#vi-spyon) method to create spies.
+> The logic class logs to the console if called, but asserting the console output would be cumbersome. A more convenient way is to use a [test spy](http://xunitpatterns.com/Test%20Spy.html) to capture the calls made to a function/object, and verify these calls at the end of the test. Vitest offers the [`vi.spyon`](https://vitest.dev/api/vi.html#vi-spyon) method to create spies.
 
-✏️ Implement a test where an analytics server is started, the test makes a call to the client, and a spy on the logic verifies that the logic is indeed called. Use the `test/server/analytics-company-server.integration.test.ts` file.
-
-> [!TIP]
-> Vitest offers workspaces to separate different types of test cases and test environments. You can use `npm run test:integration` to run just the integration tests. Note that `npm run test` runs all tests.
-
-✏️ Make a deliberate error in the assertion (e.g., expecting the method to be called twice) to see the output of a failed test using a spy.
-
-💡 We could add all the test cases from Task 1 also to this testing level. However, it would be quite redundant: if we checked at the unit level that the method can calculate the aggregation of multiple grades, usually it is not needed to re-check every test case at the integration level. Instead, integration tests should focus on the main scenarios and checking error handling flows.
+✏️ Implement a test where an analytics server is started, the test calls to the client, and a spy on the logic verifies that the logic is indeed called. Use the `test/server/analytics-company-server.integration.test.ts` file.
 
 > [!TIP]
-> In Task 1, we verified the state/output of the system-under-test (SUT). In this task, we verified the behavior/interactions of the SUT. Both approaches are useful, and depending on the situation one or the other could be used. Remember that asserting the return value of the SUT is not the only way for verification in a test.
+> Vitest offers workspaces to separate different types of test cases and test environments. You can use `npm run test:integration` to run only the integration tests. Note that `npm run test` runs all tests.
+
+✏️ Make a deliberate error in the assertion (e.g., expecting the method to be called twice) to see a failed test's output using a spy.
+
+💡 We could also add all the test cases from Task 1 to this testing level. However, it would be quite redundant: if we checked at the unit level that the method could calculate the aggregation of multiple grades, it is usually not necessary to re-check every test case at the integration level. Instead, integration tests should focus on the main scenarios and checking error handling flows.
+
+> [!TIP]
+> In Task 1, we verified the state/output of the system-under-test (SUT). In this task, we verified the behavior/interactions of the SUT. Both approaches are useful, and depending on the situation, one or the other could be used. Remember that asserting the return value of the SUT is not the only way to verify the functionality.
 See [Result verification](http://xunitpatterns.com/ResultVerification.html) for more details on the topic.
 
 📋 **CHECK:** A test integrating the client-server-logic call chain for the analytics company.
@@ -124,14 +124,14 @@ See [Result verification](http://xunitpatterns.com/ResultVerification.html) for 
 
 ### Task 3: Mocking dependencies (TODO points)
 
-Now we move to testing the `CollectUniversityRankingData` service chain implementation. However, before testing the service chain with calling all the real servers, we want to verify its basic functionality:
+Now, we move to testing the `CollectUniversityRankingData` service chain implementation. However, before testing the service chain by calling all the real servers, we want to verify its basic functionality:
  - the service chain calls the nodes in the exact order specified in its definition (university -> moodle -> analytics company -> QS ranking),
  - the service chain passes only a pseudonymized id to the analytics company and not the real student id returned by Moodle.
 
-If we would create a new instance of the service chain, we would need implementation of the services (the clients making network calls to the servers). We want to avoid making network calls in the current tests. Thus, we would use _mocks_ to replace the dependencies of the service chain.
+If we create a new service chain instance, we would need to implement the services (the clients making network calls to the servers). We want to avoid making network calls in the current tests. Thus, we would use _mocks_ to replace the dependencies of the service chain.
 
 > [!TIP]
-> A [mock object](http://xunitpatterns.com/Mock%20Object.html) is a test double that replaces a dependency of the SUT. The mock can be configured to return specific values, and it would not call the actual implementation it replaces. Moreover, a mock captures calls and arguments it receives, similarly to a spy.
+> A [mock object](http://xunitpatterns.com/Mock%20Object.html) is a test double that replaces a dependency of the SUT. The mock can be configured to return specific values, and it would not call the actual implementation it replaces. Moreover, a mock captures calls and arguments it receives, similar to a spy.
 
 💡 You can use the [`vi.fn`](https://vitest.dev/api/vi.html#vi-fn) call to create a mock. If no function is given as a parameter, then the mock will return `undefined`, when invoked.
 
@@ -161,7 +161,7 @@ TODO
 In many cases, code coverage alone is not enough to measure the quality and thoroughness of tests. For example, even with a simple test you can cover all statements and branches in the `calculateAggregate` method but you might miss important edge cases. _Mutation testing_ is a technique that can help to assess your existing test suite.
 
 > [!TIP]
-> [Mutation testing](https://stryker-mutator.io/docs/) makes small changes in the code resembling typical programming errors (e.g., using `<` instead of `=<`). These changed versions of the code are called _mutants_. Next, all the existing tests are executed for each mutant. If any of the tests fail, then the mutant is killed and we are happy (i.e., existing tests could catch this potential error as they have some assertions to verify that part of the code). On the other hand, mutants that survive represents parts of the code that might need some more testing. If you are more interested in mutation testing, then [Wikipedia](https://en.wikipedia.org/wiki/Mutation_testing) offers a quick introduction or [this survey paper](https://orbilu.uni.lu/bitstream/10993/31612/1/) a deep dive.
+> [Mutation testing](https://stryker-mutator.io/docs/) makes small changes in the code resembling typical programming errors (e.g., using `<` instead of `=<`). These changed versions of the code are called _mutants_. Next, all the existing tests are executed for each mutant. If any of the tests fail, then the mutant is killed, and we are happy (i.e., existing tests could catch this potential error as they have some assertions to verify that part of the code). On the other hand, mutants that survive represent parts of the code that might need some more testing. If you are more interested in mutation testing, then [Wikipedia](https://en.wikipedia.org/wiki/Mutation_testing) offers a quick introduction or [this survey paper](https://orbilu.uni.lu/bitstream/10993/31612/1/) a deep dive.
 
 💡 We will use the [Stryker](https://stryker-mutator.io/docs/stryker-js/getting-started/) framework for mutation testing.
 
@@ -172,6 +172,6 @@ In many cases, code coverage alone is not enough to measure the quality and thor
 
 ✏️ Execute Stryker using the `npx stryker run --logLevel trace` command and follow the steps of mutation testing.
 
-🔍 Now inspect the report generated in the `reports` folder. Concentrate on `analytics-company-logic.ts`. Analyze each mutant that survived! Can that part of the code affect some visible external behavior or is it some internal detail? If it affects external behavior, then what kind of test is needed to verify that behavior?
+🔍 Now inspect the report generated in the `reports` folder. Concentrate on `analytics-company-logic.ts`. Analyze each mutant that survived! Can that part of the code affect some visible external behavior, or is it some internal detail? If it affects external behavior, then what kind of test is needed to verify that behavior?
 
 📋 **CHECK:** Implement new tests to kill all the mutants that should be handled. Re-run Stryker to check the results.
