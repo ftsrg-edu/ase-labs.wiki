@@ -168,7 +168,7 @@ A `test` has a name describing its intention and a function implementing it. As 
 
 _Code coverage_ helps you to identify parts of the code that have not been tested yet.
 
-✏️ Use `npm run coverage` to collect coverage information for your tests. Check the HTML report inside the `coverage` folder also.
+✏️ Use `npm run coverage` to collect coverage information for your tests. Check the `index.html` HTML report inside the `coverage` folder.
 
 ✏️ Extend your tests, if necessary, to reach 100% statement and 100% branch coverage for the `calculateAggregate` method.
 
