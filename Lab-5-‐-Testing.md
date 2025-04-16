@@ -42,7 +42,7 @@ You may find the starter project in the [`lab-5`](https://github.com/ftsrg-edu/a
 
 ### Task 0: Project Onboarding (0 points)
 
-For this session, we will use the generated `dataspace-example` project of lab-3. Change to that directory.
+✏️ Switch to the `lab-5` branch.
 
 ✏️ Install the project's dependencies with `npm install`, and build the project using `npm run build`.
 
