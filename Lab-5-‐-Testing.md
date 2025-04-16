@@ -1,6 +1,6 @@
 ## Introduction
 
-You will go back to the microservice implementation generated in [Lab 3](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-3-%E2%80%90-Code-Generation), and practice software testing on various test levels.
+You will return to the microservice implementation generated in [Lab 3](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-3-%E2%80%90-Code-Generation), and practice software testing on various test levels.
 First, we will write unit tests against one of the logic classes in the service chain.
 Next, we will isolate the dependencies of a unit using so-called _test doubles_ (stubs, mocks, or spies).
 Later, we will write end-to-end (E2E) tests to verify the functionality of the whole service chain.
@@ -52,7 +52,7 @@ The project's current functionality is as follows: There is a simple service cha
  - an _AnalyticsCompany_ that can aggregate the grades of the pseudonymized students,
  - a _QSWorldUniversity_ ranking company that receives the aggregated data.
 
-💡 Each component has a simple logic (returning built-in logic in the case of _University_ and _Moodle_ and performing the aggregation in the case of _AnalyticsCompany_). Moreover, each component has a server and runner wrapper that can start the component as a service with a REST API. Finally, the implementation of the service chain orchestrates clients calling their respective service part (by simply passing the data between the nodes of the chain and pseudonymizing student IDs if needed).
+💡 Each component has a simple logic (returning built-in logic in the case of _University_ and _Moodle_ and performing the aggregation in the case of _AnalyticsCompany_). Moreover, each component has a server and runner wrapper that can start the component as a service with a REST API. Finally, the implementation of the service chain orchestrates clients calling their respective service parts (by simply passing the data between the nodes of the chain and pseudonymizing student IDs if needed).
 
 ```mermaid
 architecture-beta
@@ -150,7 +150,7 @@ AnalyticsCompanyLogic <.. testModule
     });
 ```
 
-A `test` has a name describing its intention and a function implementing the test. As `calculateAggregate` returns a `Promise`, we need the `await` and `async` keywords. The test uses two predefined JSON objects as input and expected output.
+A `test` has a name describing its intention and a function implementing it. As `calculateAggregate` returns a `Promise`, we need the `await` and `async` keywords. The test uses two predefined JSON objects as input and expected output.
 
 ✏️ Run the tests using the `npm run test:unit` command. Observe the information about the test results.
 
@@ -186,10 +186,10 @@ sequenceDiagram
     AnalyticsCompanyServer -) AnalyticsCompanyLogic: calculateAggregate
 ```
 
-We would like to integrate the `AnalyticsCompanyClient -> AnalyticsCompanyServer -> AnalyticsCompanyLogic` call chain, and check that the `calculateAggregate` method of the logic is called only once if we make a call through the client.
+We want to integrate the `AnalyticsCompanyClient -> AnalyticsCompanyServer -> AnalyticsCompanyLogic` call chain, and check that the `calculateAggregate` method of the logic is called only once if we make a call through the client.
 
 > [!TIP]
-> The logic class logs to the console if called, but asserting the console output would be cumbersome. A more convenient way is to use a [test spy](http://xunitpatterns.com/Test%20Spy.html) to capture the calls made to a function/object, and verify these calls at the end of the test. Vitest offers the [`vi.spyon`](https://vitest.dev/api/vi.html#vi-spyon) method to create spies.
+> The logic class logs to the console if called, but asserting the console output would be cumbersome. A more convenient way is to use a [test spy](http://xunitpatterns.com/Test%20Spy.html) to capture the calls made to a function or an object, and verify these calls at the end of the test. Vitest offers the [`vi.spyon`](https://vitest.dev/api/vi.html#vi-spyon) method to create spies.
 
 ✏️ Implement a test in the the `test/server/analytics-company-server.integration.test.ts` file that
  - (arrange) creates all the necessary instances, creates a spy on the logic, and starts the analytics server, 
@@ -216,7 +216,7 @@ Now, we move to testing the `CollectUniversityRankingData` service chain impleme
  - the service chain calls the nodes in the exact order specified in its definition (university -> moodle -> analytics company -> QS ranking),
  - the service chain passes only a pseudonymized id to the analytics company and not the real student id returned by Moodle.
 
-If we create a new service chain instance, we would need to implement the services (the clients making network calls to the servers). We want to avoid making network calls in the current tests. Thus, we would use _mocks_ to replace the dependencies of the service chain.
+If we would create a new service chain instance, we would need to implement the services (the clients making network calls to the servers). We want to avoid making network calls in the current tests. Thus, we would use _mocks_ to replace the dependencies of the service chain.
 
 > [!TIP]
 > A [mock object](http://xunitpatterns.com/Mock%20Object.html) is a test double that replaces a dependency of the SUT. The mock can be configured to return specific values, and it would not call the actual implementation it replaces. Moreover, a mock captures calls and arguments it receives, similar to a spy.
@@ -243,37 +243,37 @@ Use the `toHaveBeenCalledWith` method of `expect` to check the arguments the moc
 
 ### Task 4: E2E tests (3 points)
 
-Finally, we will create an end-to-end tests that checks the service chain executing all the real implementations and making network calls.
+Finally, we will create an end-to-end test that checks the service chain executing all the real implementations and making network calls.
 
 #### Executing the real service chain
 
-The challenging part of such tests comes from usually:
+The challenging part of such tests usually comes from:
  - the whole system should be started, monitored, and executed (ideally, we should prepare for network, permission, or resource issues),
  - preparing and verifying test data is more complex than in the unit testing case.
 
 ✏️ Implement an E2E test that instantiates all the necessary client, server, and logic classes necessary for the service chain. Use the `collect-university-ranking-data.e2e.test` file, which contains a skeleton for the test. Verify the execution of the chain with the help of a spy on `QSWorldUniversityLogic`.
 
-📋 **CHECK:** Run the tests using `npm run test:e2e`. Based on the logs written to the output, verify that all services were started and executed.
+📋 **CHECK:** Run the tests using `npm run test:e2e`. Verify that all services were started and executed based on the logs written to the output.
 
 ---
 
 #### Matching snapshots
 
-So far we only checked whether `QSWorldUniversityLogic` was called but we have not verified what data it received. As we now execute the service chain with the built-in data, it would be quite tedious to manually create the expected JSON (as `MoodleLogic` returns data for 3 semesters and `UniversityLogic` returns 3 students).
+So far, we only checked whether `QSWorldUniversityLogic` was called but we have not verified what data it received. As we now execute the service chain with the built-in data, it would be quite tedious to manually create the expected JSON (as `MoodleLogic` returns data for 3 semesters and `UniversityLogic` returns 3 students).
 
 > [!TIP]
 > Vitest offers a [snapshot](https://vitest.dev/guide/snapshot.html) mechanism that captures and stores the output of some function as a reference snapshot. Subsequent test executions will compare the actual output to this reference, and fail the test if it does not match.
 
 ✏️ Add snapshot matching to the test using the spy on `QSWorldUniversityLogic`. Execute the test and check out the snapshot saved in the `__snapshots__` folder.
 
-✏️ Re-execute the test! Why did it fail? Think about how it can be solved! (After you thought about options, see the Hint for a possible solution!)
+✏️ Re-execute the test! Why did it fail? Think about how it can be solved! (After you have thought about options, see the Hint for a possible solution!)
 
 <details>
 <summary>Hint</summary>
 
-The problem is that the dynamically generated pseudonymized `id` will be different in every execution, and it won't match. There are a couple of options:
+The problem is that the dynamically generated pseudonymized `id` will be different in every execution and won't match. There are a couple of options:
  - Mock `nanoid` or `pseudonymize` and have a deterministic `id`.
- - Modify the `toMatchSnapshot` call to ignore the `id` field in matching.
+ - Modify the `toMatchSnapshot` call to ignore the `id` field when matching.
  - Create a [custom serializer](https://vitest.dev/guide/snapshot.html#custom-serializer) and leave out the `id` field or replace its value with a placeholder.
 
 We will use the third option with the help of the [`snapshot-serializers`](https://www.npmjs.com/package/snapshot-serializers) package:
@@ -282,7 +282,7 @@ We will use the third option with the help of the [`snapshot-serializers`](https
  - Add a property replacement before the first `test` function: `expect.addSnapshotSerializer(replaceProperty({ property: 'id' }));`
 </details>
 
-💡 Unless we manually verify that the resulting snapshot conforms to the specification, we cannot be sure that the reference snapshot is correct. Thus, we can only detect later that the actual execution differs from the reference (and then we need to analyze which one is the correct). Such an approach is a so-called [derived test oracle](https://doi.org/10.1109/TSE.2014.2372785), which is quite useful in practice.
+💡 Unless we manually verify that the resulting snapshot conforms to the specification, we cannot be sure that the reference snapshot is correct. Thus, we can only detect later that the actual execution differs from the reference (and then we need to analyze which one is correct). Such an approach is a so-called [derived test oracle](https://doi.org/10.1109/TSE.2014.2372785), which is useful in practice.
 
 📋 **CHECK:** Run the tests to capture a snapshot. Open the snapshot to see what was captured. Re-execute the tests to match the actual output to the snapshot.
 
@@ -295,7 +295,7 @@ Our test code is quite fragile as there is no error detection and handling. Comp
 ✏️ Without modifying the code, create a situation where your otherwise passing E2E test will fail.
 
 > [!WARNING]
-> Due to time limit, we will not refactor our tests to be more stable as it would need considerable effort. Just remember, that writing integration or E2E tests is much more complex because of handling test data, dependencies, or issues in the environment.
+> Due to the time limit, we will not refactor our tests to be more stable as it would need considerable effort. Remember that writing integration or E2E tests is much more complex because of handling test data, dependencies, or issues in the test environment.
 
 📋 **CHECK:** Demonstrate failing E2E due to issues with the test environment.
 
