@@ -175,7 +175,7 @@ _Code coverage_ helps you to identify parts of the code that have not been teste
 📋 **CHECK:** Run your tests and check coverage. Have you found any issues with the implementation?
 
 
-### Task 2: Integrating components for the AnalyticsCompany (2 points)
+### Task 2: Integrating components of the AnalyticsCompany (2 points)
 
 Now that we are confident that the aggregate calculation works as expected, we should check that the logic can be integrated into the server and be called by the client. As the project uses many generated and hand-written parts, we should have a basic test to check that all parts related to the _AnalyticsCompany_ fit together and there is no interface mismatch.
 
@@ -210,7 +210,7 @@ See [Result verification](http://xunitpatterns.com/ResultVerification.html) for 
 📋 **CHECK:** A test integrating the client-server-logic call chain for the analytics company.
 
 
-### Task 3: Mocking service in the service chain (2 points)
+### Task 3: Mocking services in the service chain (2 points)
 
 Now, we move to testing the `CollectUniversityRankingData` service chain implementation. However, before testing the service chain by calling all the real servers, we want to verify its basic functionality:
  - the service chain calls the nodes in the exact order specified in its definition (university -> moodle -> analytics company -> QS ranking),
@@ -243,7 +243,46 @@ Use the `toHaveBeenCalledWith` method of `expect` to check the arguments the moc
 
 ### Task 4: E2E tests (3 points)
 
-TODO
+Finally, we will create an end-to-end tests that checks the service chain executing all the real implementations and making network calls.
+
+#### Executing the real service chain
+
+The challenging part of such tests comes from usually:
+ - the whole system should be started, monitored, and executed (ideally, we should prepare for network, permission, or resource issues),
+ - preparing and verifying test data is more complex than in the unit testing case.
+
+✏️ Implement an E2E test that instantiates all the necessary client, server, and logic classes necessary for the service chain. Use the `collect-university-ranking-data.e2e.test` file, which contains a skeleton for the test. Verify the execution of the chain with the help of a spy on `QSWorldUniversityLogic`.
+
+📋 **CHECK:** Run the tests using `npm run test:e2e`. Based on the logs written to the output, verify that all services were started and executed.
+
+---
+
+#### Matching snapshots
+
+So far we only checked whether `QSWorldUniversityLogic` was called but we have not verified what data it received. As we now execute the service chain with the built-in data, it would be quite tedious to manually create the expected JSON (as `MoodleLogic` returns data for 3 semesters and `UniversityLogic` returns 3 students).
+
+> [!TIP]
+> Vitest offers a [snapshot](https://vitest.dev/guide/snapshot.html) mechanism that captures and stores the output of some function as a reference snapshot. Subsequent test executions will compare the actual output to this reference, and fail the test if it does not match.
+
+✏️ Add snapshot matching to the test using the spy on `QSWorldUniversityLogic`. Execute the test and check out the snapshot saved in the `__snapshots__` folder.
+
+💡 Unless we manually verify that the resulting snapshot conforms to the specification, we cannot be sure that the reference snapshot is correct. Thus, we can only detect later that the actual execution differs from the reference (and then we need to analyze which one is the correct). Such an approach is a so-called [derived test oracle](https://doi.org/10.1109/TSE.2014.2372785), which is quite useful in practice.
+
+📋 **CHECK:** Run the tests to capture a snapshot. Open the snapshot to see what was captured. Re-execute the tests to match the actual output to the snapshot.
+
+---
+
+#### The need for error handling
+
+Our test code is quite fragile as there is no error detection and handling. Compared to unit test (where you wants your test to fail if there is a non-expected error), in E2E tests you typically need to include some error handling. Otherwise, your tests will fail most of the time for various reasons.
+
+✏️ Without modifying the code, create a situation where your otherwise passing E2E test will fail.
+
+> [!WARNING]
+> Due to time limit, we will not refactor our tests to be more stable as it would need considerable effort. Just remember, that writing integration or E2E tests is much more complex because of handling test data, dependencies, or issues in the environment.
+
+📋 **CHECK:** Demonstrate failing E2E due to issues with the test environment.
+
 
 ## Extra Task: Mutation testing (3 IMSc points)
 
