@@ -266,6 +266,22 @@ So far we only checked whether `QSWorldUniversityLogic` was called but we have n
 
 ✏️ Add snapshot matching to the test using the spy on `QSWorldUniversityLogic`. Execute the test and check out the snapshot saved in the `__snapshots__` folder.
 
+✏️ Re-execute the test! Why did it fail? Think about how it can be solved! (After you thought about options, see the Hint for a possible solution!
+
+<details>
+<summary>Hint</summary>
+
+The problem is that the dynamically generated pseudonymized `id` will be different in every execution, and it won't match. There are a couple of options:
+ - Mock `nanoid` or `pseudonymize` and have a deterministic `id`.
+ - Modify the `toMatchSnapshot` call to ignore the `id` field in matching.
+ - Create a [custom serializer](https://vitest.dev/guide/snapshot.html#custom-serializer) and leave out the `id` field or replace its value with a placeholder.
+
+We will use the third option with the help of the [`snapshot-serializers`](snapshot-serializers) package:
+ - Install the package: `npm install snapshot-serializers --save-dev`.
+ - Import it in the E2E test file: `import { replaceProperty } from 'snapshot-serializers';`
+ - Add a property replacement before the first `test` function: `expect.addSnapshotSerializer(replaceProperty({ property: 'id' }));`
+</details>
+
 💡 Unless we manually verify that the resulting snapshot conforms to the specification, we cannot be sure that the reference snapshot is correct. Thus, we can only detect later that the actual execution differs from the reference (and then we need to analyze which one is the correct). Such an approach is a so-called [derived test oracle](https://doi.org/10.1109/TSE.2014.2372785), which is quite useful in practice.
 
 📋 **CHECK:** Run the tests to capture a snapshot. Open the snapshot to see what was captured. Re-execute the tests to match the actual output to the snapshot.
