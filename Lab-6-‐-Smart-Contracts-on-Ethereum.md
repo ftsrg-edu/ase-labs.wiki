@@ -211,6 +211,182 @@ Compile the smart contract and run the tests provided by us using `npx hardhat c
 ***
 
 ### Task 2: Deployments & DApps (2 points)
+
+We have created a working system of smart contracts in the previous part. In this part, we will work on deploying them. Moreover, we will discuss Wallets that are a crucial part of interacting with a block chain as an end user, and showcase a DApp (decentralized app) that provides a frontend for our system.
+
+#### Test Networks
+
+Blockchain testnets are specialized networks that serve as testing environments for developers to build, test, and deploy blockchain applications safely before launching on the mainnet (main network). These networks replicate the mainnet’s architecture, features, and protocols but operate in a controlled, sandboxed environment, allowing experimentation without financial risk or impacting live assets.
+
+Testnets are crucial in the development lifecycle, especially for decentralized applications and smart contracts, as they help developers detect and fix issues early on. They also support testing different scenarios, including performance under heavy loads, smart contract bugs, and transaction processing. Typically, testnets use a different form of currency (often free and readily available through faucets), which has no real-world value, so users can conduct transactions and test without incurring real costs. Popular testnets include Holešky or Sepolia.
+
+Apart from publicly available testnets, we can start a local network for ourselves as well. It is useful for debugging purposes, or running tests. Hardhat also has an integrated [test network](https://hardhat.org/hardhat-network/docs/overview) that it runs automatically for tests. We can start it in a standalone fassion as well to try out our smart contracts and applications locally.
+
+During this lab, we will use the local Hardhat network.
+
+> [!TIP]
+> While it is true that publicly available testnets have faucets available with which the developers can request free funds, there are always limitations. To combat malicious actors accumulating funds rendering the network unusable, faucets usually require authentication (e.g. Google account) or require users to mine the network to receive the requested funds. Moreover, the requestable funds are usually limited.
+
+✏️ Start the local Hardhat network with `npx hardhat node` in a dedicated terminal. This will be a long running task. Make note, that the Hardhat Network has funded 20 accounts with 10.000 ETH to aid in testing.
+
+***
+
+#### Hardhat Ignition
+
+We have a working test network. Now, let us deploy our smart contracts on the network. [Hardhat Ignition](https://hardhat.org/ignition/docs/getting-started#overview) is a declarative system for deploying smart contracts on Ethereum blockchains. The declarative nature of Ignition enables it to execute steps in parallel, manage and recover from errors, resume interrupted or partial deployments, and even adapt to modifications in your modules.
+
+First, let us recall the architecture of the smart contracts:
+
+```mermaid
+classDiagram
+    direction LR
+    class AuctionFactory
+    class SimpleAuction
+    class IERC721["«interface»\nIERC721"]
+    class FtsrgNft
+    IERC721 <|.. FtsrgNft
+    AuctionFactory ..> SimpleAuction: «create»
+    SimpleAuction ..> IERC721: «use»
+```
+
+Out of our three contracts, we need to deploy `AuctionFactory` and `FtsrgNft`. We do not need to deploy `SimpleAuction` as `AuctionFactory` was created for this exact purpose.
+
+Now, let us deploy the `FtsrgNft` contract.
+
+🔍 Check out the [documentation](https://hardhat.org/ignition/docs/guides/creating-modules) of Hardhat Ignition to see what you need to do.
+
+✏️ Create `FtsrgNft.ts` under `ignition/modules`. Fill it with the definition of an Ignition module that deploys `FtsrgNft`.
+
+✏️ Deploy `FtsrgNft`
+1. Run `npx hardhat ignition deploy ignition/modules/FtsrgNft.ts --network localhost`
+1. Make note of the deployed address!
+1. Run `npx hardhat ignition deploy ignition/modules/FtsrgNft.ts --network localhost` again.
+
+📋 **CHECK:** Did it deploy anything now? Did the address change?
+
+We have successfully deployed our `FtsrgNft`, but we are yet to mint it!
+
+✏️ Modify `FtsrgNft.ts` under `ignition/modules` to also mint the NFT.
+
+> [!TIP]
+> Use the `mintTo` method of `FtsrgNft`
+
+> [!TIP]
+> You can use `m.getAccount(0)` to get the address of the deploying account.
+
+💡 A generic rule in Hardhat, that unless specified otherwise, the first account (index 0) always the account that deploys your code.
+
+✏️ Deploy `FtsrgNft` again
+1. Run `npx hardhat ignition deploy ignition/modules/FtsrgNft.ts --network localhost`
+
+📋 **CHECK:** Did it deploy anything now? Did the address change?
+
+We have learned how to deploy a contract with Hardhat Ignition, and how to change the deployment as long as the changes are compatible and doable incrementally. Let us deploy `AuctionFactory` in a similar fashion.
+
+✏️ Create `AuctionFactory.ts` under `ignition/modules`. Fill it with the definition of an Ignition module that deploys `AuctionFactory`.
+
+✏️ Deploy `AuctionFactory`
+1. Run `npx hardhat ignition deploy ignition/modules/AuctionFactory.ts --network localhost`
+1. Make note of the address!
+
+📋 **CHECK:** Why did we get a warning?
+
+We can deploy every contract by hand one-by-one, or we can make use of Ignition's declarative nature and write modules that depend on each other. Since in this case none of the contracts depend on the other, let us create a system module that contains both our smart contracts.
+
+✏️ Create `System.ts` under `ignition/modules`. Fill it with the definition of an Ignition module that deploys both `AuctionFactory` and `FtsrgNft`.
+
+✏️ Deploy the system
+1. Run `npx hardhat ignition deploy ignition/modules/System.ts --network localhost`
+
+📋 **CHECK:** Did anything happen?
+
+Incremental and declarative deployment is useful for making sure that we deploy one consistent system. However, during development, we might want to redeploy the whole application. Hardhat Ignition enables us to discard the previous deployment information and start deployment from scratch using the `--reset` argument.
+
+✏️ Deploy the system
+1. Run `npx hardhat ignition deploy ignition/modules/System.ts --network localhost --reset`
+
+📋 **CHECK:** Did anything happen? Did the addresses change?
+
+***
+
+#### Wallets (Brave Wallet)
+
+A blockchain wallet is a digital tool that allows users to interact with blockchain networks, enabling them to store, send, and receive cryptocurrencies and digital assets securely, or interact with smart contracts and DApps. Unlike traditional wallets that hold physical money, blockchain wallets manage cryptographic keys—unique pairs of public and private keys—used to verify ownership and authorize transactions on the blockchain.
+
+There are numerous wallets available that each tailor to various needs. There are wallets that integrate with a browser ([Brave Wallet](https://brave.com/wallet/), [MetaMask](https://metamask.io/)), and there are always offline hardware backed wallets as well ([Ledger](https://www.ledger.com/)). During this lab, we will use Brave Wallet that integrates with the Brave Browser and develop an web-based frontend for our blind auction contract that integrates with it.
+
+> [!WARNING]
+> This is **NOT** a product endorsement. You should always consider questions about data security, privacy and trust before you choose a wallet you trust with your funds, as if it becomes compromised, you will lost your assets. We did not consider any of these aspects when choosing the wallet.
+>
+> We chose Brave Wallet for the following reason alone. Blockchains are (usually) permanent, and wallets make use of that fact. When using local development networks, like the Hardhat Network, the wallet needs to be able to "reset" itself because the development networks are often restarted, wiping out the history. Brave Wallet can be "reset" quite easily and reliably.
+
+> [!CAUTION]
+> **DO NOT** use the wallet you store your assets in for development. Development usually means that you have to "reset" the network, thus your wallet, meaning you are in constant danger of losing access to your assets without proper backup.
+
+Now, let us configure the Brave Wallet.
+
+✏️ Open up the Brave Browser. Then:
+1. Navigate to `brave://wallet` or click the wallet icon in the top-right corner
+    1. Create a new wallet (_Need a new wallet?_)
+    1. On the _Supported networks_ page click _Deselect all_. Two nets will remain, the _Ethereum Mainnet_ and _Solana Mainnet_.
+    1. Create a password and set the auto-lock option for the highest possible value to prevent giving your password constantly (convenience of testing over security)
+    1. In the _Save your recovery phrase_ do not click on _Skip_. Save it to disable a warning afterwards. It will ask you for this phrase on the next screen.
+    1. You should see your _Portfolio_
+1. After you got to the _Portfolio_, navigate to `brave://settings/web3` in a new page (or access _Web3_ from _Settings_)
+    1. Add a new _Wallet Network_ with the following settings:
+        - _Search network_: Search for `31337` then select `GoChain Testnet
+        - After that, start overriding the settigns with the following values
+            - _The name of chain_: `Hardhat`
+            - _Chain's currency name_: `Ethereum`
+            - _Chain's currency symbol_: `ETH`
+            - _Chain's currency decimals_: `18`
+            - _RPC URLs_: `http://127.0.0.1:8545` (make sure that the radio button is selected as well)
+            - Remove the _Block exporer URLs_
+    1. Make note of the _Clear wallet transaction and nonce information_ option. You will need it later to reset the wallet.
+1. Navigate to _Accounts_ in Brave Wallet
+    1. _Import_ an Ethereum account.
+        - _Import type_: `Private key`
+        - _Private key_: `0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80`
+        - _Name this account_: `Hardhat 0`
+    1. _Import_ another Ethereum account.
+        - _Import type_: `Private key`
+        - _Private key_: `0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d`
+        - _Name this account_: `Hardhat 1`
+
+💡 Each time you restart your local development network, you need to navigate to `brave://settings/web3` and click on _Clear wallet transaction and nonce information_.
+
+> [!TIP]
+> If you remember, `npx hardhat node` emitted 20 account information. We got these private keys from the first two accounts. You can import the others as well if you wish to.
+
+> [!TIP]
+> In _Accounts_, under _Hardhat 0_ and _Hardhat 1_ hide the assets apart from _ETH on Hardhat_ to declutter the UI. Do the same in _Portfolio_.
+
+✏️ Now that you have setup your wallet, try out the different features it provides.
+1. Use _Send_ to send 1.000 ETH from Hardhat 0 to Hardhat 1.
+1. Check out the _Activity_ tab afterwards.
+1. Check out the _Transactions_ of both accounts!
+1. Import out NFT to _Hardhat 0_:
+    - _Select network_: `Hardhat`
+    - _Contract address_: From the last deployment
+    - _Token ID_: `0`
+    - _Token name_: `FTSRG NFT`
+    - _Token symbol_: `FTSRG`
+1. Send the NFT to _Harhat 1_
+1. Check out the _Activity_ tab afterwards.
+1. Check out the _Transactions_ of both accounts!
+
+💡 Unfortunately, Brave Wallet will not be able to display nice information about our NFT, as it can only be found on our local network.
+
+***
+
+#### DApps
+
+Up until this point, we have only interacted with the blockchain using custom scripts. To make Web3 applications more available, we will connect a frontend to our smart contracts.
+
+This frontend was created using with React, a popular TypeScript library for building user interfaces, especially well-suited for single-page applications. React’s component-based architecture enables us to create a modular, responsive UI that interacts seamlessly with the blockchain backend.
+
+✏️ Navigate into the `frontend` folder and run the app using `npm run dev`, change the account and network in your wallet and see the result for yourself!
+
 ### Task 3: Blind Auction (2 points)
 
 ## Extra Task: Reentrancy Attacks (3 IMSc points)
