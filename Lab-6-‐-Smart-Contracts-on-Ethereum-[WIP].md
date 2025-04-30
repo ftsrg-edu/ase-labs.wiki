@@ -49,6 +49,8 @@ In the first part of this lab, we are going to develop a simple smart contract t
 
 The constructor of the auction contract takes two arguments: `_biddingEnd` indicates when the bidding period is supposed to end and `_beneficiary` is the address of the account that will receive the winning bid of the auction.
 
+🧟 [Ownable Contracts](https://cryptozombies.io/en/lesson/3/chapter/2)
+
 ✏️ Finish the constructor so that it stores its parameters in the `biddingEnd` and `beneficiary` state variables.
 
 > [!TIP]
@@ -60,6 +62,8 @@ The constructor of the auction contract takes two arguments: `_biddingEnd` indic
 
 In order to bid in the auction, users have to call the `bid` function and send their bid together with the transaction.
 The `bid` function has no arguments, all information (who makes the bid and with what amount) is already part of the transaction. The keyword `payable` is required for the function to be able to receive Ether.
+
+🧟 [Function Declarations](https://cryptozombies.io/en/lesson/1/chapter/7), [Msg.sender](https://cryptozombies.io/en/lesson/2/chapter/3), [Payable](https://cryptozombies.io/en/lesson/4/chapter/1)
 
 ✏️ Finish the `bid` function so that it updates the highest bidder (`highestBidder`) and the highest bid (`highestBid`) if the value received exceeds the highest bid. If the bid is too low, then the function should revert.
 
@@ -78,6 +82,8 @@ The `bid` function has no arguments, all information (who makes the bid and with
 
 Whenever the auction ends, we transfer the winning bid to the beneficiary address. This is done by the `auctionEnd` function.
 
+🧟 [Withdraws](https://cryptozombies.io/en/lesson/4/chapter/2)
+
 ✏️ Finish the `auctionEnd` function so that it transfers the winning bid to the beneficiary address! Ensure that this can only happen once.
 
 > [!TIP]
@@ -94,6 +100,8 @@ Whenever the auction ends, we transfer the winning bid to the beneficiary addres
 #### Emitting events
 
 Events provide an easy way to notify the applications interacting with our contract about state changes.
+
+🧟 [Events](https://cryptozombies.io/en/lesson/1/chapter/13)
 
 ✏️ Declare the following events and emit them when necessary:
    - `HighestBidIncreased(address bidder, uint amount)`: emitted when the highest bid is increased
@@ -135,6 +143,8 @@ The auction is created with a timestamp marking the end of the bidding period th
 
 We would like to return bids that were overbid to whoever sent them. However, sending back the Ether in the `bid` function by simply using `highestBidder.transfer(highestBid)` is a security risk because it could execute an untrusted contract. It is always safer to let the recipients withdraw their Ether themselves, which is what we are going to implement.
 
+🧟 [Mappings and Addresses](https://cryptozombies.io/en/lesson/2/chapter/2)
+
 ✏️ Declare a mapping called `pendingReturns` that maps addresses to their allowed withdrawals and store bids that were overbid in this mapping!
 
 > [!TIP]
@@ -151,6 +161,8 @@ We would like to return bids that were overbid to whoever sent them. However, se
 #### Using modifiers
 
 Modifiers can be used to change the behavior of functions in a declarative way. For example, you can use a modifier to automatically check a condition prior to executing the function.
+
+🧟 [Function Modifiers](https://cryptozombies.io/en/lesson/3/chapter/3)
 
 ✏️ Declare a modifier called `onlyBefore(uint time)` that reverts with the error `TooLate(time)` if called after `time`!
 
