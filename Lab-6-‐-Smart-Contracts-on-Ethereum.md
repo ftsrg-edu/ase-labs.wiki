@@ -23,7 +23,7 @@ Regular text: Information related to the laboratory.
 
 🔍 You should do some research to continue.
 
-🧟 Check out the appropriate exercise on Cryptozombies to refresh your memory on Solidity.
+🧟 Check out the appropriate chapter on Cryptozombies to refresh your memory on Solidity.
 
 ### Mandatory Preparation
 
