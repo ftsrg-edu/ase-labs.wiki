@@ -139,6 +139,8 @@ The auction is created with a timestamp marking the end of the bidding period th
 
 ✏️ Declare the `TooEarly(uint time)` error and revert the `auctionEnd` function with this error if it's called __before__ the end of the bidding period. Indicate using the `time` parameter when the call should be retried!
 
+***
+
 #### Withdrawing bids that were overbid
 
 We would like to return bids that were overbid to whoever sent them. However, sending back the Ether in the `bid` function by simply using `highestBidder.transfer(highestBid)` is a security risk because it could execute an untrusted contract. It is always safer to let the recipients withdraw their Ether themselves, which is what we are going to implement.
@@ -158,6 +160,8 @@ We would like to return bids that were overbid to whoever sent them. However, se
 > [!TIP]
 > `msg.sender` is not of type `address payable` and must be explicitly converted using `payable(msg.sender)` in order use the member function `send()`.
 
+***
+
 #### Using modifiers
 
 Modifiers can be used to change the behavior of functions in a declarative way. For example, you can use a modifier to automatically check a condition prior to executing the function.
@@ -169,6 +173,67 @@ Modifiers can be used to change the behavior of functions in a declarative way. 
 ✏️ Update the `bid` function to use the `onlyBefore(uint time)` modifier!
 
 ✏️ Similarly to above, declare a modifier called `onlyAfter(uint time)` that reverts with the error `TooEarly(time)` if called before `time` and modify the `auctionEnd` function to use this modifier!
+
+***
+
+#### NFTs
+
+Right now, our auction smart contract is able to collect bids, payout the winning bid to the beneficiary and let the others withdraw their losing bids. The only thing missing is the subject of the auction: a (possibly valuable) NFT.
+
+🧟 [ERC721 Standard, Multiple Inheritance](https://cryptozombies.io/en/lesson/5/chapter/2)
+
+The subject of the auction will be an NFT, which is uniquely identified by its contract's address (`tokenAddress`) and a unique id (`tokenId`). The process of the auction will have multiple stages:
+
+```mermaid
+flowchart LR
+    anchor1[ ]:::empty
+    WaitingForFunding["Waiting for funding"]
+    Bidding["Bidding"]
+    WaitingForEnding["Waiting for ending"]
+    Ended["Ended"]
+
+    classDef empty width:0px,height:0px;
+
+    anchor1 --> WaitingForFunding
+    WaitingForFunding -- Transfer NFT --> Bidding
+    Bidding -- block.timestamp > biddingEnd --> WaitingForEnding
+    WaitingForEnding -- auctionEnd() --> Ended
+```
+
+- Waiting for funding: Once a beneficiary creates an auction, they have to transfer the NFT to the auction contract so that it can be transferred to the winning bidder.
+- Bidding: Once the NFT is transferred to this contract, the public can place bids on it.
+- Waiting for ending: After the bidding time ends, someone has to call the `auctionEnd` function that transfers the NFT to the winner, and the bid to the beneficiary.
+- Ended: The auction is over, the owners of the losing bids can withdraw their funds.
+
+First, let us store the necessary information about the NFT.
+
+✏️ Add two new `public` state variables: `tokenAddress` (`address`) and `tokenId` (`uint`).
+
+✏️ Add two additional parameters to the constructor: `_tokenAddress` (`address`) and `_tokenId` (`uint`) that set the previously added state variables.
+
+Then, restrict certain operations to only allow them once the auction has been funded.
+
+✏️ Add a new public view function called `funded` that returns true if and only if the auction has been funded.
+
+> [!TIP]
+> The auction is funded, if owner of the NFT is the auction contract. Since we know the address of the NFT contract and the token ID, we can check the balance `IERC721(tokenAddress).ownerOf(tokenId) == address(this)`
+
+✏️ Add a new modifier `onlyFunded` that only executes the function body, if the auction has been funded. Otherwise, it should raise a new custom error `NotYetFunded()`.
+
+✏️ Add the new modifier to the `bid`, `withdraw` and `auctionEnd` functions.
+
+Finally, we need to transfer the auction to the winner of the auction.
+
+✏️ Modify the `auctionEnd` function to transfer the NFT to the winner.
+
+> [!TIP]
+> Since we know both the winner and the NFT contract adress and token ID, we can transfer the NFT with: `IERC721(tokenAddress).transferFrom(address(this), highestBidder, tokenId)`
+
+
+**TODO:**
+💡 There is a special function at the end: `onERC721Received`. 
+
+Factory
 
 ***
 
