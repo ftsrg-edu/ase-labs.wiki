@@ -23,6 +23,8 @@ Regular text: Information related to the laboratory.
 
 🔍 You should do some research to continue.
 
+🧟 Check out the appropriate exercise on Cryptozombies to refresh your memory on Solidity.
+
 ### Mandatory Preparation
 
 - [Solidity: Beginner to Intermediate Smart Contracts](https://cryptozombies.io/en/solidity) course on Cryptozombies - this course provides a gamified introduction to Solidity, the programming language we will use during the lab.
