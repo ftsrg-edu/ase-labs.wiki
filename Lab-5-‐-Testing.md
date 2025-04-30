@@ -290,7 +290,7 @@ We will use the third option with the help of the [`snapshot-serializers`](https
 
 #### The need for error handling
 
-Our test code is quite fragile as there is no error detection and handling. Compared to unit test (where you wants your test to fail if there is a non-expected error), in E2E tests you typically need to include some error handling. Otherwise, your tests will fail most of the time for various reasons.
+Our test code is quite fragile as there is no error detection and handling. Compared to unit test (where you want your test to fail if there is a non-expected error), in E2E tests you typically need to include some error handling. Otherwise, your tests will fail most of the time for various reasons.
 
 ✏️ Without modifying the code, create a situation where your otherwise passing E2E test will fail.
 
