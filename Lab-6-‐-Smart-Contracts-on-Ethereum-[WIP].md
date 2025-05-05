@@ -609,7 +609,7 @@ Right now the contract allows users to reveal their bids multiple times and get 
 ✏️ Modify the `reveal` function such that the hashes of correctly revealed bids are cleared from the `Bid` struct instance that stored them.
 
 > [!TIP]
-> _Note: You can use `bytes32(0)` to create a 32 bytes long sequence of zeroes.
+> You can use `bytes32(0)` to create a 32 bytes long sequence of zeroes.
 
 🧟 [Storage vs. Memory (Data Location)](https://cryptozombies.io/en/lesson/2/chapter/7)
 
@@ -651,14 +651,10 @@ We would like to ensure that the auction can only start after the auction has be
 
 #### Deployment
 
-✏️ Create `BlindAuction.ts` under `ignition/modules`. Fill it with the definition of an Ignition module that deploys `BlindAuction`.
-
-✏️ Update `System.ts` under `ignition/modules` so that it also deploys `BlindAuction`.
-
 ✏️ Deploy the system
-1. Run `npx hardhat ignition deploy ignition/modules/System.ts --network localhost`
+1. Run `npx hardhat ignition deploy ignition/modules/System.ts --network localhost --reset`
 
-📋 **CHECK:** Did anything happen? Did the addresses change?
+✏️ Refresh your browser, try creating a blind auction in the GUI, and perform a blind auction.
 
 ***
 
