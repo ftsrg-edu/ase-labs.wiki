@@ -184,6 +184,16 @@ Right now, our auction smart contract is able to collect bids, payout the winnin
 
 🧟 [ERC721 Standard, Multiple Inheritance](https://cryptozombies.io/en/lesson/5/chapter/2)
 
+In this exercise we are going to use our own _FTSRG NFT_ ERC721 token. You can find the implementation of this token in _FtsrgNft.sol_.
+
+✏️ Take a moment to familiarize yourself with the `FtsrgNft.sol` contract. Pay attention to the `balanceOf`, `mintTo`, `transferFrom` and `safeTransferFrom` functions, what do these functions do?
+
+> [!TIP]
+> The contract allows only a **single** token to be minted. This is ensured in the `mintTo` function through the check `require(nextTokenIdToMint == 0, "!TooMany")`
+
+> [!TIP]
+> Some functions expect a `tokenId` argument. This parameter can be used to identify a specific token. As the contract only allows a single token to be minted, we are only going to use the id `0`.
+
 The subject of the auction will be an NFT, which is uniquely identified by its contract's address (`tokenAddress`) and a unique id (`tokenId`). The process of the auction will have multiple stages:
 
 ```mermaid
@@ -228,12 +238,12 @@ Finally, we need to transfer the auction to the winner of the auction.
 
 ✏️ Modify the `auctionEnd` function to transfer the NFT to the winner.
 
-
 > [!TIP]
 > Since we know both the winner and the NFT contract adress and token ID, we can transfer the NFT with: `IERC721(tokenAddress).transferFrom(address(this), highestBidder, tokenId)`
 
+Right now the contract accepts any ERC721 token transfers, but we only want to accept transfers of the token specified through the `tokenAddress` and `tokenId` constructor parameters.
 
-💡 There is a special function at the end: `onERC721Received`. Whenever an ERC721 token is transferred to this contract via the `safeTransferFrom` method ([docs](https://docs.openzeppelin.com/contracts/5.x/api/token/erc721#IERC721-safeTransferFrom-address-address-uint256-bytes-)), this function is called. This function returns a special value (its Solidity selector) to confirm the token transfer. If any other value is returned or the interface is not implemented by the recipient, the transfer will be reverted. The selector can be obtained in Solidity with `IERC721Receiver.onERC721Received.selector`. The rationale behind the existence of this method is that this way a contract can reject NFTs that it cannot handle for some reason (e.g., they are not the subject of the auction), preventing the tokens from being stuck in the contract.
+There is a special function at the end: `onERC721Received`. Whenever an ERC721 token is transferred to this contract via the `safeTransferFrom` method ([docs](https://docs.openzeppelin.com/contracts/5.x/api/token/erc721#IERC721-safeTransferFrom-address-address-uint256-bytes-)), this function is called. This function returns a special value (its Solidity selector) to confirm the token transfer. If any other value is returned or the interface is not implemented by the recipient, the transfer will be reverted. The selector can be obtained in Solidity with `IERC721Receiver.onERC721Received.selector`. The rationale behind the existence of this method is that this way a contract can reject NFTs that it cannot handle for some reason (e.g., they are not the subject of the auction), preventing the tokens from being stuck in the contract.
 
 ✏️ Modify the `onERC721Received` method, so that it only allows the transfer of the NFT that is the target of the auction.
 
@@ -251,6 +261,8 @@ The Factory pattern is a design pattern used to create and manage multiple insta
 
 We have created the skeleton of a factory contract in `AuctionFactory.sol`.
 
+🧟 [Working with Structs And Arrays](https://cryptozombies.io/en/lesson/1/chapter/8)
+
 ✏️ Finish the body of the `createSimpleAuction` function such that it creates a new `SimpleAuction` instance with the received parameters and stores its address in the corresponding array. Return the address of the created contract.
 
 > [!TIP]
@@ -261,7 +273,7 @@ We have created the skeleton of a factory contract in `AuctionFactory.sol`.
 
 ***
 
-#### Testing our solution
+#### Testing our Solution
 
 ✏️ Compile the smart contract and run the tests provided by us using `npx hardhat compile` and `npx hardhat test test/SimpleAuction.ts`
 
@@ -451,14 +463,217 @@ This frontend was created using with React, a popular TypeScript library for bui
 1. Try changing the network and the account in the wallet. You might need to give permission for your site to access your wallet.
 1. Simulate an auction
   1. Create a new simple auction with _Hardhat 0_. Let them be the beneficiary, while the target NFT should be the FtsrgNft. You can recover the address from the deployment logs. (The token ID is `0`.)
-  1. Transfer the NFT to the auction contract. You can use the GUI to do so.
+  1. Transfer the NFT to the auction contract. You can use the GUI to do so. Make sure that the correct account is selected!
   1. Place some bids with _Hardhat 0_ and _Hardhat 1_. Make sure, that the latter is the winner.
-  1. Forward the clock to simulate the end of the bidding period. You can use a custom helper script for this purpose: `npx hardhat run scripts/deploy.ts --network localhost`
+  1. Forward the clock to simulate the end of the bidding period. You can use a custom helper script for this purpose: `npm run debug-forward-clock-one-week`
   1. End the auction, and withdraw the funds with _Hardhat 0_ and _Hardhat 1_.
-  1. Check in the wallet who owns the NFT.
+
+📋 **CHECK:** Check in the wallet who owns the NFT, and what are the balances. You should see that the NFT changed hands, and the funds were allocated accordingly.
 
 ***
 
 ### Task 3: Blind Auction (5 points)
 
+In this task we are going to extend the previous open auction to a blind auction. 
+
+During the _bidding period_, a bidder does not actually send their bid, but only a hashed version of it. Since it is currently considered practically impossible to find two (sufficiently long) values whose hash values are equal, the bidder commits to the bid by that. After the end of the bidding period, the bidders have to reveal their bids during the _reveal period_: They send their values unencrypted, and the contract checks that the hash value is the same as the one provided during the bidding period. This pattern is known as the __Commit-Reveal Scheme__.
+
+```mermaid
+flowchart LR
+    anchor1[ ]:::empty
+    WaitingForFunding["Waiting for funding"]
+    Bidding["Bidding"]
+    Bidding["Revealing"]
+    WaitingForEnding["Waiting for ending"]
+    Ended["Ended"]
+
+    classDef empty width:0px,height:0px;
+
+    anchor1 --> WaitingForFunding
+    WaitingForFunding -- Transfer NFT --> Bidding
+    Bidding -- block.timestamp > biddingEnd --> Revealing
+    Revealing -- block.timestamp > revealEnd --> WaitingForEnding
+    WaitingForEnding -- auctionEnd() --> Ended
+```
+
+Another challenge is how to make the auction binding and blind at the same time: The only way to prevent the bidder from just not sending the Ether after they won the auction is to make them send it together with the bid. Since value transfers cannot be blinded in Ethereum, anyone can see the value.
+
+We are going to solve this problem by accepting any value that is larger than the highest bid. Since this can of course only be checked during the reveal phase, some bids might be invalid, and this is on purpose (users can even use an explicit flag to place invalid bids with high-value transfers): Bidders can confuse competition by placing several high or low invalid bids.
+
+#### Commit-Reveal Scheme
+
+The commit-reveal scheme is a type of commitment scheme that can be used to store values in a smart contract and keep them secret until you choose to reveal them later.
+
+💡 The commit-reveal scheme uses a two-step process:
+
+1. Commit:
+    The user computes and sends `hash(data, secret)`, where `data` is the data itself and `secret` is a secret phrase chosen by the user. The smart contract stores the hash.
+    ```solidity
+    bytes32 hash = keccak256(abi.encodePacked("data", "secret"));
+    ```
+1. Reveal:
+    The user sends the same `data` and `secret` values, the contract computes the hash and compares it to the stored hash value.
+    ```solidity
+    bytes32 newHash = keccak256(abi.encodePacked(newData, newSecret));
+    require(hash == newHash);
+    ```
+
+💡 During the bidding phase, users can _commit_ to bids that they are going to _reveal_ in the reveal phase.
+
+🔍 [Further reading](https://blog.jarrodwatts.com/understanding-the-commit-reveal-scheme-with-solidity-examples)
+
+🧟 [Keccak256 and Typecasting](https://cryptozombies.io/en/lesson/1/chapter/11)
+
+💡 The `keccak256` hash function is a cryptographic hash algorithm used widely in Ethereum to securely encode data into a fixed 256-bit output.
+
+***
+
+#### Where to Start
+
+The new blind auction contract is going to have a significantly different interface than our previous simple auction. In order to make this transition as easy as possible, we created the `BlindAuction` contract for you that will serve as starting point for the next exercise. This contract contains most of the code that we wrote during the previous exercise, but there are some changes:
+
+- The constructor received one further argument: `uint _revealEnd` indicates the end of the reveal period.
+- The `bid` function was transformed into the internal `placeBid` function that we are going to call whenever a bid is revealed. The functionality remained the same, but the function takes the `bidder` and `value` as arguments instead of extracting these from the transaction using `msg.sender` and `msg.value`.
+- A new `bid` function was added that takes a 32 byte hash value as input.
+- A new struct called `Bid` was added that stores the hash values received by the `bid` function along with the amount of Ether sent with them.
+    ```solidity
+    struct Bid {
+	    bytes32 blindedBid;
+	    uint deposit;
+	}
+    ```
+    The `bids` mapping stores an array of bids for each address:
+    ```solidity
+    mapping(address => Bid[]) public bids;
+    ```
+- A function was added for revealing bids (`reveal`).
+
+#### Storing the Blinded Bids
+
+During the bidding period, users can submit the hashes of their blinded bids. The hash is computed as `keccak256(abi.encodePacked(value, fake, secret))`, where `value` is the inteded bid, `fake` is a Boolean flag indicating whether the bid is real or fake and `secret` is a secret phrase chosen by the user.
+
+✏️ Finish the `bid` function so that it stores the blinded bid received as the `bytes32 blindedBid` parameter in the `bids` mapping. Extract the sender and the Ether received along with the call from the transaction. Emit the `BidReceived(address sender, bytes32 blindedBid, uint deposit)` event based on the received bid!
+
+> [!TIP]
+> You can create a new `Bid` struct instance the following way: `Bid({ blindedBid: blindedBid, deposit: deposit })`.
+
+> [!TIP]
+> You can use the `push` function to add a new value to an array.
+
+> [!TIP]
+> You can use `msg.sender` and `msg.value` to access the sender and the amount of Ether sent.
+
+***
+
+#### Revealing the Bids
+
+During the reveal phase, the users have to submit the same values unencrypted and we check whether their hash value is the same as the one provided during the bidding period. This is done by the `reveal` function, which the contract already includes the skeleton of: 
+
+```solidity
+function reveal(
+    uint[] calldata values,
+    bool[] calldata fakes,
+    bytes32[] calldata secrets
+) external onlyAfter(biddingEnd) onlyBefore(revealEnd) {
+    uint length = bids[msg.sender].length;
+    require(values.length == length);
+    require(fakes.length == length);
+    require(secrets.length == length);
+
+    uint refund;
+    for (uint i = 0; i < length; i++) {
+        // TODO process bids
+    }
+    payable(msg.sender).transfer(refund);
+}
+```
+
+We first check if the arrays received as input have the appropriate size (the arrays must have the same size as the number of blinded bids we received). We then iterate over the stored bids, while collecting the amount of Ether that has to be refunded to the user.
+
+🧟 [Handling Multiple Return Values](https://cryptozombies.io/en/lesson/2/chapter/12)
+
+✏️ Write the body of the loop such that it checks if the received bids are revealed correctly. If a bid is revealed correctly, then emit the `RevealedBid(address sender, bytes32 blindedBid, bool fake, uint value)` event, else proceed to the next bid!
+
+> [!TIP]
+> You can use `keccak256(abi.encodePacked(value, fake, secret))` to calculate the hash of the values `value`, `fake` and `secret`.
+
+A bid is considered invalid if either the `fake` flag is set to true, or the deposited amount is lower than the `value` that was hashed. In these cases, the entire deposit has to be refunded. Valid bids are compared with the current highest bid, which they have to exceed in order to be registered as the new highest bid. If the highest bid is not exceeded, then the entire deposit is refunded, else only the surplus above `value` (i.e., `deposit - value`).
+
+✏️ Modify the loop body such that bids that were properly revealed are processed using the `placeBid` function and invalid bids are refunded (add them to the `refund` variable). Also refund bids that do not exceed the current highest bid. For valid bids that are registered as the new highest bid, only refund the surplus deposit.
+
+> [!TIP]
+> The `placeBid` function returns a Boolean value indicating whether the processed bid exceeded the highest bid.
+
+Right now the contract allows users to reveal their bids multiple times and get refunds each time. The easiest way to counter this is to clear the stored hash from the contract after a bid was revealed.
+
+✏️ Modify the `reveal` function such that the hashes of correctly revealed bids are cleared from the `Bid` struct instance that stored them.
+
+> [!TIP]
+> _Note: You can use `bytes32(0)` to create a 32 bytes long sequence of zeroes.
+
+🧟 [Storage vs. Memory (Data Location)](https://cryptozombies.io/en/lesson/2/chapter/7)
+
+> [!TIP]
+> By using `Bid storage bidToCheck = bids[msg.sender][i]` to store the bid that we check, we saved a reference to the `Bid` instance from the mapping. We can modify the original instance through this reference.
+
+***
+
+#### Handling the NFT
+
+We would like to ensure that the auction can only start after the auction has been funded (meaning the contract received the NFT).
+
+✏️ Finish the body of the `funded` function such that is returns true if the auction contract currently owns the NFT. 
+
+✏️ Create an `onlyFunded` modifier that reverts with a `NotYetFunded()` error if the auction isn't funded. Use the `funded` function to check if the auction is funded. Annotate the `bid` function with this modifier. 
+
+✏️ Modify the `onERC721Received` method, so that it only allows the transfer of the NFT that is the target of the auction.
+
+✏️ Modify the `auctionEnd` function such that it also transfers the NFT to the winner of the auction.
+
+> [!TIP]
+> These exercises should be fundamentally the same as they were for the simple auction.
+
+***
+
+#### Factory
+
+✏️ Finish the body of the `createBlindAuction` function such that it creates a new `BlindAuction` instance with the received parameters and stores its address in the corresponding array. Return the address of the created contract.
+
+***
+
+#### Testing our Solution
+
+✏️ Compile the smart contract and run the tests provided by us using `npx hardhat compile` and `npx hardhat test test/BlindAuction.ts`
+
+📋 **CHECK:** Do all tests succeed? If not, then check your implementation.
+
+***
+
+#### Deployment
+
+✏️ Create `BlindAuction.ts` under `ignition/modules`. Fill it with the definition of an Ignition module that deploys `BlindAuction`.
+
+✏️ Update `System.ts` under `ignition/modules` so that it also deploys `BlindAuction`.
+
+✏️ Deploy the system
+1. Run `npx hardhat ignition deploy ignition/modules/System.ts --network localhost`
+
+📋 **CHECK:** Did anything happen? Did the addresses change?
+
+***
+
 ## Extra Task: Reentrancy Attacks (3 IMSc points)
+
+Reentrancy refers to a situation where a smart contract calls an external contract, and that external contract then calls back into the original contract before the first function has finished executing. This can lead to unexpected and unsafe changes in the contract’s state, especially if important state updates are performed after making an external call. A famous example of a reentrancy vulnerability was the DAO hack in 2016, where attackers repeatedly withdrew funds by recursively calling the withdrawal function before the contract could update the user’s balance. 
+
+🔍 [Reentrancy Attacks and The DAO Hack](https://blog.chain.link/reentrancy-attacks-and-the-dao-hack/)
+
+To prevent reentrancy attacks, developers use techniques such as the checks-effects-interactions pattern (updating state variables before making external calls) and using reentrancy guards to block repeated entries into sensitive functions during execution. Understanding reentrancy is critical for writing secure Ethereum smart contracts.
+
+🔍 [Robust Smart Contracts: Checks-Effects-Interactions Pattern for Secure dApps](https://medium.com/@dehvcurtis/robust-smart-contracts-checks-effects-interactions-pattern-for-secure-dapps-6498bb4af893)
+
+🔍 [OpenZeppelin Reentrancy Guard: A Quickstart Guide](https://medium.com/@mayankchhipa007/openzeppelin-reentrancy-guard-a-quickstart-guide-7f5e41ee388f)
+
+✏️ Check your `withdraw` implementation (in either `SimpleAuction` or `BlindAuction`) if it is vulnerable to reentrancy attacks. If it is, fix it. If it is not, explain why not!
+
+📋 **CHECK:** Document your findings and reasoning.
