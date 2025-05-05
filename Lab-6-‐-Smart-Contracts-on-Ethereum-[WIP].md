@@ -426,7 +426,8 @@ Now, let us configure the Brave Wallet.
         - _Private key_: `0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d`
         - _Name this account_: `Hardhat 1`
 
-💡 Each time you restart your local development network, you need to navigate to `brave://settings/web3` and click on _Clear wallet transaction and nonce information_.
+> [!IMPORTANT]
+> Each time you restart your local development network, you need to navigate to `brave://settings/web3` and click on _Clear wallet transaction and nonce information_.
 
 > [!TIP]
 > If you remember, `npx hardhat node` emitted 20 account information. We got these private keys from the first two accounts. You can import the others as well if you wish to.
