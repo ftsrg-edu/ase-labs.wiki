@@ -155,6 +155,8 @@ We would like to return bids that were overbid to whoever sent them. However, se
 > [!TIP]
 > You can index a mapping the following way: `myMapping[key]`.
 
+✏️ Update `bid` to add the previous highest bid to the previous highest bidder's `pendingReturns`.
+
 ✏️ Finish the `withdraw` function so that users can withdraw their corresponding amounts stored in `pendingReturns`. Ensure that the allowed amounts can only be withdrawn once.
 
 > [!TIP]
@@ -224,17 +226,22 @@ Then, restrict certain operations to only allow them once the auction has been f
 
 Finally, we need to transfer the auction to the winner of the auction.
 
-✏️ Modify the `auctionEnd` function to transfer the NFT to the winner.✏️ Modify the `auctionEnd` function to transfer the NFT to the winner.
+✏️ Modify the `auctionEnd` function to transfer the NFT to the winner.
 
 
 > [!TIP]
 > Since we know both the winner and the NFT contract adress and token ID, we can transfer the NFT with: `IERC721(tokenAddress).transferFrom(address(this), highestBidder, tokenId)`
 
 
-**TODO:**
 💡 There is a special function at the end: `onERC721Received`. Whenever an ERC721 token is transferred to this contract via the `safeTransferFrom` method ([docs](https://docs.openzeppelin.com/contracts/5.x/api/token/erc721#IERC721-safeTransferFrom-address-address-uint256-bytes-)), this function is called. This function returns a special value (its Solidity selector) to confirm the token transfer. If any other value is returned or the interface is not implemented by the recipient, the transfer will be reverted. The selector can be obtained in Solidity with `IERC721Receiver.onERC721Received.selector`. The rationale behind the existence of this method is that this way a contract can reject NFTs that it cannot handle for some reason (e.g., they are not the subject of the auction), preventing the tokens from being stuck in the contract.
 
 ✏️ Modify the `onERC721Received` method, so that it only allows the transfer of the NFT that is the target of the auction.
+
+> [!TIP]
+> This function is called by our NFT contract during `safeTransferFrom`, so `msg.sender` should equal `tokenAddress`.
+
+> [!TIP]
+> Either create custom errors, or use the `require` statement to revert on errors.
 
 ***
 
