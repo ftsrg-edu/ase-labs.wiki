@@ -222,7 +222,7 @@ Then, restrict certain operations to only allow them once the auction has been f
 
 ✏️ Add a new modifier `onlyFunded` that only executes the function body, if the auction has been funded. Otherwise, it should raise a new custom error `NotYetFunded()`.
 
-✏️ Add the new modifier to the `bid`, `withdraw` and `auctionEnd` functions.
+✏️ Add the new modifier to the `bid` function.
 
 Finally, we need to transfer the auction to the winner of the auction.
 
