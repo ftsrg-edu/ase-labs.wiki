@@ -224,22 +224,37 @@ Then, restrict certain operations to only allow them once the auction has been f
 
 Finally, we need to transfer the auction to the winner of the auction.
 
-✏️ Modify the `auctionEnd` function to transfer the NFT to the winner.
+✏️ Modify the `auctionEnd` function to transfer the NFT to the winner.✏️ Modify the `auctionEnd` function to transfer the NFT to the winner.
+
 
 > [!TIP]
 > Since we know both the winner and the NFT contract adress and token ID, we can transfer the NFT with: `IERC721(tokenAddress).transferFrom(address(this), highestBidder, tokenId)`
 
 
 **TODO:**
-💡 There is a special function at the end: `onERC721Received`. 
+💡 There is a special function at the end: `onERC721Received`. Whenever an ERC721 token is transferred to this contract via the `safeTransferFrom` method ([docs](https://docs.openzeppelin.com/contracts/5.x/api/token/erc721#IERC721-safeTransferFrom-address-address-uint256-bytes-)), this function is called. This function returns a special value (its Solidity selector) to confirm the token transfer. If any other value is returned or the interface is not implemented by the recipient, the transfer will be reverted. The selector can be obtained in Solidity with `IERC721Receiver.onERC721Received.selector`. The rationale behind the existence of this method is that this way a contract can reject NFTs that it cannot handle for some reason (e.g., they are not the subject of the auction), preventing the tokens from being stuck in the contract.
 
-Factory
+✏️ Modify the `onERC721Received` method, so that it only allows the transfer of the NFT that is the target of the auction.
+
+***
+
+#### Factory
+
+The Factory pattern is a design pattern used to create and manage multiple instances of a specific smart contract. A factory contract deploys new contracts on the blockchain and keeps track of the deployed instances, making it easier to manage and interact with them. Typically, a factory contract includes a function that deploys new instances and stores the addresses of the created contracts in an array or mapping.
+
+We have created the skeleton of a factory contract in `AuctionFactory.sol`.
+
+✏️ Finish the body of the `createSimpleAuction` function such that it creates a new `SimpleAuction` instance with the received parameters and stores its address in the corresponding array. Return the address of the created contract.
+
+> [!TIP]
+> You can use the `new` keyword to create a new contract instance: `new ContractName(...)`.
+
+> [!TIP]
+> You can access the address of a contract instance with `address(...)`.
 
 ***
 
 #### Testing our solution
-
-Compile the smart contract and run the tests provided by us using `npx hardhat compile` and `npx hardhat test`. Do all tests succeed? If not, then check your implementation.
 
 ✏️ Compile the smart contract and run the tests provided by us using `npx hardhat compile` and `npx hardhat test test/SimpleAuction.ts`
 
@@ -285,6 +300,8 @@ classDiagram
     AuctionFactory ..> SimpleAuction: «create»
     SimpleAuction ..> IERC721: «use»
 ```
+
+We provided a custom NFT implementation with `FtsrgNft` that we can use for testing purposes. The idea behind this NFT, that this contract only mints one token (`tokenId`: `0`), so it must be valuable :smiley: 
 
 Out of our three contracts, we need to deploy `AuctionFactory` and `FtsrgNft`. We do not need to deploy `SimpleAuction` as `AuctionFactory` was created for this exact purpose.
 
@@ -422,8 +439,19 @@ Up until this point, we have only interacted with the blockchain using custom sc
 
 This frontend was created using with React, a popular TypeScript library for building user interfaces, especially well-suited for single-page applications. React’s component-based architecture enables us to create a modular, responsive UI that interacts seamlessly with the blockchain backend.
 
-✏️ Navigate into the `frontend` folder and run the app using `npm run dev`, change the account and network in your wallet and see the result for yourself!
+✏️ Navigate into the `frontend` folder and run the app using `npm run dev`.
+1. Open the website on the URL written to the console.
+1. Try changing the network and the account in the wallet. You might need to give permission for your site to access your wallet.
+1. Simulate an auction
+  1. Create a new simple auction with _Hardhat 0_. Let them be the beneficiary, while the target NFT should be the FtsrgNft. You can recover the address from the deployment logs. (The token ID is `0`.)
+  1. Transfer the NFT to the auction contract. You can use the GUI to do so.
+  1. Place some bids with _Hardhat 0_ and _Hardhat 1_. Make sure, that the latter is the winner.
+  1. Forward the clock to simulate the end of the bidding period. You can use a custom helper script for this purpose: `npx hardhat run scripts/deploy.ts --network localhost`
+  1. End the auction, and withdraw the funds with _Hardhat 0_ and _Hardhat 1_.
+  1. Check in the wallet who owns the NFT.
 
-### Task 3: Blind Auction (2 points)
+***
+
+### Task 3: Blind Auction (5 points)
 
 ## Extra Task: Reentrancy Attacks (3 IMSc points)
