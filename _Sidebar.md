@@ -27,6 +27,9 @@
 * [Practice 10 ‐ Static analysis](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-10-%E2%80%90-Static-analysis)
 * [Practice 11 ‐ Code Coverage](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-11-%E2%80%90-Code-Coverage)
 
+<details>
+<summary>To be announced</summary>
+
 ## Homework
 
 * [Homework part 1 ‐ Graph Modeling](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-part-1-%E2%80%90-Graph-Modeling)
@@ -38,3 +41,5 @@
 ## Exams
 
 Old exams are available [here](https://github.com/ftsrg-edu/ase-labs/tree/master/exams).
+
+</details>
