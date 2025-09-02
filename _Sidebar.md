@@ -17,7 +17,7 @@
 ## Practices
 
 * [Practice 1 ‐ Gradle](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-1-‐-Gradle)
-* [Practice 2 ‐ Advanced Gradle CI CD](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-2-‐-Github-Actions)
+* [Practice 2 ‐ GitHub Actions](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-2-‐-GitHub-Actions)
 * [Practice 3 ‐ Graph Modeling](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-3-%E2%80%90-Graph-Modeling)
 * [Practice 4 ‐ Textual editors](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-4-%E2%80%90-Textual-editors)
 * [Practice 5 ‐ LLMs](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-5-%E2%80%90-LLMs)
