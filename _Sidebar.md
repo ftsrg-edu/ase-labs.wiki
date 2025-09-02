@@ -1,5 +1,8 @@
 # ASE Lab
 
+<details>
+<summary>ASE Laboratories (spring semester)</summary>
+
 * [Lab 1 - TypeScript introduction](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-1-%E2%80%90-TypeScript-introduction)
 * [Lab 2 - Langium LSP Introduction](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-2-%E2%80%90-Langium-LSP-Introduction)
 * [Lab 3 - Code Generation](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-3-%E2%80%90-Code-Generation)
@@ -7,15 +10,14 @@
 * [Lab 5 - Testing](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-5-%E2%80%90-Testing)
 * [Lab 6 - Smart Contracts on Ethereum](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-6-%E2%80%90-Smart-Contracts-on-Ethereum)
 
-<details>
-<summary>ASE Lectures (fall semester)</summary>
+</details>
 
 # ASE Lectures
 
 ## Practices
 
-* [Practice 2a ‐ Simple Gradle CI CD](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-2a-%E2%80%90-Simple-Gradle-CI-CD)
-* [Practice 2b ‐ Advanced Gradle CI CD](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-2b-%E2%80%90-Advanced-Gradle-CI-CD)
+* [Practice 1 ‐ Gradle](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-1-‐-Gradle)
+* [Practice 2 ‐ Advanced Gradle CI CD](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-2-‐-Github-Actions)
 * [Practice 3 ‐ Graph Modeling](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-3-%E2%80%90-Graph-Modeling)
 * [Practice 4 ‐ Textual editors](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-4-%E2%80%90-Textual-editors)
 * [Practice 5 ‐ LLMs](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-5-%E2%80%90-LLMs)
@@ -36,5 +38,3 @@
 ## Exams
 
 Old exams are available [here](https://github.com/ftsrg-edu/ase-labs/tree/master/exams).
-
-</details>
