@@ -1,201 +1,260 @@
-## Practice 2b - Advanced Gradle CI/CD
+# Practice 2 – GitHub Actions
 
-### Tasks
+This session guides you from no CI to a clean, two-stage GitHub Actions pipeline for a Gradle project. You will evolve a single build job into a cross-platform matrix build, add an E2E integration job that consumes the Linux build output, and finally matrixify the E2E stage as well.
 
-#### Task 0 - Preparations
+## 🎯 Learning Outcomes
 
-Pull practice 2b materials - state of practice 2a end.
+By the end of this session, you will be able to:
 
+- Create a minimal GitHub Actions workflow for a Gradle project
+- Configure matrix builds across operating systems
+- Publish and consume artifacts between jobs
+- Matrixify a downstream E2E integration stage
+
+## Notation
+
+> [!TIP]
+> The guide is annotated using the following notation.
+
+Regular text: Information related to the laboratory.
+
+💡 Extra insights about the current topic.
+
+✏️ You should perform some specific exercise.
+
+📋 CHECK: You should check something and write down your experience.
+
+🔍 You should do some research to continue.
+
+## Task 1: Minimal CI – single build job
+
+### ✏️ Create the workflow file
+
+Create `.github/workflows/ci.yml` with the following content:
+
+```yaml
+name: Continuous Integration
+on:
+  push:
+  branches:
+    - '**'
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          java-version: 21
+          distribution: adopt
+      - name: Checkout code
+        uses: actions/checkout@v5
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Gradle build
+        run: ./gradlew build
 ```
-git remote add ase-labs https://github.com/ftsrg-edu/ase-labs.git
-git fetch ase-labs
-git switch practice-2b
-git push -u origin
+
+This runs your Gradle build on Ubuntu using Java 21.
+
+📋 **CHECK**: Commit and push your changes. Open the GitHub Actions tab and confirm the build runs and passes on `ubuntu-latest`.
+
+💡 The workflow triggers on every push to any branch (`'**'` matches all branches). In production you might restrict to `main` or use `pull_request`.
+
+💡 `actions/setup-java@v5` installs the selected JDK for this job only. The `distribution: adopt` option selects Eclipse Temurin builds. Using Actions for tool setup keeps runner images minimal and your pipeline reproducible.
+
+💡 `gradle/actions/setup-gradle@v4` configures Gradle and enables build caching (e.g., dependencies and wrapper) inside the runner’s workspace. This reduces subsequent build times. You don’t need to configure cache keys manually for common cases.
+
+## Task 2: Cross-platform build – matrix strategy
+
+### ✏️ Matrixify the `build` job
+
+Update the `build` job to run on Linux, Windows, and macOS:
+
+```yaml
+name: Continuous Integration
+on:
+  push:
+    branches:
+      - '**'
+jobs:
+  build:
+    name: Build
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - macos-latest
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+        java-version: 21
+        distribution: adopt
+      - name: Checkout code
+        uses: actions/checkout@v5
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Gradle build
+        run: ./gradlew build
 ```
 
-#### Task 1 - Split single-module project into multi-module project.
+📋 **CHECK**: Push and commit your changes. Verify three parallel builds start (Linux, Windows, macOS). Note that `fail-fast: false` keeps the other builds running even if one fails.
 
-1. Define and create subprojects.
-   - `lib` - containing `lib` package main and test code.
-   - `logic` - containing `logic` package main and test code, depends on `lib`.
-   - `similarity` - containing `similarity` package main and test code, depends on `logic` and `lib`.
-   - `diversity` - containing `diversity` package main and test code, depends on `logic` and `lib`.
-2. Create the `build.gradle.kts` build description script in each subproject.
-3. Include subprojects in `settings.gradle.kts`.
-   ```kotlin
-   include(
-       "lib",
-       "logic",
-       "similarity",
-       "diversity",
-   )
-   ```
-4. CHECK: `./gradlew build` should function as before.
-5. Design dependency - Implementation vs. API.
-   - Add java-library plugin.
-     ```kotlin
-     plugins { 
-         `java-library`
-     }
-     ```
-   - Add `lib` as API dependency to `logic`.
-     ```kotlin
-     dependencies {
-         api(project(":lib"))
-     }
-     ```
-   - Remove `implementation(project(":lib"))` from `similarity` and `diversity`.
-6. CHECK: `./gradlew build` should function as before.
-7. Store subproject artifacts in GitHub Action pipeline.
-   ```kotlin
-   - name: Upload Artifacts
-     uses: actions/upload-artifact@v4
-     with:
-       path: |
-         **/build/distributions/*
-         **/build/reports/*
-   ```
-8. Commit and push added files.
-9. CHECK: GitHub Actions should work as before and should zip all subproject artifacts.
+💡 The matrix strategy is the idiomatic way to scale coverage without copy-pasting jobs. Here, GitHub Actions expands one job definition into three runs (one per OS), all sharing the same steps.
 
-#### Task 2 - Reduce build configuration redundancy
+💡 `runs-on: ${{ matrix.os }}` selects the appropriate hosted runner image per matrix value. Images provide preinstalled tools (Git, Java, shells, etc.), but we still set up Java explicitly to control the version.
 
-1. Extract shared build logic.
-   - Create `buildSrc` directory.
-   - Add `settings.gradle.kts` file (empty).
-   - Add `build.gradle.kts` file.
-     ```kotlin
-     plugins {
-         `kotlin-dsl`
-     }
-     
-     repositories {
-         mavenCentral()
-     }
-     ```
-   - Create `src/main/kotlin` source directory inside `buildSrc`
-   - Create `java.gradle.kts` convention plugin in `src/main/kotlin`.
-     ```kotlin
-     package hu.bme.mit.ase.shingler.gradle
-     
-     plugins {
-         java
-         jacoco
-         `java-library`
-     }
-     
-     java.toolchain {
-         languageVersion.set(JavaLanguageVersion.of(21))
-     }
-     
-     repositories {
-         mavenCentral()
-     }
-     
-     tasks {
-         test {
-             useJUnitPlatform()
-             testLogging.showStandardStreams = true
-             finalizedBy(jacocoTestReport)
-         }
-     
-         jacocoTestReport {
-             inputs.files(test.get().outputs)
-         }
-     }
-     ```
-   - Create `application.gradle.kts` convention plugin in `src/main/kotlin`.
-     ```kotlin
-     package hu.bme.mit.ase.shingler.gradle
-     
-     import org.gradle.kotlin.dsl.application
-     
-     plugins {
-         id("hu.bme.mit.ase.shingler.gradle.java")
-         application
-     }
-     ```
-   - Replace build logic in subprojects with convention plugins.
-   - CHECK: `./gradlew build` functions as before.
+## Task 3: E2E integration testing of distributed artifacts
 
-2. Extract dependency definitions into the version catalog.
-   - Add dependency definitions to the version catalog.
-     ```toml
-     [versions]
-     picoCli = "4.7.6"
-     slf4j = "1.7.25"
-     log4j = "2.23.1"
-     logback = "1.5.8"
-     jUnit = "5.10.0"
-     
-     [libraries]
-     picocli = { group = "info.picocli", name = "picocli", version.ref = "picoCli" }
-     slf4j-api = { group = "org.slf4j", name = "slf4j-api", version.ref = "slf4j" }
-     slf4j-log4j-impl = { group = "org.apache.logging.log4j", name = "log4j-slf4j-impl", version.ref = "log4j" }
-     slf4j-logback-impl = { group = "ch.qos.logback", name = "logback-classic", version.ref = "logback" }
-     junit-jupiter-core = { group = "org.junit.jupiter", name = "junit-jupiter-api", version.ref = "jUnit" }
-     junit-jupiter-engine = { group = "org.junit.jupiter", name = "junit-jupiter-engine", version.ref = "jUnit" }
-     ```
-   - Replace dependencies with version catalog references: e.g., `implementation("org.slf4j:slf4j-api:$slf4jVersion")` becomes `implementation(libs.slf4j.api)`.
-   - CHECK: `./gradlew build` functions as before.
-3. Commit and push added files.
-4. CHECK: GitHub Actions CI should pass.
+Running the build Gradle task only checks the implemented JUnit tests. However, the distributed application artifacts should also be checked, to make sure the applications work as expected.
 
-#### Task 3 - Advanced GitHub Actions configuration
+To do so, we will upload the artifact of one build (in this case the `ubuntu-latest`), and download it from another job.
 
-1. Create matrix build configuration.
-     ```yaml
-     jobs:
-       build:
-         name: Build
-         strategy:
-           matrix:
-             os:
-               - ubuntu-latest
-               - ubuntu-20.04
-               - windows-latest
-               - macos-13
-         runs-on: ${{ matrix.os }}
-         steps:
-           # ...
-           - name: Upload Artifacts
-             if: ${{ matrix.os == 'ubuntu-latest' }} # add conditional execution
-     ```
-2. Add end-to-end integration test job.
-     ```yaml
-       e2e-integration:
-         name: End-to-end Integration test
-         needs: build
-         runs-on: ubuntu-latest
-         steps:
-           - name: Set up JDK 21
-             uses: actions/setup-java@v4
-             with:
-               java-version: 21
-               distribution: adopt
-           - name: Checkout code
-             uses: actions/checkout@v4
-           - name: Download Distribution
-             uses: actions/download-artifact@v4
-             with:
-               name: artifact
-               path: artifact
-           - name: Extract Distribution
-             uses: ihiroky/extract-action@v1
-             with:
-               file_path: artifact/similarity/build/distributions/similarity.tar
-               extract_dir: dist
-           - name: Test Similarity
-             run: |
-               dist/similarity/bin/similarity muse1.txt muse2.txt 3 > e2e-output.txt
-               grep -xq "Similarity:0.9000325774286236" e2e-output.txt
-           - name: Upload Output
-             uses: actions/upload-artifact@v4
-             with:
-               name: standard-output
-               path: e2e-output.txt
-     ```
-3. Commit and push added files.
-4. CHECK: GitHub Actions should run a build on all platforms, and execute the e2e testing successfully!
+### ✏️ Extend the workflow with artifacts and a single E2E job
 
-The final state of the practice can be looked at for reference: https://github.com/ftsrg-edu/ase-labs/tree/practice-2b-end
+```yaml
+name: Continuous Integration
+  on:
+    push:
+      branches:
+        - '**'
+jobs:
+  build:
+    name: Build
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - macos-latest
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          java-version: 21
+          distribution: adopt
+      - name: Checkout code
+        uses: actions/checkout@v5
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Gradle build
+        run: ./gradlew build
+      - name: Upload Artifacts
+        if: ${{ matrix.os == 'ubuntu-latest' }}
+        uses: actions/upload-artifact@v4
+        with:
+          path: |
+            **/build/distributions/*
+
+  e2e-integration:
+    name: E2E Integration test
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          java-version: 21
+          distribution: adopt
+      - name: Checkout code
+        uses: actions/checkout@v5
+      - name: Download Distribution
+        uses: actions/download-artifact@v4
+        with:
+          name: artifact
+          path: artifact
+      - name: Extract Distribution
+        uses: ihiroky/extract-action@v1
+        with:
+          file_path: artifact/similarity/build/distributions/similarity.tar
+          extract_dir: dist
+      - name: Test Similarity
+        run: scripts/e2e-integration-test.sh
+```
+
+📋 **CHECK**: Push and commit your changes. Confirm only the Ubuntu build uploads artifacts. Confirm the E2E job waits for `build`, downloads the artifact, extracts it, and passes on Ubuntu.
+
+## Task 4: Matrixify the E2E integration
+
+Now run the E2E tests across all three OSes, still consuming the Ubuntu build artifacts. Use OS-appropriate test scripts.
+
+### ✏️ Update the E2E job to a matrix with OS-conditional steps
+
+```yaml
+name: Continuous Integration
+on:
+  push:
+    branches:
+      - '**'
+jobs:
+  build:
+    name: Build
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - macos-latest
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          java-version: 21
+          distribution: adopt
+      - name: Checkout code
+        uses: actions/checkout@v5
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Gradle build
+        run: ./gradlew build
+      - name: Upload Artifacts
+        if: ${{ matrix.os == 'ubuntu-latest' }}
+        uses: actions/upload-artifact@v4
+        with:
+          path: |
+            **/build/distributions/*
+            **/build/reports/*
+
+  e2e-integration:
+    name: E2E Integration test
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - macos-latest
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          java-version: 21
+          distribution: adopt
+      - name: Checkout code
+        uses: actions/checkout@v5
+      - name: Download Distribution
+        uses: actions/download-artifact@v4
+        with:
+          name: artifact
+          path: artifact
+      - name: Extract Distribution
+        uses: ihiroky/extract-action@v1
+        with:
+          file_path: artifact/similarity/build/distributions/similarity.tar
+          extract_dir: dist
+      - name: Test Similarity
+        run: scripts/e2e-integration-test.sh
+```
+
+📋 **CHECK**: Push and commit your changes. Confirm all build jobs execute correctly.
