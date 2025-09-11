@@ -25,21 +25,6 @@ Regular text: Information related to the laboratory.
 
 🔍 You should do some research to continue.
 
-## Planned Project Structure
-
-```md
-shingler/
-├── lib/
-├── logic/
-├── similarity/
-├── diversity/
-├── buildSrc/
-├── gradle/
-│   └── libs.versions.toml
-├── settings.gradle.kts
-└── build.gradle.kts
-```
-
 ## Task 1: Project Initialization
 
 ### ✏️ Initialize the Gradle project
@@ -81,17 +66,17 @@ picoCli = "4.7.7"
 slf4j = "2.0.17"
 log4j = "2.25.1"
 logback = "1.5.18"
-jUnit = "5.12.2"
-jUnitPlatform = "1.13.4"
+junit = "5.12.2"
+junitplatform = "1.13.4"
 
 [libraries]
 picocli = { group = "info.picocli", name = "picocli", version.ref = "picoCli" }
 slf4j-api = { group = "org.slf4j", name = "slf4j-api", version.ref = "slf4j" }
 slf4j-log4j-impl = { group = "org.apache.logging.log4j", name = "log4j-slf4j2-impl", version.ref = "log4j" }
 slf4j-logback-impl = { group = "ch.qos.logback", name = "logback-classic", version.ref = "logback" }
-junit-platform-launcher = { group = "org.junit.platform", name = "junit-platform-launcher", version.ref = "jUnitPlatform" }
-junit-jupiter-core = { group = "org.junit.jupiter", name = "junit-jupiter-api", version.ref = "jUnit" }
-junit-jupiter-engine = { group = "org.junit.jupiter", name = "junit-jupiter-engine", version.ref = "jUnit" }
+junit-platform-launcher = { group = "org.junit.platform", name = "junit-platform-launcher", version.ref = "junitplatform" }
+junit-jupiter-core = { group = "org.junit.jupiter", name = "junit-jupiter-api", version.ref = "junit" }
+junit-jupiter-engine = { group = "org.junit.jupiter", name = "junit-jupiter-engine", version.ref = "junit" }
 ```
 
 Version catalogs centralize dependency versions used by Gradle. They serve as a single source of truth for used external dependencies, usable accross sub-projects, and also by external tools (such as GitHub's Dependabot).
@@ -113,7 +98,7 @@ repositories {
 java {
     toolchain {
         // Sets the used JDK version to 21
-        languageVersion.set(JavaLanguageVersion.of(21))
+        languageVersion = JavaLanguageVersion.of(21)
     }
 }
 
@@ -197,51 +182,57 @@ It should output the similarity computation logs, and a final verdict of `Simila
 
 💡 IntelliJ can also integrate into Gradle's build system, and execute the appropriate tasks when running and debugging the application.
 
-## Task 3: Splitting into modules (30 min)
+## Task 3: Multip-project build configuration
 
 ### Why split the project?
 
-Monolithic projects become hard to maintain as they grow: dependencies are tangled, builds are slow, and reusability is limited. Splitting into modules promotes separation of concerns, faster incremental builds, and better dependency management. Each module can have isolated tests and be reused independently.
+✏️ Think about why this project should be split apart. What problems do you see with the current state?
 
-### What parts to split into?
+✏️ Now think about what parts to split the project into. Take a look at the Java code and the existing classes.
 
-Based on the package structure:
+### ✏️ Split the code accross the subprojects
 
-- `lib`: Core utilities and shared helpers (e.g., string manipulation, basic data structures). No dependencies.
-- `logic`: Business logic components (e.g., core algorithms). Depends on `lib`.
-- `similarity`: Similarity calculation features and the main `SimilarityApp`. Depends on `lib` and `logic`.
-- `diversity`: Diversity metrics and a separate `DiversityApp`. Depends on `lib` and `logic`.
-
-This creates a layered architecture: utilities → logic → applications.
-
-### ✏️ Step 3.1: Create Subproject Directories and Move Sources
+First, let's create the new subproject directories:
 
 ```bash
-mkdir -p lib/src/{main,test}/java
-mkdir -p logic/src/{main,test}/java
-mkdir -p similarity/src/{main,test}/java
-mkdir -p diversity/src/{main,test}/java
+mkdir -p lib/src/main/java/hu/bme/mit/ase/shingler/lib
+mkdir -p logic/src/{main,test}/java/hu/bme/mit/ase/shingler/logic
+mkdir -p similarity/src/{main,test}/java/hu/bme/mit/ase/shingler/similarity
+mkdir -p diversity/src/{main,test}/java/hu/bme/mit/ase/shingler/diversity
+mkdir -p {similarity,diversity}/src/main/resources
+mkdir -p logic/src/test/resources
 ```
 
-Move the source files from the root `src/` to the appropriate subproject directories:
+Next, move the source files from the root `src/` to the appropriate subproject directories:
 
-- Move `hu/bme/mit/ase/shingler/lib/` to `lib/src/main/java/`
-- Move `hu/bme/mit/ase/shingler/logic/` to `logic/src/main/java/`
-- Move `hu/bme/mit/ase/shingler/similarity/` to `similarity/src/main/java/`
-- Move `hu/bme/mit/ase/shingler/diversity/` to `diversity/src/main/java/`
-- Do the same for test sources (e.g., `*_Test.java` files).
+```bash
+mv src/main/java/hu/bme/mit/ase/shingler/lib/ lib/src/main/java/hu/bme/mit/ase/shingler/
+mv src/main/java/hu/bme/mit/ase/shingler/logic/ logic/src/main/java/hu/bme/mit/ase/shingler/
+mv src/test/java/hu/bme/mit/ase/shingler/logic/ logic/src/test/java/hu/bme/mit/ase/shingler/
+mv src/main/java/hu/bme/mit/ase/shingler/diversity/ diversity/src/main/java/hu/bme/mit/ase/shingler/
+mv src/test/java/hu/bme/mit/ase/shingler/diversity/ diversity/src/test/java/hu/bme/mit/ase/shingler/
+mv src/main/java/hu/bme/mit/ase/shingler/similarity/ similarity/src/main/java/hu/bme/mit/ase/shingler/
+mv src/test/java/hu/bme/mit/ase/shingler/similarity/ similarity/src/test/java/hu/bme/mit/ase/shingler/
+```
 
-Remove the now-empty root `src/` directory.
+Next, distribute the logging configuration files in the subprojects:
 
-💡 Each subproject gets its own `src/main/java` and `src/test/java` for isolation. Use your IDE's refactoring tools to move packages safely, updating imports as needed.
+```bash
+cp src/main/resources/log4j2.properties logic/src/test/resources/log4j2.properties
+mv src/main/resources/log4j2.properties diversity/src/main/resources/log4j2.properties
+```
 
-### ✏️ Step 3.2: Define Modules in settings.gradle.kts
+Finally, remove the now empty root `src/` directory.
 
-Update `settings.gradle.kts`:
+Each subproject has its own main and test code isolated. This allows the subprojects to be compiled separately and incrementally, and also helps maintaining a clean architecture.
+
+### ✏️ Specify the build logic of subprojects
+
+Remove `build.gradle.kts`, as we won't need it anymore.
+
+Update `settings.gradle.kts` to let Gradle know what subprojects to include:
 
 ```kotlin
-rootProject.name = "shingler"
-
 include(
     "lib",
     "logic",
@@ -250,13 +241,29 @@ include(
 )
 ```
 
-💡 Including modules here registers them with the Gradle build system. Gradle will now treat these as subprojects.
+💡 Since these files are Kotlin scripts, you can include arbitrary Kotlin code, such as functions, loops, etc.
 
-### ✏️ Step 3.3: Add Build Configuration for Each Subproject
+Each module needs its own `build.gradle.kts` file, that configures its build. Since the subprojects now depend on each other, we can introduce the `java-library` plugin, that handles transitive dependencies accross subprojects.
 
-Each module needs its own `build.gradle.kts` file. These will initially duplicate some root configuration; we'll refactor redundancy in Task 4.
+#### **lib/build.gradle.kts**
 
-**lib/build.gradle.kts** (library module, no application plugin):
+This is a library module used accross the whole project. Since it does not have entry main functions or tests, only the `java` plugin is needed.
+
+```kotlin
+plugins {
+    `java`
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+```
+
+#### **logic/build.gradle.kts**
+
+This module contains the implementation classes of the lib subproject. Since these classes use the SLF4J loggin API, which must be used by dependent subprojects as well, we must use the `java-library` plugin and the `api` dependencies.
 
 ```kotlin
 plugins {
@@ -265,7 +272,7 @@ plugins {
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
+        languageVersion = JavaLanguageVersion.of(21)
     }
 }
 
@@ -274,9 +281,16 @@ repositories {
 }
 
 dependencies {
-    // No external deps; tests use JUnit
-    testImplementation(libs.junit.jupiter.api)
+    // api: these dependencies will also be included transitively in subprojects that depend on this one
+    api(project(":lib"))
+    api(libs.slf4j.api)
+
+    // enough to set it for just tests
+    testRuntimeOnly(libs.slf4j.log4j.impl)
+
+    testImplementation(libs.junit.jupiter.core)
     testRuntimeOnly(libs.junit.jupiter.engine)
+    testRuntimeOnly(libs.junit.platform.launcher)
 }
 
 tasks.test {
@@ -285,46 +299,19 @@ tasks.test {
 }
 ```
 
-**logic/build.gradle.kts** (depends on lib via API for public interfaces):
+#### **diversity/build.gradle.kts**
+
+This project contains the diversity application specific code and entry points. Thus, we need the `java` and `application` plugins.
 
 ```kotlin
 plugins {
-    `java-library`
-}
-
-java {
-    toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
-    }
-}
-
-repositories {
-    mavenCentral()
-}
-
-dependencies {
-    api(project(":lib"))  // API exposure: consumers see lib's public API
-    testImplementation(libs.junit.jupiter.api)
-    testRuntimeOnly(libs.junit.jupiter.engine)
-}
-
-tasks.test {
-    useJUnitPlatform()
-    testLogging.showStandardStreams = true
-}
-```
-
-**similarity/build.gradle.kts** (application module, depends on implementation):
-
-```kotlin
-plugins {
-    `java-library`
+    `java`
     application
 }
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
+        languageVersion = JavaLanguageVersion.of(21)
     }
 }
 
@@ -333,16 +320,18 @@ repositories {
 }
 
 dependencies {
-    implementation(project(":lib"))   // Internal use only
-    implementation(project(":logic")) // Internal use only
-    implementation(libs.slf4j.api)
+    implementation(project(":logic")) // will include lib and slf4j implicitly
     implementation(libs.picocli)
-    testImplementation(libs.junit.jupiter.api)
+    
+    runtimeOnly(libs.slf4j.log4j.impl)
+
+    testImplementation(libs.junit.jupiter.core)
     testRuntimeOnly(libs.junit.jupiter.engine)
+    testRuntimeOnly(libs.junit.platform.launcher)
 }
 
 application {
-    mainClass.set("hu.bme.mit.ase.shingler.similarity.SimilarityApp")
+    mainClass = "hu.bme.mit.ase.shingler.diversity.DiversityApp"
 }
 
 tasks.test {
@@ -351,17 +340,21 @@ tasks.test {
 }
 ```
 
-**diversity/build.gradle.kts** (similar to similarity):
+#### **similarity/build.gradle.kts**
+
+This project contains the similarity application specific code and entry points, similarly to the diversity subproject.
+
+To demonstrate the benefit of using the same SLF4J API but different runtime logging dependencies, let's use the logback implementation here.
 
 ```kotlin
 plugins {
-    `java-library`
+    `java`
     application
 }
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
+        languageVersion = JavaLanguageVersion.of(21)
     }
 }
 
@@ -370,16 +363,18 @@ repositories {
 }
 
 dependencies {
-    implementation(project(":lib"))
-    implementation(project(":logic"))
-    implementation(libs.slf4j.api)
+    implementation(project(":logic")) // will include lib and slf4j implicitly
     implementation(libs.picocli)
-    testImplementation(libs.junit.jupiter.api)
+    
+    runtimeOnly(libs.slf4j.logback.impl) // using the logback logger implementation
+
+    testImplementation(libs.junit.jupiter.core)
     testRuntimeOnly(libs.junit.jupiter.engine)
+    testRuntimeOnly(libs.junit.platform.launcher)
 }
 
 application {
-    mainClass.set("hu.bme.mit.ase.shingler.diversity.DiversityApp")
+    mainClass = "hu.bme.mit.ase.shingler.similarity.SimilarityApp"
 }
 
 tasks.test {
@@ -388,54 +383,92 @@ tasks.test {
 }
 ```
 
-💡 Use `api` for dependencies that should be exposed to consumers (e.g., lib's interfaces). Use `implementation` for internal deps to reduce transitive dependencies. The root `build.gradle.kts` can now be minimal or removed if not needed.
+Logback also needs to be configured, add the following `logback.xml` file to `similarity/src/main/resources/`
 
-📋 After setting up, run: `./gradlew build`. You should see successful compilation of all subprojects.
+```xml
+<configuration>
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
 
-🔍 Inspect artifacts under each subproject's `build/` folder or use: `./gradlew :similarity:dependencies` to view dependency tree.
+    <root level="debug">
+        <appender-ref ref="STDOUT" />
+    </root>
+</configuration>
+```
 
-💡 If builds fail, check imports in moved files (e.g., update to use `project(":lib")` paths) and ensure test classes reference correct packages.
+### Try out the build
 
-## Task 4: Reduce Redundancy via buildSrc (25 min)
+📋 Run: `./gradlew build`. You should see successful compilation and test of all subprojects.
 
-Duplicating configurations across modules leads to maintenance issues. Use Gradle's `buildSrc` to create reusable convention plugins.
+📋 To run subproject-specifc task, add the full name of the task separated by `:` characters: e.g., `./gradlew :similarity:dependencies` to view the dependency tree of the similarity subproject.
 
-### ✏️ Step 4.1: Create buildSrc Directory
+## Task 4: Extract common build logic
+
+Duplicating configurations across subprojects leads to maintenance issues, especially when bumping versions. Use Gradle's `buildSrc` to create reusable convention plugins.
+
+### ✏️ Create the `buildSrc` Directory
 
 ```bash
 mkdir -p buildSrc/src/main/kotlin
 ```
 
-💡 This is a special directory in Gradle recognized for custom build logic. Changes here trigger automatic recompilation.
+💡 This is a special subproject for gradle that is used as a `plugin` source project.
 
-### ✏️ Step 4.2: Create buildSrc/build.gradle.kts
+### ✏️ Create `buildSrc/settings.gradle.kts`
+
+```kotlin
+dependencyResolutionManagement {
+    versionCatalogs {
+        create("libs") { // use the same version catalog as the other subprojects
+            from(files("../gradle/libs.versions.toml"))
+        }
+    }
+}
+```
+
+### ✏️ Create `buildSrc/build.gradle.kts`
 
 ```kotlin
 plugins {
-    `kotlin-dsl`  // Enables building Kotlin DSL scripts
+    `kotlin-dsl` // enables Kotlin-DSL scripts
 }
 
 repositories {
     mavenCentral()
 }
+
+dependencies {
+    // needed to access the version catalog
+    // https://github.com/gradle/gradle/issues/15383
+    implementation(files(libs.javaClass.superclass.protectionDomain.codeSource.location))
+}
 ```
 
-💡 This allows building Kotlin-based convention plugin scripts. No further config needed for basic use.
+### ✏️ Create our custom convention plugin
 
-### ✏️ Step 4.3: Add Reusable Convention Plugin
+In practice projects would have several convention plugins, but for simplification we will only have one.
 
-Save the following as `buildSrc/src/main/kotlin/java-convention.gradle.kts`:
+Create a file at `buildSrc/src/main/kotlin` called `java.gradle.kts`
 
 ```kotlin
-// Shared configuration for all Java modules
+// set the full name of the plugin to `hu.bme.mit.ase.shingler.gradle.java`
+package hu.bme.mit.ase.shingler.gradle
+
+import org.gradle.accessors.dm.LibrariesForLibs
+
 plugins {
-    `java-library`  // Base plugin for libraries
-    jacoco          // Code coverage
+    java
+    jacoco
+    `java-library`
 }
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
+        // Sets the used JDK version to 21
+        languageVersion = JavaLanguageVersion.of(21)
     }
 }
 
@@ -443,41 +476,30 @@ repositories {
     mavenCentral()
 }
 
-dependencies {  // Shared test dependencies
-    testImplementation(libs.junit.jupiter.api)
-    testRuntimeOnly(libs.junit.jupiter.engine)
-}
-
-tasks.withType<Test> {
-    useJUnitPlatform()
-    testLogging.showStandardStreams = true
-    finalizedBy(jacocoTestReport)
-}
-
-jacocoTestReport {
-    reports {
-        xml.required.set(true)
-        html.required.set(true)
+tasks {
+    test {
+        useJUnitPlatform()
+        testLogging.showStandardStreams = true
+        finalizedBy(jacocoTestReport)
+    }
+    jacocoTestReport {
+        inputs.files(test.get().outputs)
     }
 }
-```
 
-💡 This plugin applies common settings. For application modules, we'll extend it.
+val libs = the<LibrariesForLibs>()
 
-Create `buildSrc/src/main/kotlin/application-convention.gradle.kts` for app-specific logic:
+dependencies {
+    testImplementation(libs.junit.jupiter.core)
 
-```kotlin
-plugins {
-    id("java-convention")
-    application
-}
-
-application {
-    // Main class set per-module
+    testRuntimeOnly(libs.junit.jupiter.engine)
+    testRuntimeOnly(libs.junit.platform.launcher)
 }
 ```
 
-### ✏️ Step 4.4: Update Subproject build.gradle.kts Files
+This plugin configures Java, JUnit and JaCoCo - this is a bit overkill, since `lib` does not use tests, in practice this could be split into several plugins.
+
+### ✏️ Update the subprojects build configuration
 
 Simplify each subproject's `build.gradle.kts`:
 
@@ -485,7 +507,7 @@ Simplify each subproject's `build.gradle.kts`:
 
 ```kotlin
 plugins {
-    id("java-convention")
+    id("hu.bme.mit.ase.shingler.gradle.java")
 }
 ```
 
@@ -493,11 +515,14 @@ plugins {
 
 ```kotlin
 plugins {
-    id("java-convention")
+    id("hu.bme.mit.ase.shingler.gradle.java")
 }
 
 dependencies {
     api(project(":lib"))
+    api(libs.slf4j.api)
+
+    testRuntimeOnly(libs.slf4j.log4j.impl)
 }
 ```
 
@@ -505,48 +530,48 @@ dependencies {
 
 ```kotlin
 plugins {
-    id("application-convention")
+    id("hu.bme.mit.ase.shingler.gradle.java")
+    application
 }
 
 application {
-    mainClass.set("hu.bme.mit.ase.shingler.similarity.SimilarityApp")
+    mainClass = "hu.bme.mit.ase.shingler.similarity.SimilarityApp"
 }
 
 dependencies {
-    implementation(libs.slf4j.api)
-    implementation(libs.picocli)
-    implementation(project(":lib"))
     implementation(project(":logic"))
+
+    implementation(libs.picocli)
+
+    runtimeOnly(libs.slf4j.logback.impl)
 }
 ```
 
-**diversity/build.gradle.kts** (similar):
+**diversity/build.gradle.kts**:
 
 ```kotlin
 plugins {
-    id("application-convention")
+    id("hu.bme.mit.ase.shingler.gradle.java")
+    application
 }
 
 application {
-    mainClass.set("hu.bme.mit.ase.shingler.diversity.DiversityApp")
+    mainClass = "hu.bme.mit.ase.shingler.diversity.DiversityApp"
 }
 
 dependencies {
-    implementation(libs.slf4j.api)
-    implementation(libs.picocli)
-    implementation(project(":lib"))
     implementation(project(":logic"))
+
+    implementation(libs.picocli)
+
+    runtimeOnly(libs.slf4j.log4j.impl)
 }
 ```
 
-📋 Re-run the build: `./gradlew clean build`. All modules should continue to compile and test successfully.
+📋 Re-run the build: `./gradlew build`. All modules should continue to compile and test successfully.
 
-💡 Convention plugins in buildSrc promote consistency and eliminate repetition. The version catalog is automatically available in buildSrc and subprojects.
+## Further reading
 
-🔍 For more on convention plugins: Search for "Gradle convention plugins" in the official docs.
-
-## Supplementary Material
-
-- https://docs.gradle.org/current/userguide/getting_started_eng.html
-- https://docs.gradle.org/current/userguide/multi_project_builds.html
-- https://docs.gradle.org/current/userguide/platforms.html (for version catalogs)
+- [Gradle User Guide](https://docs.gradle.org/current/userguide/userguide.html)
+- [Multi-project Builds](https://docs.gradle.org/current/userguide/multi_project_builds.html)
+- [buildSrc Convention Plugins](https://docs.gradle.org/current/userguide/sharing_build_logic_between_subprojects.html)
