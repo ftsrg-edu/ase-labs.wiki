@@ -32,21 +32,15 @@ Regular text: Information related to the laboratory.
 Run the following command in some folder on your system.
 
 ```bash
-mkdir shingler && cd shingler
+git clone https://github.com/ftsrg-edu/ase-labs.git
+cd ase-labs
 gradle init --type basic --dsl kotlin --project-name shingler --no-incubating
 gradle wrapper --gradle-version 9.0.0
-chmod +x gradlew
 ```
 
 📋 **CHECK:** The script should have created a new folder called `shingler`. Gradle also generated wrapper files and a minimal build script.
 
 💡 The --dsl kotlin selects the now standard Kotlin DSL. The --no-incubating flag avoids experimental features for stability.
-
-### ✏️ Download and unzip the starter project
-
-Download the provided starter project zip file from the course materials.
-
-Next, unzip it into the folder you previously created. This should place the Java source files in `src/main/java`, log4j configuration in `src/main/resources`, and test files in `src/test/java/`. These directories are standard conventions for Gradle Java projects.
 
 💡 The starter project "Shingler" is a simple Java application capable of determining the similarity of 2 text files; a naive plagium detector.
 
