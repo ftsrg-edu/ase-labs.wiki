@@ -34,7 +34,8 @@ Run the following command in some folder on your system.
 ```bash
 git clone https://github.com/ftsrg-edu/ase-labs.git
 cd ase-labs
-gradle init --type basic --dsl kotlin --project-name shingler --no-incubating
+git checkout practice-1
+gradle init --type basic --dsl kotlin --project-name shingler --no-incubating --overwrite
 gradle wrapper --gradle-version 9.0.0
 ```
 
