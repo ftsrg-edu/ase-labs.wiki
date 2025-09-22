@@ -2,6 +2,8 @@
 
 The goal of this homework is to consolidate your knowledge and practical skills with ground technologies of many real-life projects: Gradle and GitHub. In this assignment, the Java source files of a project are given without any project configuration. Your task is to configure the project so that you can build and run your application using Gradle. Then, you have to add continuous integration workflows testing and assuring the consistent development of your project.
 
+Consult the background materials listed at the bottom of the page if you get stuck.
+
 # Development environment
 
 The initial project is available at https://github.com/ftsrg-edu/ase-labs/tree/hw1-starter . To start the homework, download the branch as a zip or clone *your* repository (where you will upload the solution) and execute the following commands inside it:
@@ -29,7 +31,7 @@ The initial project only contains the Java source files (and some other auxiliar
 
 ## Task 1: Configure the Gradle project
 
-The final goal of this task is that Gradle build should succeed. You are free to do the subtasks below in any order, however we suggest proceeding as follows:
+The final goal of this task is that Gradle build should succeed. You are free to do the subtasks below in any order, however, we suggest proceeding as follows:
 
 * Collect the used external dependencies in a [version catalog](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-1-%E2%80%90-Gradle#%EF%B8%8F-specify-the-used-dependencies). You will need the following libraries (and versions):
 ```
@@ -42,15 +44,13 @@ org.slf4j:slf4j-simple:2.0.12
 com.beust:jcommander:1.82
 ```
 
-* Identify the dependencies of each subproject by looking at the source files: which external dependencies (from the above list) and which other subprojects are used. We suggest to list the needed dependencies in a notepad (or on paper).
-
-* Add a [convention plugin](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-1-%E2%80%90-Gradle#task-4-extract-common-build-logic) under buildSrc defining the common elements for each subproject (plugins, java version, common dependencies and tasks, etc.).
+* Identify the dependencies of each subproject by looking at the source files: which external dependencies (from the above list) and which other subprojects are used. We suggest to list the needed dependencies by subproject in a notepad (or on paper).
 
 * Add the [root Gradle settings file](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-1-%E2%80%90-Gradle#%EF%B8%8F-specify-the-build-logic-of-subprojects).
 
-* Add the Gradle build files to each subproject declaring the used dependencies and the other necessary configurations.
+* Add the Gradle build files to each subproject declaring the necessary elements (such as plugins, used dependencies and the other necessary configurations).
   - For external dependencies, use the entries that you defined in the version catalog.
-  - Pay attention to use the correct method to declare your dependencies (`implementation`, `api`, `runtimeOnly`, `testImplementation`, etc.)
+  - Pay attention to use the correct method when configuring your dependencies (`implementation`, `api`, `runtimeOnly`, `testImplementation`, etc.)
   - The `app` subproject should be configured as an application with `hu.bme.mit.ase.passwordchecker.app.Main` as the main class.
 
 After finishing the above steps, you should be able to build the project with `./gradlew build` (or `gradlew.bat build`) from the root directory. You can install the application by `./gradlew :app:installDist` and run the app with `./app/build/install/app/bin/app --password <password> --loglevel <log level>`.
