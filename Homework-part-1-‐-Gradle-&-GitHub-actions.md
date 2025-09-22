@@ -18,7 +18,7 @@ After finishing your assignment, make sure that your final solution is available
 
 We use Gradle version 9.0.0 and JDK 21. Make sure you have JDK 21 installed on your computer and you use it in this project (e.g., JAVA_HOME is correctly set, IntelliJ is configured to use this version).
 
-During this task, we need to do two things:
+During this task, you need to do two things:
 
 * Configure the Gradle project so that the application can be built.
 * Add GitHub continuous integration features to your project.
