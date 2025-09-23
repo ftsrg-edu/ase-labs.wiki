@@ -16,7 +16,7 @@ git checkout -b hw1
 git push -u origin
 ```
 
-After finishing your assignment, make sure that your final solution is available on the `hw1` branch in your GitHub repository.
+After finishing your assignment, make sure that your solution is available on the `hw1` branch in your GitHub repository.
 
 We use Gradle version 9.0.0 and JDK 21. Make sure you have JDK 21 installed on your computer and you use it in this project (e.g., JAVA_HOME is correctly set, IntelliJ is configured to use this version).
 
