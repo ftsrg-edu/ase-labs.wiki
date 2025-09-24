@@ -258,3 +258,15 @@ jobs:
 ```
 
 📋 **CHECK**: Push and commit your changes. Confirm all build jobs execute correctly.
+
+## Task 5: Add a workflow status badge.
+
+You have now created a functional Github Actions workflow. It is common practice to place a status badge in the readme of the repository, to indicate the status of the main branch.
+
+### ✏️ Add a workflow status badge to your repository
+
+🔍 See the documentation for help at: (https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge)
+
+📋 **CHECK**: Push and commit your changes. Check the status badge in the readme of the repository.
+
+
