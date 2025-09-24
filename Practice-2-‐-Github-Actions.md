@@ -36,8 +36,8 @@ Create `.github/workflows/ci.yml` with the following content:
 name: Continuous Integration
 on:
   push:
-  branches:
-    - '**'
+    branches:
+      - main
 jobs:
   build:
     name: Build
@@ -77,7 +77,7 @@ name: Continuous Integration
 on:
   push:
     branches:
-      - '**'
+      - main
 jobs:
   build:
     name: Build
@@ -93,8 +93,8 @@ jobs:
       - name: Set up JDK 21
         uses: actions/setup-java@v5
         with:
-        java-version: 21
-        distribution: adopt
+          java-version: 21
+          distribution: adopt
       - name: Checkout code
         uses: actions/checkout@v5
       - name: Setup Gradle
@@ -119,10 +119,10 @@ To do so, we will upload the artifact of one build (in this case the `ubuntu-lat
 
 ```yaml
 name: Continuous Integration
-  on:
-    push:
-      branches:
-        - '**'
+on:
+  push:
+    branches:
+      - main
 jobs:
   build:
     name: Build
@@ -192,7 +192,7 @@ name: Continuous Integration
 on:
   push:
     branches:
-      - '**'
+      - main
 jobs:
   build:
     name: Build
