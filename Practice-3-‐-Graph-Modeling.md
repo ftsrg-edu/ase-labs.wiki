@@ -1,16 +1,16 @@
 # Introduction
 
-The goal of this laboratory session is to gain practical experience with domain-specific modeling and the Refinery generator technology. In this syllabus the demonstrating scenario is simple dataflow (activity) modeling, from which workflow implementation code is generated.
+The goal of this laboratory session is to gain practical experience with domain-specific modeling and the Refinery generator technology. In this syllabus, the demonstrating scenario is simple dataflow (activity) modeling, from which workflow implementation code is generated.
 
-The notation of *Data-flow diagrams* (DFDs, basically the same as activity diagrams) are widely used for designing parallel, concurrent or asynchronous systems. It served as the inspiration for more advanced modeling notions such as UML Activity Diagrams.
+The notation of *Data-flow diagrams* (DFDs, basically the same as activity diagrams) is widely used for designing parallel, concurrent, or asynchronous systems. It served as the inspiration for more advanced modeling notions such as UML Activity Diagrams.
 An example DFD specification of the Document Similarity Estimation algorithm is visible below.
 
 ![Data-flow Diagram of the Document Similarity Estimation](https://raw.githubusercontent.com/wiki/FTSRG-CSI/csi-lecture-notes/code-generation/DFD.png)
 
 A DFD consists of the following elements:
 * **Data transformation nodes** (Workers), which transform inputs to output. For example, the Tokenize process transforms Strings to Lists of Strings. It is important to note that a Worker type may have multiple instances in a diagram, for example there are two ```Tokenizer``` node instances in the process.
-* Each node may have one or more unique **input pin**s, which consume input values of a specific type. For example, the Scalar Product node has two input pins "1" and "2", each accepting Vectors. 
-* The input pins and the outputs are connected by dedicated **channels**, which forward the output of a node to the input of another node. The output of a node can be used by multiple input pins, in this case each input pin gets the output. For example, the shingles of a document are processed by two different Scalar product nodes.
+* Each node may have one or more unique **input pin**s, which consume input values of a specific type. For example, the Scalar Product node has two input pins, "1" and "2", each accepting Vectors. 
+* The input pins and the outputs are connected by dedicated **channels**, which forward the output of a node to the input of another node. The output of a node can be used by multiple input pins, in this case, each input pin gets the output. For example, the shingles of a document are processed by two different Scalar product nodes.
 
 # Metamodeling
 For the whole task, we will use the online version of the Refinery framework, which can be accessed here: [Refinery.services](https://refinery.services/).
@@ -43,10 +43,10 @@ class ScalarProductInput.
 - By setting the scope of the problem to a limited size (by adding setting ```scope node = 10.```), example instance models can be generated.
 
 # Instance models
-- Developers would like to use this metamodel to develop different text processing frameworks. To start with that, let set in refinery that we use close world semantics. Close wolrd semantics can be achieved by stating no additional ```new``` objects ```exists```, and by ```default```, everything is ```false```.
+- Developers would like to use this metamodel to develop different text processing frameworks. To start with that, let us set in refinery that we use closed-world semantics. Closed-world semantics can be achieved by stating no additional ```new``` objects ```exists```, and by ```default```, everything is ```false```.
 - For that purpose, add the following lines to the problem:
 ```java
-// Close world assumption
+// Closed-world assumption
 !exists(Process::new).
 !exists(Tokenizer::new).
 !exists(Shingler::new).
@@ -61,7 +61,7 @@ default !inputs(*,*).
 ```
 - As a result, the problem should look like this [▷Refinery](https://refinery.services/#/1/KLUv_WBrARUIALKLJiJAibYNwAj4XdCuxpJc0q7aCVidHJjgHRaxdBsAIEZx0-sCaUEGpKQFGZCSvNuTB7pQkZaHbiKhcDODaILrWDsaD3N-NWXXAs4wiIndAWBE049jFa2e5d7iZUvFdxDN04awLGFgrTZE_1SBrTIcQeSt8jUbJOIC8uMOSunQPGU8V3Belr1O_T9GzqzKvcWZsylsulwjWwXOMAEqIBAUKZkdNgwARMCSg-WE0B5Qw_KNw-LD9PVAXODOoJEDewgHEcBCoEIBWjHElq0ky9F9cDFwR4DzQF4DOB54p4DqDzQOkAYw-QbZhkdZgMSnGzj5YjYw7KUH-nCKIwgehXAVKA==), and the model visualization should show and empty model.
 
-- Then let us define a self-similarity checking framework, that calculates the degree of diversity for a text. Add the following assertions line-by-line, and observe the visualization in the web-based framework:
+- Then let us define a self-similarity checking framework that calculates the degree of diversity for a text. Add the following assertions line-by-line, and observe the visualization in the web-based framework:
 ```java
 // Simple instance model
 Process(selfSimilarity).
@@ -148,7 +148,7 @@ scope Machine = 1..3.
 
 # Predicates and Views
 - Let us extend the problem with some logic predicates.
-- The following predicate selects all pairs of ```Worker``` nodes that communicates via some kind of dataflow:
+- The following predicate selects all pairs of ```Worker``` nodes that communicate via some kind of dataflow:
 ```java
 pred dataflow(x,y) <->
     shingler(x,y)
@@ -168,7 +168,7 @@ pred machineCommunication(m1,m2) <->
 - The current state of the problem can be observed here: [▷Refinery](https://refinery.services/#/1/KLUv_WD4CMUVAJYZTiMwb_NMIHzbJhOieqE_XgHSUXTUWog8XgbUzkINP4rAw1IBGEUARQBCAL1PV_hsCupAHZquD9IY30Lao6dLwLewFb6nPsRL6SK9ZCENxgIeT1M89GF_-quTwt3dZLH_DenTsP8vwhS7ofLVXthlCb4dHekOpjRWQzG2RuhFuklMkfQcGFBf36NmpEm9OhL6f9vEfhoRdllSYswX4r49KuTMhAqhhj4Nz4sP_tMxYrqEo5ldo8yuMbvFMDPzFNMVmJldY-cMM4kpzPT0p5B9O5O6EtUl-xX2BATDLkuCSkxxba3ElKoSUybVnxdduiMS-9U2nK_-DMzJNWBsk5MmV6ScXE2qSX1CUlIE6Wuifim-IoJ0AFCwymRFSkJj5NXXbPo6vZlv35t-HAHG2hpsO9Qxc2O3i2GVWoC0qBG-ESFJkpJChs1gIiGn6OYSIMIsCKQc5hwiTJERIQmEJAUtSDowx4FWtbiS00DxEZjpRAPTDGYMFCftz-a4ph1df-GUe2ll4hF8x2yORPxf0sQiccSOpDS5TuCoc3UdlK_dw7O5CEpygzSbJ6awEi4I7jAAjNVfHiPtRZRe2JCgcLQ98ccZc_FM-pJE6rmA6odNeSw-IpRmmaTRLUihXdCYtkiPIC3Di7yL8FHrtLSIreEed4U1i-J4Nx59h62Av_3F-Obs6AkbaQEDhwk2w0ebkLAs63RUOFbiaHvrrWdMvyfSgo0nyk6GaU7a1cmKMzeHa9Xnd4Ro-_1-HVJNcA8fGrsD71d0I05MGFHFns1DSTFKI7CDUgbzQrd2agTSkNhGEdDZ8m6T2DhAQ04FxHJlFwFaeFJVQ7a6CItLOjGANpLGTIWCXQjrWhAZcymJKzitnnMnKpi-SqLhoBOszO-aentYfLp-yoVMvcDxjAJfflkZ1uCTIgxUFQ==).
 
 # Constraints
-- For some constraints, let us ban circular communication between machines with the following constraint. This will disable all models during generation where a this predicate would match.
+- For some constraints, let us ban circular communication between machines with the following constraint. This will disable all models during generation where this predicate would match.
 ```java
 // Constraint
 error pred loopCommunication(m1,m2) <->
