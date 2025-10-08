@@ -27,12 +27,13 @@
 * [Practice 10 ‐ Static analysis](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-10-%E2%80%90-Static-analysis)
 * [Practice 11 ‐ Code Coverage](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-11-%E2%80%90-Code-Coverage)
 
-<details>
-<summary>To be announced</summary>
-
 ## Homework
 
 * [Homework part 1 ‐ Gradle & GitHub actions](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-part-1-%E2%80%90-Gradle-&-GitHub-actions)
+
+<details>
+<summary>To be announced</summary>
+
 * [Homework part 2 ‐ Textual Modeling](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-Part-2-%E2%80%90-Textual-Modeling)
 * [Homework part 3 ‐ Code Generation](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-part-3-%E2%80%90-Code-Generation)
 * [Homework part 4 ‐ Data Analysis](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-part-4-%E2%80%90-Data-Analysis)
