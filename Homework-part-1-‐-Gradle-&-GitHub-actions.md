@@ -16,7 +16,7 @@ git checkout -b hw1
 git push -u origin
 ```
 
-After finishing your assignment, make sure that your solution is available on the `hw1` branch in your GitHub repository (no need to open a pull request).
+After finishing your assignment, make sure that your solution is available on the `hw1` branch in the GitHub repository that we created for your team under the `ftsrg-ase` GitHub organization (no need to open a pull request).
 
 We use Gradle version 9.0.0 and JDK 21. Make sure you have JDK 21 installed on your computer and you use it in this project (e.g., JAVA_HOME is correctly set, IntelliJ is configured to use this version).
 
