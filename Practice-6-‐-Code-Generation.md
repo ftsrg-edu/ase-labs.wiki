@@ -1,11 +1,34 @@
 The goal of this laboratory session is to gain practical experience with code generators.
 
-# Supplemantery Materials
+## 🎯 Learning Outcomes
+
+By the end of this session, you will be able to:
+
+- Understand the differences between generated and infrastructure code
+- Understand code generation processes
+- Understand the Jinja templating language
+
+## Notation
+
+> [!TIP]
+> The guide is annotated using the following notation.
+
+Regular text: Information related to the laboratory.
+
+💡 Extra insights about the current topic.
+
+✏️ You should perform some specific exercise.
+
+📋 **CHECK:** You should check something and write down your experience.
+
+🔍 You should do some research to continue.
+
+## Supplemantery Materials
 
  - https://jinja.palletsprojects.com/en/3.1.x/
  - https://www.python.org/
 
-# Running example
+## Running example
 
 In the lab session, we will use the same running example as in the previous ones; the example DFD specification of the Document Similarity Estimation algorithm is visible below.
 
@@ -18,21 +41,25 @@ A DFD (Workflow) consists of the following elements:
 
 In this lab session, we will create a code generator capable of constructing a DFD Workflow Java implementation from the Workflow model.
 
-# Tasks
-
-#### Task 0 - Preparations
+## Task 0 - Preparations
 
 Pull practice 6 materials. You don't need to push your changes in this lab since we are not focusing on CI/CD.
 
-```
+```bash
 git clone https://github.com/ftsrg-edu/ase-labs.git
 cd ase-labs
 git switch practice-6
 ```
 
+Open the project in IntelliJ IDEA.
+
+📋 **CHECK:** You should see the opened and initialized Gradle project.
+
 ## Task 1 - Why generate code?
 
 The build task fails since unit tests in the Similarity module are failing. The problem is somewhere in the `SimilarityWorkflow` class. Find and fix the copy-paste error!
+
+📋 **CHECK:** Check that the Build task executes correctly. List some reasons to use code generators, problems that they can solve.
 
 Such mistakes are prevalent in code full of important but repetitive patterns. This motivates us to instead of writing such code generate some or all of it. What kinds of code generators do you know? List a few!
 
@@ -46,9 +73,7 @@ The code generation infrastructure has already been prepared for you in the `Sim
 
 Code generation usually comes with a lot of infrastructure needed for parsing the domain model, generating code, and integrating the whole process into the build process. In this lab session, we will use Jinja2 (see supplementary materials).
 
-The `build.gradle.kts` file contains a new `generateSimilarityWorkflow` task that executes the `src/main/python/generate.py` Python script. It also depends on another task that prepares the Python environment for execution.
-
-The `generate.py` script uses Jinja2 to generate the files. It first loads the model file, adds some additional computed values to it, and then forwards it to the Jinja2 template engine. The Python script takes 3 CLI parameters: the model.json file path, the template path, and the output file path.
+The `build.gradle.kts` file contains a new `generateSimilarityWorkflow` task that executes a JinJava code that uses Jinja2 to generate the files. It first loads the model file, adds some additional computed values to it, and then forwards it to the Jinja2 template engine.
 
 In this task you only have to write the Jinja2 template file: `src/main/jinja/workflow.java.j2`.
 
