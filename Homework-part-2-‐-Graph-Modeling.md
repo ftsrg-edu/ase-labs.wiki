@@ -13,26 +13,26 @@ In the homework, we will use the control system of a [smart home](https://en.wik
 
 # Development environment
 For the development of the metamodel, we will use the [Refinery](https://refinery.tools/) graph generator framework.
-The initial project is available here: https://github.com/ftsrg-edu/ase-labs/tree/hw1 .
-To start the homework, copy and paste the contents of the specified branch into your homework repository or clone your repository and execute the following commands inside it:
+The initial project is available at https://github.com/ftsrg-edu/ase-labs/tree/hw2-starter . To start the homework, download the branch as a zip or clone *your* repository (where you will upload the solution) and execute the following commands inside it:
 
 ```
 git remote add ase-labs https://github.com/ftsrg-edu/ase-labs.git
 git fetch ase-labs
-git switch hw1
+git switch hw2-starter
+git checkout -b hw2
 git push -u origin
 ```
 
 During this task, we need to do two things:
-* We need to develop a metamodel, which is available in the file **hw1.problem** (available [here](https://github.com/ftsrg-edu/ase-labs/blob/hw1/src/main/resources/hw1.problem)). Please change this file only. For the development, we can use the online editor of the tool available at [▷Refinery](https://refinery.services/) or [run a server for yourself](https://refinery.tools/learn/docker/) (not necessary). **Please submit a syntactically correct solution!**
-* We need to run the tests to see if we are progressing well. The tests are available [here](https://github.com/ftsrg-edu/ase-labs/tree/hw1/src/test/java/ase/hw1/tests). (The tests will be executed during the scoring of the task as well.)
+* We need to develop a metamodel, which is available in the file `src/main/resources/cps.problem`. Please change this file only. For the development, we can use the online editor of the tool available at [▷Refinery](https://refinery.services/) or [run a server for yourself](https://refinery.tools/learn/docker/) (not necessary). **Please submit a syntactically correct solution!**
+* We need to run the tests to see if we are progressing well. The tests are available at `src/test/java/ase/hw2/tests`. (The tests will be executed during the scoring of the task as well.)
 
 The initial version of the **cps.problem** partitioned into two parts:
 * The first part contains the empty declaration of the metamodel. Currently, this part is empty **During the homework, we need to change this part.** However, all other parts rely upon the node and edge labels introduced here, so **please do not change the names!**
-* The second part is introduced with the following message: **```% % Please do not modify anything below this line. Do not delete this line!```**. After this, the problem file specifies the closed-world assumptions and an example instance model of a smart home. At every stage, we can check our progress by adding back the closed-world and instance model specifications to the modeling environment. The full specification of the smart home model is available [here in Annex 2](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-part-1-%E2%80%90-Graph-Modeling#annex-2-description-of-the-instance-model).
+* The second part is introduced with the following message: **```% % Please do not modify anything below this line. Do not delete this line!```**. After this, the problem file specifies the closed-world assumptions and an example instance model of a smart home. At every stage, we can check our progress by adding back the closed-world and instance model specifications to the modeling environment. The full specification of the smart home model is available [here in Annex 2](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-part-2-%E2%80%90-Graph-Modeling#annex-2-description-of-the-instance-model).
 
 # Tasks
-During this task, our goal is to create a metamodel for the smart home modeling environment. As an input, we will get a specification and an example instance model.
+During the homework, our goal is to create a metamodel for the smart home modeling environment. As an input, we will get a specification and an example instance model.
 > The specification will look like this.
 ```prolog
 % And the example instance model specification will look like this.
@@ -90,7 +90,7 @@ softwareRepository(model,openHAB).
 * At the current stage, there should not be any syntactic or semantic error in the model.
 * If everything goes well, the visualization should show the following graph:
 
-  ![Graph illustration first stage](https://github.com/ftsrg-edu/ase-labs/blob/master/materials/hw-1-stage1.png)
+  ![Graph illustration first stage](https://github.com/ftsrg-edu/ase-labs/blob/hw2-starter/materials/stage1.png)
 
 
 ## Task 2. Hardware configuration
@@ -153,7 +153,7 @@ computerType(temperatureController,raspberryPi5).
 ```
 * At the current stage, there should be no errors, and the visualization should look like this:
 
-  ![Graph illustration second stage](https://github.com/ftsrg-edu/ase-labs/blob/master/materials/hw-1-stage2.png)
+  ![Graph illustration second stage](https://github.com/ftsrg-edu/ase-labs/blob/hw2-starter/materials/stage2.png)
 
 * If there are additional dashed edges, it denotes that the containment references might be missing.
 
@@ -191,7 +191,7 @@ softwareType(temperatureOS,raspberryPiOS).
 ```
 
 * There should be no errors, and the visualization should look like this:
-![Graph illustration third stage](https://github.com/ftsrg-edu/ase-labs/blob/master/materials/hw-1-stage3.png)
+![Graph illustration third stage](https://github.com/ftsrg-edu/ase-labs/blob/hw2-starter/materials/stage3.png)
 
 
 ## Stage 4. Hardware configuration.
@@ -245,7 +245,7 @@ SmokeDetector(smokeDetector).
 ```
 * Then, the visualization should look like this:
 
-  ![Graph illustration third stage](https://github.com/ftsrg-edu/ase-labs/blob/master/materials/hw-1-stage4.png)
+  ![Graph illustration third stage](https://github.com/ftsrg-edu/ase-labs/blob/hw2-starter/materials/stage4.png)
 
 ## Stage 5. Communication architecture.
 * Finally, we can define the communication network between the computers.
@@ -281,7 +281,7 @@ directAlarmConnection(smokeDetector,fireAlarm).
 ```
 * At that stage, the visualization looks like this:
 
-  ![Graph illustration of the smart home system.](https://github.com/ftsrg-edu/ase-labs/blob/master/materials/hw-1-stage5.png)
+  ![Graph illustration of the smart home system.](https://github.com/ftsrg-edu/ase-labs/blob/hw2-starter/materials/stage5.png)
 
 
 ## Stage 6. Additional Hardware
@@ -335,7 +335,7 @@ The smart home specification used in the running example introduces several conc
 
 A visualization of the smart-home environment is illustrated below.
 
-![Graph illustration of the smart home system.](https://github.com/ftsrg-edu/ase-labs/blob/master/materials/hw-simple-instance.png)
+![Graph illustration of the smart home system.](https://github.com/ftsrg-edu/ase-labs/blob/hw2-starter/materials/simple-instance.png)
 
 # Background materials
 - Moodle, Graph-Based Modeling Lecture
