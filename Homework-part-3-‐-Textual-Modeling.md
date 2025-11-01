@@ -4,26 +4,25 @@ The goal of this homework is to create our first textual modeling framework. In 
 
 # Development environment
 
-For the development of the grammar, we will use the [Langium ](https://langium.org/) framework. For the development, we can use the online editor as well ([available here](https://langium.org/playground/)).
-The initial project is available here: https://github.com/ftsrg-edu/ase-labs/tree/hw2-starter . To start the homework, copy the branch to your repository or clone your repository and execute the following commands inside it:
+For the development of the grammar, we will use the [Langium ](https://langium.org/) framework. For the development use the [Langium VSCode extension](https://marketplace.visualstudio.com/items?itemName=langium.langium-vscode) or the [Langium playground](https://langium.org/playground/).
+The initial project is available at https://github.com/ftsrg-edu/ase-labs/tree/hw3-starter . To start the homework, download the branch as a zip or clone *your* repository (where you will upload the solution) and execute the following commands inside it:
 
 ```
 git remote add ase-labs https://github.com/ftsrg-edu/ase-labs.git
 git fetch ase-labs
-git switch hw2-starter
+git switch hw3-starter
+git checkout -b hw1
 git push -u origin
 ```
 
 During this task, we need to do two things:
 
-* We develop a grammar in the **hw-2.langium** file available here: https://github.com/ftsrg-edu/ase-labs/blob/hw2-starter/src/language/hw-2.langium
+* We develop a grammar in the `src/cps.langium` file
 * We check if we can parse an example document successfully. Tests will execute the parsing, but we can try out our grammar during development in the online editor by copying the example document into the **"Content"** window.
-
-The initial version of the **hw-2.langium** contains a minimal version of the homework, and we can modify this file freely.
 
 # Tasks
 During this task, we will create our modeling language for smart home environments.
-The initial version of the **hw-2.langium** should be able to parse a simple version of our models, like this:
+The initial version of the **cps.langium** should be able to parse a simple version of our models, like this:
 ```java
 
 repository {
