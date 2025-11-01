@@ -11,7 +11,7 @@ The initial project is available at https://github.com/ftsrg-edu/ase-labs/tree/h
 git remote add ase-labs https://github.com/ftsrg-edu/ase-labs.git
 git fetch ase-labs
 git switch hw3-starter
-git checkout -b hw1
+git checkout -b hw3
 git push -u origin
 ```
 
