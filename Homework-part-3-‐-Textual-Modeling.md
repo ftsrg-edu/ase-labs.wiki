@@ -17,7 +17,7 @@ git push -u origin
 
 During this task, we need to do two things:
 
-* We develop a grammar in the `src/cps.langium` file
+* We develop a grammar in the `src/language/cps.langium` file
 * We check if we can parse an example document successfully. Ensure the example models parse correctly in the `content` section of the online editor!
 
 > [!WARNING]
