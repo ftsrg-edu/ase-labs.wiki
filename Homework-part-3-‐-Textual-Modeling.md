@@ -1,10 +1,10 @@
 # Overview
 
-The goal of this homework is to create our first textual modeling framework. In this task we will provide a formal grammar for complex [Cyber–physical systems](https://en.wikipedia.org/wiki/Cyber%E2%80%93physical_system), which enables us to model a smart home (as in the [previous homework](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-part-1-%E2%80%90-Graph-Modeling)).
+The goal of this homework is to create our first textual modeling framework. In this task we will provide a formal grammar for complex [Cyber–physical systems](https://en.wikipedia.org/wiki/Cyber%E2%80%93physical_system), which enables us to model a smart home.## 
 
 # Development environment
 
-For the development of the grammar, we will use the [Langium ](https://langium.org/) framework. For the development use the [Langium VSCode extension](https://marketplace.visualstudio.com/items?itemName=langium.langium-vscode) or the [Langium playground](https://langium.org/playground/).
+For the development of the grammar, we will use the [Langium](https://langium.org/) framework. For the development use the [Langium playground](https://langium.org/playground/).
 The initial project is available at https://github.com/ftsrg-edu/ase-labs/tree/hw3-starter . To start the homework, download the branch as a zip or clone *your* repository (where you will upload the solution) and execute the following commands inside it:
 
 ```
@@ -18,7 +18,10 @@ git push -u origin
 During this task, we need to do two things:
 
 * We develop a grammar in the `src/cps.langium` file
-* We check if we can parse an example document successfully. Tests will execute the parsing, but we can try out our grammar during development in the online editor by copying the example document into the **"Content"** window.
+* We check if we can parse an example document successfully. Ensure the example models parse correctly in the `content` section of the online editor!
+
+> [!WARNING]
+> Ensure your grammar not only parses the example models, but is also 1) generic (could work with different models adhering to the specification; and 2) also stores the model values inside variables (i.e., use `var=Rule` or `list+=Element` syntax).
 
 # Tasks
 During this task, we will create our modeling language for smart home environments.
@@ -42,11 +45,13 @@ In this task, we will create a grammar for specifying different kind of computer
 Each computer is specified in the following way:
 
 * First, we start with the keyword **computer**.
-* Then we will continue with a name (like ```RaspBerr5M2G```).
+* Then we will continue with a name (like ```RaspBerr5M2G```) using the `ID` rule.
 * Then we need to specify the performance of the processor with the ```processor``` keyword and the frequency in GHz (e.g., ```2.6 GHz```).
 * Optionally, we can specify the number of cores (like ```4 cores```).
 * Then we need to specify the memory of the computers with the ```memory``` keyword followed by the memory capacity defined in integer GB (e.g., ```2 GB```).
 * Each computer specification is closed by a semicolon (```;```).
+
+Ensure the name, the frequency, the amount of cores, and the amount of memory are all stored as values for each computer!
 
 Each specification can contain an arbitrary number of computers. Therefore, we should be able to parse the following document:
 
@@ -71,7 +76,7 @@ Next, we will create the grammar for different software.
 
 * Each software start with the keyword ```software```.
 * Then comes the name of the software (like ```RaspberryOS```).
-* Then optionally we can specify a number of dependencies with the ```depends``` and ```on``` keywords, then referring to the name of the other software. For eample, ```depends on BasicSensorDriverPack RaspberryOS``` means that a software is depending on both ```BasicSensorDriverPack``` and ```RaspberryOS```. If we write ```depends on``` in a software, we need to specify at least a sinlge dependency.
+* Then optionally we can specify a number of dependencies with the ```depends``` and ```on``` keywords, then **referring** to one of the other software. For example, ```depends on BasicSensorDriverPack RaspberryOS``` means that a software is depending on both ```BasicSensorDriverPack``` and ```RaspberryOS```. If we write ```depends on``` in a software, we need to specify at least a single dependency.
 * Then optionally again, we can specify the memory requirements with the ```requires``` and ```memory``` keywords, followed by the memory requirement measurement in GB (like ```1 GB```).
 * We finish all specification with a semicolon (```;```).
 
