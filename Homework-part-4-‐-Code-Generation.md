@@ -2,45 +2,18 @@
 
 The goal of this homework is to get familiarized with code generation using the Jinja2 template engine. In this task we will provide an infrastructure-as-code environment for complex [Cyber–physical systems](https://en.wikipedia.org/wiki/Cyber%E2%80%93physical_system), which enables us to model how CPS is deployed across several computer nodes.
 
-# Troubleshooting
-
-Due to the use of Conda in the homework there are some recurring errors preventing teams from running the build on their computers, or in some cases, on GitHub itself.
-
-Please, if you encounter any problem, check the following solutions, and if none of them work, reach out to us!
-
-## Special characters in the directory structure
-
-Problem: **Build works on GitHub Actions, but Gradle fails on my machine during task `envSetup`.**
-
-Multiplatform software in general do not like directory paths containing special characters, for example ' ', '*', etc. Make sure you are not using any of these, otherwise Conda will not install properly!
-
-## Too long path on Windows
-
-Problem: **Build works on GitHub Actions, but Gradle fails on my machine during task `envSetup`.**
-
-Must operating systems limit the maximum characters paths may have. Unfortunately, Windows comes with an irrealistically low limit (250), which is easily reachable. You can increase the limit by enabling the "long paths" feature. A step-by-step guide exists online: https://www.supportyourtech.com/articles/how-to-enable-long-paths-in-windows-11-step-by-step-guide/
-
-## Too long path on GitHub Actions
-
-Problem: **Build works locally, but it fails on GitHub.**
-
-Linux usually has a really long path limit, however, GitHub runners are limited as well. Some teams in certain cases can reach this limit, if their team name (repository name) is longer than ~15-20 characters. To fix this issue, we set Conda install directory to be the user home directory, which is a substantially shorter path.
-
-To fix this issue, please update to the latest commit on 'hw3-starter' branch!
-
-Fixed in commit [5545b03](https://github.com/ftsrg-edu/ase-labs/commit/5545b0348d69c313fce05499786e6ae728e917bd).
-
 # Development environment
 
 ## Project starter
 
-The initial project is available here: https://github.com/ftsrg-edu/ase-labs/tree/hw3-starter
+The initial project is available here: https://github.com/ftsrg-edu/ase-labs/tree/hw4-starter
 To start the homework, copy and paste the contents of the specified branch into your homework repository or clone your repository and execute the following commands inside it:
 
 ```
 git remote add ase-labs https://github.com/ftsrg-edu/ase-labs.git
 git fetch ase-labs
-git switch hw3-starter
+git switch hw4-starter
+git checkout -b hw4
 git push -u origin
 ```
 
@@ -51,7 +24,6 @@ We recommend the use of IntelliJ Idea, but any other text editor is sufficient.
 The code-generation infrastructure is similar to the laboratory setup. In the project's root directory you can find the following relevant directories: 
 * `models`, that contains the `.json` files that provide the values for the code generator. You should familiarize yourself with the structure of this data.
 * `jinja-templates`, that contains the `.j2` Jinja2 template files. You will edit these files to complete the homework.
-* `python-scripts`, that contains the `.py` Python scripts generating the code using the `.json` and `.j2` files as input. You should not modify these files!
 * `subprojects`, that contains the sub gradle projects, one for each of the tasks.
 
 ## Automated testing infrastructure
@@ -83,9 +55,9 @@ A Computer type is of the following form:
 * os: the operating system the computer runs
 * description: the specific computer type's description
 * resources: the resources this type of computer comes with
-  * memory: the available phisical memory
+  * memory: the available physical memory
   * cpu: the installed CPU
-  * storage: the available phisical storage
+  * storage: the available physical storage
 
 ### Specification
 
