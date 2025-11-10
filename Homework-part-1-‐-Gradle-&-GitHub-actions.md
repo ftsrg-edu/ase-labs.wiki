@@ -67,7 +67,7 @@ Define the following two jobs in the same YAML file:
 
   - An integration test aims to check if the whole application works with each update. So the integration test should be a shell script that runs the application and checks if we get the expected outputs.
   - For simplicity, we give a command below that executes the application and tests if the output contains the expected result. Note: `grep` exits with 0 (successful) if the specified text can be found in its input (which is the piped output of our application in this case), and exists with non-zero (error) if the specified text cannot be found.
-  - Use this command and run multiple tests similarly testing WEAK, MEDIUM and STRONG inputs as well.
+  - Use this command (you may need to update the path as it may be different in the GitHub actions environment) and run multiple tests similarly testing WEAK, MEDIUM and STRONG inputs as well.
 ```
 ./app/build/install/app/bin/app --password 12345678 --loglevel WARN | grep "Strength: WEAK"
 ```
