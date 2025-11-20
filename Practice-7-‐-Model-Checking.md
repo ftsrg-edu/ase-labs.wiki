@@ -1,0 +1,1 @@
+Download the `Model Checking.ipynb` Jupyter notebook from the [practice branch](https://github.com/ftsrg-edu/ase-labs/tree/practice-7) and solve the tasks described there. The notebook contains all necessary information for completing this practice.
