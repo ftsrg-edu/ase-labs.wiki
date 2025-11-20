@@ -22,6 +22,7 @@
 * [Practice 4 ‐ Textual editors](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-4-%E2%80%90-Textual-editors)
 * [Practice 5 ‐ LLMs](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-5-%E2%80%90-LLMs)
 * [Practice 6 ‐ Code Generation](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-6-%E2%80%90-Code-Generation)
+* [Practice 7 - Model Checking](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-7-%E2%80%90-Model-Checking)
 * [Practice 8 ‐ Benchmarking](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-8-%E2%80%90-Benchmarking)
 * [Practice 9 ‐ Data analysis](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-9-%E2%80%90-Data-analysis)
 * [Practice 10 ‐ Static analysis](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-10-%E2%80%90-Static-analysis)
