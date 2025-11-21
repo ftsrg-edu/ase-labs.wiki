@@ -1,1 +1,3 @@
 Download the `Model Checking.ipynb` Jupyter notebook from the [practice branch](https://github.com/ftsrg-edu/ase-labs/tree/practice-7) and solve the tasks described there. The notebook contains all necessary information for completing this practice.
+
+Alternatively, you can use [Google Colab](https://colab.research.google.com/) for opening the Jupyter notebook and solving most of the tasks (the last part, *Program verification in practice*, requires podman and we experienced some issues on Windows, so it is only expected to work on Linux). To use Google Colab, select `File > Upload notebook` and either browse the file from your PC or choose the GitHub option and provide the relevant URL: https://github.com/ftsrg-edu/ase-labs/tree/practice-7.
