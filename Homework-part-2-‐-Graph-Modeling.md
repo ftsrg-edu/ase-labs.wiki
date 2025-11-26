@@ -101,8 +101,8 @@ softwareRepository(model,openHAB).
   > * A computer instance (**ComputerInstance**) denotes the copy of a hardware.
   > * Each instance can be configured in a different way.
   > * The **computerType** relation connects the instances with the types.
-* Moreover, we can define cyber-physical system design as a collection of computers.
-  > * The CPSModel may consist of multiple different CPS **designs**.
+* Moreover, we can define cyber-physical system design as a collection of computers. At the current state, we would like to support *a single* design only.
+  > * The CPSModel consists of a different CPS design using the **designs** edge.
   > * A **CPS** describes a configuration of **computers** (which are computer instances).
 
 * At the current stage, we can define the CPS model of our smart home design with the following code:
