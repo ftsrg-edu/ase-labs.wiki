@@ -35,11 +35,10 @@
 * [Homework part 3 ‐ Textual Modeling](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-part-3-%E2%80%90-Textual-Modeling)
 * [Homework part 4 ‐ Code Generation](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-part-4-%E2%80%90-Code-Generation)
 * [Homework part 5 ‐ Data Analysis](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-part-5-%E2%80%90-Data-Analysis)
+* [IMSc Extra Homework Assignment](https://github.com/ftsrg-edu/ase-labs/wiki/IMSc-Extra-Homework-Assignment)
 
 <details>
 <summary>To be announced</summary>
-
-* [IMSc Extra Homework Assignment](https://github.com/ftsrg-edu/ase-labs/wiki/IMSc-Extra-Homework-Assignment)
 
 ## Exams
 
