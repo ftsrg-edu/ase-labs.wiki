@@ -169,7 +169,7 @@ A Software type is of the following form:
 * The class must extend from the `Software` class.
 * The class must override the `String getName()` function, and return the `name` value of the given software type.
 * The class must override the `String getDescription()` function, and return the `description` value of the given software type.
-* The class must override the `String getPort()` function, and return the `port` value of the given software type if it exists, and `-1` if it is not specified.
+* The class must override the `int getPort()` function, and return the `port` value of the given software type if it exists, and `-1` if it is not specified.
 * The class must override the `List<String> getDependencies()` function, and return a list of the software specified in the `dependencies` list.
   * Note: you should use the `List.of(arg1, arg2, arg3, ...)` function to return a new list of the specified arguments.
 
