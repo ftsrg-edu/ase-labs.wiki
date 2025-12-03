@@ -18,8 +18,7 @@ sudo touch /etc/containers/nodocker
 
 In this section, we will use `docker-compose` to create our own SonarQube Community Edition server. 
 
-For more information, see the Sonar documentation at https://docs.sonarsource.com/sonarqube/latest/
-setup-and-upgrade/install-the-server/installing-sonarqube-from-docker/
+For more information, see the Sonar documentation at https://docs.sonarsource.com/sonarqube/latest/setup-and-upgrade/install-the-server/installing-sonarqube-from-docker/
 
 We deliberately use the embedded H2 database, which is not suitable for production use, but lets us quickly set up a test server.
 
@@ -128,7 +127,7 @@ systemProp.sonar.token=
 
 > [!WARNING]
 > Saving the Sonar token to the source code is a bad practice for code that is available publicly, as it allows write access to the Sonar server to anyone who can read the code.
-> In real-world projects, it is recommended to use environmental variables or a secred store like GitHub secrets to store the token.
+> In real-world projects, it is recommended to use environmental variables or a secret store like GitHub secrets to store the token.
 
 # Defining a new Sonar rule
 
@@ -161,12 +160,12 @@ When importing into IntelliJ as a Maven project, select a Java 17 JDK (instead o
 
 Notable parts of the starter project:
 
-* Sonar plugins are build with Maven instead of Gradle, which is configured in [`pom.xml`](https://github.com/ftsrg-edu/ase-labs/blob/e56e43f57997e694f27d7aff5db39ccd7bb2578d/pom.xml)
+* Sonar plugins are built with Maven instead of Gradle, which is configured in [`pom.xml`](https://github.com/ftsrg-edu/ase-labs/blob/e56e43f57997e694f27d7aff5db39ccd7bb2578d/pom.xml)
     * We set the name and description in the plugin in https://github.com/ftsrg-edu/ase-labs/blob/e56e43f57997e694f27d7aff5db39ccd7bb2578d/pom.xml#L12-L13
     * The `sonar-packaging-maven-plugin` is configured in https://github.com/ftsrg-edu/ase-labs/blob/e56e43f57997e694f27d7aff5db39ccd7bb2578d/pom.xml#L99-L113 Most importantly, we set the `pluginClass` to `hu.bme.mit.ase.sonar.ExamplePlugin`, which will register elements of our plugin in Sonar.
 * [`ExamplePlugin`](https://github.com/ftsrg-edu/ase-labs/blob/practice-10/src/main/java/hu/bme/mit/ase/sonar/ExamplePlugin.java) registers the elements of our plugin in Sonar.
 * [`RulesList`](https://github.com/ftsrg-edu/ase-labs/blob/e56e43f57997e694f27d7aff5db39ccd7bb2578d/src/main/java/hu/bme/mit/ase/sonar/RulesList.java) contains the list of rules to run in the `main` and `test` java source sets. Currently, both lists are empty.
-* [`ExampleRulesDefinition`](https://github.com/ftsrg-edu/ase-labs/blob/e56e43f57997e694f27d7aff5db39ccd7bb2578d/src/main/java/hu/bme/mit/ase/sonar/ExampleRulesDefinition.java) lads rule metadata. In particular,
+* [`ExampleRulesDefinition`](https://github.com/ftsrg-edu/ase-labs/blob/e56e43f57997e694f27d7aff5db39ccd7bb2578d/src/main/java/hu/bme/mit/ase/sonar/ExampleRulesDefinition.java) declares rule metadata. In particular,
     * The constants `REPOSITORY_KEY` and `REPOSITORY_NAME` set the internal ID and user-visible name of our collection of rules.
     * [`ScalarProductWithSelfRule.html`](https://github.com/ftsrg-edu/ase-labs/blob/e56e43f57997e694f27d7aff5db39ccd7bb2578d/src/main/resources/org/sonar/l10n/java/rules/java/ScalarProductWithSelfRule.html) is the description of our rule that will be shown in the SonarQube web interface.
     * [`ScalarProductWithSelfRule.json`](https://github.com/ftsrg-edu/ase-labs/blob/e56e43f57997e694f27d7aff5db39ccd7bb2578d/src/main/resources/org/sonar/l10n/java/rules/java/ScalarProductWithSelfRule.json) is the rule metadata.
