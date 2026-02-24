@@ -1,16 +1,11 @@
 # ASE Lab
 
-<details>
-<summary>ASE Laboratories (spring semester)</summary>
-
 * [Lab 1 - TypeScript introduction](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-1-%E2%80%90-TypeScript-introduction)
 * [Lab 2 - Langium LSP Introduction](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-2-%E2%80%90-Langium-LSP-Introduction)
 * [Lab 3 - Code Generation](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-3-%E2%80%90-Code-Generation)
 * [Lab 4 - Large Language Models](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-4-%E2%80%90-Large-Language-Models)
 * [Lab 5 - Testing](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-5-%E2%80%90-Testing)
 * [Lab 6 - Smart Contracts on Ethereum](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-6-%E2%80%90-Smart-Contracts-on-Ethereum)
-
-</details>
 
 # ASE Lectures
 
@@ -37,11 +32,6 @@
 * [Homework part 5 ‐ Data Analysis](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-part-5-%E2%80%90-Data-Analysis)
 * [IMSc Extra Homework Assignment](https://github.com/ftsrg-edu/ase-labs/wiki/IMSc-Extra-Homework-Assignment)
 
-<details>
-<summary>To be announced</summary>
-
 ## Exams
 
 Old exams are available [here](https://github.com/ftsrg-edu/ase-labs/tree/master/exams).
-
-</details>
