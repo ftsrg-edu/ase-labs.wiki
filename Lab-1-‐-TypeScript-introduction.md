@@ -401,11 +401,12 @@ You will replace your ESLint configuration in `eslint.config.js` with something 
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { defineConfig } from 'eslint/config';
 import globals from 'globals';
 import pluginJs from '@eslint/js';
 import tseslint from 'typescript-eslint';
 
-export default tseslint.config(
+export default defineConfig(
   { files: ['**/*.{js,mjs,cjs,ts}'] },
   { ignores: ['dist/', 'node_modules/'] },
   { languageOptions: { globals: globals.node } },
@@ -686,7 +687,7 @@ The output files should have the following format:
 ```json
 {
   "averages": /* Add the student semester averages here */,
-  "passRages": /* Add the course pass rates here */
+  "passRates": /* Add the course pass rates here */
 }
 ```
 
