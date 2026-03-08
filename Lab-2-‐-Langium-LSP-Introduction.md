@@ -53,7 +53,7 @@ The structure of the project is outlined below. Relevant files, which you must e
 ```plaintext
 data-space-editor/
 ├─ .vscode/                               # VSCode configuration files
-├─ dist/                                  # JS code compiled by esbuild
+├─ dist/                                  # JS code compiled by esbuild for Node
 ├─ web-dist/                              # JS code compiled by vite for the Web
 ├─ gen/                                   # Auto-generated Langium files
 ├─ node_modules/                          # Downloaded NPM dependencies
@@ -135,7 +135,7 @@ This launch configuration builds the project and starts a new VSCode instance ca
 
 The first time your extension host is started, it will show an empty workspace. Due to how VSCode extensions are loaded, the extension is not started until a `.dataspace` file is found. 
 
-✏️ To start the extension, open a new folder in the extension host and create a new `students.dataspace` file. Paste the following code inside your newly created file.
+✏️ To start the extension, open the `example` directory from the extension host. Now, create a new file called `students.dataspace` file. Paste the following code inside your newly created file.
 
 ```
 schema dataType
@@ -156,7 +156,7 @@ schema StudentData
 This launch configuration builds the project, starts an extension host with the `data-space-editor` extension installed, and attaches a debugger. It also configures the LSP server to run in debug mode and starts a second **attach** task, which connects to the LSP server. 
 
 > [!CAUTION]
-> Please make sure to have a `.dataspace` file in the workspace before running the debugger launch configurations! Synchronization is needed between the extension, LSP server, and the two debuggers. Since the LSP server will wait for a debugger, it will only start after someone attaches to it (even though the extension is already running). However, the extension only activates if there is a `.dataspace` file present in the workspace; otherwise, the LSP server will not be started. Although the LSP debugger is configured with a 2-minute timeout window, there is a possibility it timeouts before the LSP server is started, deadlocking the language service. 
+> Please make sure to have a `.dataspace` file in the workspace before running the debugger launch configurations, and open asap after the extension host starts! Synchronization is needed between the extension, LSP server, and the two debuggers. Since the LSP server will wait for a debugger, it will only start after someone attaches to it (even though the extension is already running). However, the extension only activates if a `.dataspace` file is opened in extension host. Although the LSP debugger is configured with a 2-minute timeout window, there is a possibility it timeouts before the LSP server is started, deadlocking the language service. 
 > 
 > To fix, stop the started processes, create a `.dataspace` file using the previous launch configuration, and retry.
 
@@ -164,7 +164,7 @@ If everything works correctly, VSCode should pause execution at the first charac
 
 ✏️ Next, place a breakpoint at the first line of the `data-space-validator.ts#validateCapitalizedSchemas()` function, and edit your `.dataspace` file.
 
-📋 **CHECK:** If done correctly, VSCode should break at the set breakpoint.
+📋 **CHECK:** If done correctly, VSCode debugger should stop at the set breakpoint.
 
 > [!WARNING]
 > Due to a limitation in VSCode, compound launch configurations do not stop as one. As a result, if you stop the extension host, the remote debugger will still run, preventing you from starting a new extension host with <kbd>F5</kbd>. To fix it, make sure to always stop it manually.
@@ -177,17 +177,19 @@ Whenever you change your code and rebuild the project, you can skip restarting t
 
 📋 **CHECK:** The extension host should restart, and your changes should take effect almost instantly.
 
+💡 You can use the `npm run watch:all` command to build the whole project continuously, meaning you only need to reload the extension host when you make changes.
+
 ---
 
 The Cli and Web components are examples of how to use the technology in different contexts. In the next laboratory sessions, the CLI component will be used to generate code, however, in the current one we will use it to validate `.dataspace` files.
 
-✏️ To do so, run it using the familiar `node dist/cli/main.cjs validate path/to/your/file.dataspace` command.
+✏️ To do so, run it using the familiar `node dist/cli/main.cjs validate example/students.dataspace` command.
 
-📋 **CHECK:** The application should list all syntactical and semantical issues in the model.
+📋 **CHECK:** The application should list all syntactical and semantic issues in the model.
 
-💡 Optionally, you can try out the web editor by starting a development server using the `npm run web:dev` command and navigating to the specified URL. Stop the server once done, as it consumes a lot of resources!
+💡 Optionally, you can try out the web editor by starting a development server using the `npm run web:dev` command and navigating to the specified URL. You should see a Monaco editor loaded with the final version of our running example, and your current Data Space extension. Stop the server once you are finished.
 
-💡 There are additional scripts inside the `package.json` file providing various useful configurations. You can play around with them, but misuse may break your project!
+💡 There are additional scripts inside the `package.json` file providing various useful configurations.
 
 ### Task 1: Stakeholder Specification (2 points)
 
@@ -254,7 +256,7 @@ Stakeholder:
 > [!TIP]
 > VSCode may get out of sync with the generated Langium files, and the integrated ESLint extension may find problems that are not real anymore. You can restart the ESLint extension by opening the Command Palette (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) and running the `ESLint: Restart ESLint Server` command.
 
-In Langium, references are resolved by the **Scope Provider**. The default scope provider implementation resolves to the *fully qualified names* available in the model. This works well enough by default. However, there are cases when we want to calculate the scope based on language *semantics*. For example, `University.students` is not resolved by default because there is no element with that FQN. Still, we know that after the dot, we have access to the properties of `University`. To fix this, we can extend `data-space-scope-provider.ts` to return the data sets contained in the referenced stakeholder so Langium can find and link the elements.
+In Langium, references are resolved by the **Scope Provider**. The default scope provider implementation resolves to the *names* available in the model (~almost). This works well enough by default, however, there are cases when we want to calculate the scope based on language *semantics*. For example, `University.students` is not resolved because there is no element with that name. Still, we know that after the dot, we want to have access to the properties of `University`. To fix this, extend `data-space-scope-provider.ts` to return the data sets contained in the referenced stakeholder so Langium can find and link the elements.
 
 ✏️ To resolve the `datasets` defined in the referenced `stakeholder`, extend the `data-space-scope-provider.ts#getScope` function with the following code.
 
@@ -262,7 +264,7 @@ In Langium, references are resolved by the **Scope Provider**. The default scope
 // if the reference's name is 'dataSet', and the container is a 'SubjectOfRelation'
 if (context.property === 'dataSet' && isSubjectOfRelation(context.container)) {
     const subjectOfRelation = context.container;
-    // 'stakeholder' is a reference, thus '.ref' holds the actual value
+    // 'stakeholder' is a reference, thus '.ref' calculates the actual value lazily
     const stakeholder = subjectOfRelation.stakeholder.ref;
     if (stakeholder) {
         // return the referenced stakeholder's dataSets as scope if not undefined
@@ -282,13 +284,14 @@ The code first checks if the to-be-resolved property is called `dataSet`, and en
 
 Validation checks provide a mechanism to evaluate the model's compliance with certain well-formedness rules automatically. There are some example validation checks in `data-space-validator.ts`.
 
-Langium validation is done as a core service in the Langium architecture. After parsing, lexing, and linking the model, Langium goes through each registered type in the model (registered in the `data-space-validator.ts#registerValidationChecks` function), calls the associated validation functions, and presents the results on the client.
+Langium validation is done as a core service in the Langium architecture. After parsing and linking the model, Langium goes through each registered type in the model (registered in the `data-space-validator.ts#registerValidationChecks` function), calls the associated validation functions, and presents the results on the client via the appropriate LSP calls.
 
 ✏️ Extend the `data-space-validator.ts#validateUniqueElementsInModel` with checks that give `error` markers when defining duplicate stakeholder elements.
 
 ```typescript
 validateUniqueElementsInModel(this: void, model: Model, accept: ValidationAcceptor): void {
     const names = new Set();
+    // ...
     model.stakeholders.forEach(s => {
         if (s.name) {
             if (names.has(s.name)) {
@@ -326,11 +329,15 @@ export class DataSpaceValidator {
 }
 ```
 
-First, we define a new `validateCapitalizedStakeholders` function in the `DataSpaceValidator` class. The function sets the `this` parameter to void type to ensure it can be used in any context as a function reference. The function will be called for each defined Stakeholder. All it does is calculate the first character of the stakeholder's name and check whether it is upper case or not. If not, then a warning marker is set at the stakeholder node.
+First, we define a new `validateCapitalizedStakeholders` function in the `DataSpaceValidator` class. The function will be called for each defined Stakeholder. All it does is calculate the first character of the stakeholder's name and check whether it is upper case or not. If not, then a warning marker is set at the stakeholder node.
+
+💡 Note the use of `this: void` in the function parameters list. It ensures the function will not use the implicit this pointer, thus it can be used in lambda contexts.
 
 📋 **CHECK:** Try to set off the validation rule by adding stakeholders with lowercase names.
 
-### Task 2: Stakeholder Service Specification (3 points)
+### Task 2: Stakeholder Service Specification (2 points)
+
+By now you should be familiar with the basic linking and validating techniques. Now, let's test your skills!
 
 Stakeholders can *provide services* and *consume datasets*. With Services, stakeholders can provide additional functionality. Services take input and provide some output, both in the specified Schema. Data set consumption works similarly, except they do not return any data.
 
