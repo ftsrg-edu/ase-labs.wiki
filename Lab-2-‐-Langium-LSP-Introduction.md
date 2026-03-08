@@ -102,9 +102,7 @@ To decrease compilation time and compute cost, the `assemble` script skips the l
 
 #### Watching
 
-As with most web-based toolchains, this build workflow also supports the watch-based building of the project. Watch means the files are continuously scanned for changes, and the project is (incrementally) rebuilt if a change is detected. You can run the `watch:all` script in the background to use this functionality. Make sure to remove the `Build` dependency from the launch configuration!
-
-Although it is supported, we only recommend this build mode if you have experience with the technology - there are peculiar ways it can break if you are not careful.
+As with most web-based toolchains, this build workflow also supports the watch-based building of the project. Watch means the files are continuously scanned for changes, and the project is (incrementally) rebuilt if a change is detected. You can run the `watch:all` script in the background to use this functionality.
 
 ## Tasks
 
@@ -548,7 +546,9 @@ When a Service receives any PII data, we must assume it returns it in its output
 
 A validation error should arise whenever a PII value reaches a Stakeholder (through a Service or Consume) that is not explicitly on the `gives consent to` list of the described Stakeholder.
 
-✏️ Implement a validation check returning `error` markers at PII consent violations and extend the language with the `pseudonymize` keyword, which solves the error.
+✏️ Implement a validation check returning `error` markers at PII consent violations and extend the language with the `pseudonymize` keyword, which solves the error. 
+
+Hint: the validation check should be registered for ServiceChains; the check itself should go through the whole 'data-flow', and present an error marker at the first PII violation it finds.
 
 <details>
 <summary>Hint 1</summary>
