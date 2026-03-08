@@ -1,3 +1,4 @@
+
 ## Introduction
 
 In the last laboratory session, you developed a rudimentary TypeScript application for processing students' grade data with Personally Identifying Information (PII) in a consent-aware data integration environment. Namely, the average and pass-rate calculator components are given a data set without PII data because the students did not give them consent to use their personal information.
@@ -6,9 +7,9 @@ In this laboratory session, you will create a domain-specific language to 1) des
 
 The expected learning outcomes of this session are the following.
 
- - 🎯 You should have sufficient skill to define grammar with custom scoping logic.
- - 🎯 You should be able to create compliance validation checks.
- - 🎯 You should grasp how to create basic language support using web technologies.
+- 🎯 You should have sufficient skill to define grammar with custom scoping logic.
+- 🎯 You should be able to create compliance validation checks.
+- 🎯 You should grasp how to create basic language support using web technologies.
 
 ### Notation
 
@@ -27,16 +28,16 @@ Regular text: Information related to the laboratory.
 
 ### Suggested Reading
 
- - **Related practice material**: [Practice 4 - Textual editors](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-4-%E2%80%90-Textual-editors)
- - **LSP Overview**: https://microsoft.github.io/language-server-protocol/overviews/lsp/overview/
- - **Langium docs**: https://langium.org/docs/
-   - [Grammar specification](https://langium.org/docs/learn/workflow/write_grammar/)
-   - [Resolve cross-references](https://langium.org/docs/learn/workflow/resolve_cross_references/)
-   - [Create validations](https://langium.org/docs/learn/workflow/create_validations/)
-   - [General Reference](https://langium.org/docs/reference/)
-   - [Recipes](https://langium.org/docs/recipes/)
- - **VSCode Documentation:** https://code.visualstudio.com/docs
-   - [Debugging](https://code.visualstudio.com/docs/editor/debugging)
+- **Related practice material**: [Practice 4 - Textual editors](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-4-%E2%80%90-Textual-editors)
+- **LSP Overview**: <https://microsoft.github.io/language-server-protocol/overviews/lsp/overview/>
+- **Langium docs**: <https://langium.org/docs/>
+  - [Grammar specification](https://langium.org/docs/learn/workflow/write_grammar/)
+  - [Resolve cross-references](https://langium.org/docs/learn/workflow/resolve_cross_references/)
+  - [Create validations](https://langium.org/docs/learn/workflow/create_validations/)
+  - [General Reference](https://langium.org/docs/reference/)
+  - [Recipes](https://langium.org/docs/recipes/)
+- **VSCode Documentation:** <https://code.visualstudio.com/docs>
+  - [Debugging](https://code.visualstudio.com/docs/editor/debugging)
 
 ## Starter Project
 
@@ -191,7 +192,7 @@ The Cli and Web components are examples of how to use the technology in differen
 
 💡 There are additional scripts inside the `package.json` file providing various useful configurations.
 
-### Task 1: Stakeholder Specification (2 points)
+### Task 1: Stakeholder Specification (1 point)
 
 The starting project contains a schema language for specifying the structure of the used data in a *flat record* form. Instead of hierarchical data with composite schema definitions, each data point can be considered a record of that data, containing all the necessary information to piece it back together. This way, the data can be streamed in real time through the service chain, and it also simplifies the language for the purposes of this laboratory session.
 
@@ -335,7 +336,7 @@ First, we define a new `validateCapitalizedStakeholders` function in the `DataSp
 
 📋 **CHECK:** Try to set off the validation rule by adding stakeholders with lowercase names.
 
-### Task 2: Stakeholder Service Specification (2 points)
+### Task 2: Service Chain Specification (3 points)
 
 By now you should be familiar with the basic linking and validating techniques. Now, let's test your skills!
 
@@ -395,7 +396,7 @@ stakeholder QSWorldUniversity {
 
 📋 **CHECK:** You should be able to parse the example model defined above. Construct 1 deliberately incorrect model to showcase the validation checks. Document your results!
 
-### Task 3: Service Chain Specification (5 points)
+---
 
 The data flow inside the system can be modeled using **service chain**s. Service chains start at some owned data set, go through steps of services, map outputs to inputs, and end when some stakeholder consumes it.
 
@@ -412,12 +413,14 @@ This service chain models the data flow of the running example system.
 
 ✏️ Extend the language with service chain definitions. Ensure (with either the grammar or by specifying validation checks) that the chain must start with a dataset, go through services, and end with a consumer.
 
+✏️ Implement the necessary scoping rules to allow e.g., `University.students` to resolve correctly.
+
 > [!TIP]
 > The steps (first, intermediate, last) should all be collected in the same list to simplify future tasks.
 
 📋 **CHECK:** You should be able to parse the model extended with the provided service chain.
 
----
+### Task 3: Basic Service Chain Data-flow Validation (3 points)
 
 The system can automatically forward information between services with the same schemas (output schema = input schema). However, it can not perform implicit conversion between types. The example `AnalyticsCompany.calculateAggregate` requires a different type of input than what `Moodle.calculateGrades` returns. An explicit conversion can be specified using a `value mapping` as part of the step.
 
@@ -460,11 +463,19 @@ export function stepInputSchema(step: Step | FinalStep): Schema | undefined
 export function stepOutputSchema(step: FirstStep | Step): Schema | undefined
 ```
 
-✏️ Extend the steps with value mappings. Make sure to correctly implement the scoping between the arrows' left and right sides: the left should scope the input schema of the current step, while the right should scope the output schema of the previous step.
+✏️ Extend the steps with value mappings.
+
+✏️ Implement the scoping between the arrows' left and right sides: the left should scope the input schema of the current step, while the right should scope the output schema of the previous step.
+
+📋 **CHECK:** You should be able to parse the provided example without errors.
+
+---
 
 ✏️ Write a validation check that returns `error` markers at steps where implicit conversion is not allowed (i.e., the input schema != output schema), but no explicit mapping is defined! The message does not have to be as detailed as the example above.
 
-✏️ Extend the validation check to check if the mapping is incomplete, i.e., there are fields in the input schema that do not have an associated value mapping!
+✏️ Write a validation check to check if the mapping is incomplete, i.e., there are fields in the input schema that do not have an associated value mapping!
+
+✏️ Write a validation check to check if there are multiple mappings for the same field!
 
 ```
 service chain CollectUniversityRankingData {
@@ -479,19 +490,18 @@ service chain CollectUniversityRankingData {
         credits <- credits
         signature <- signature
         finalGrade <- finalGrade
+        // Error: a mapping for 'finalGrade' already exists!
+        finalGrade <- finalGrade
     }
     then QSWorldUniversity.recordAggregate
 }
 ```
 
-<details>
-<summary>Hint</summary>
-The fields of the last step's output schema minus the fields of the current step's input schema should be empty.
-</details>
+✏️ Create examples where your validation checks find warnings/errors!
 
-📋 **CHECK:** You should be able to parse the provided example without errors.
+📋 **CHECK:** You should be able to parse the provided example without errors. Demonstrate the validation using your examples.
 
----
+### Task 4: Advanced Service Chain Data-flow Validation (3 points)
 
 With the type-compatibility issue handled, the consent violation problem remains. In the below example, we can see that although Student did not give consent to AnalyticsCompany to handle their data, they have indirectly received it. Notice that even though `PseudonymizedStudentGrade.id` is not annotated as PII, its value is derived from one (studentId), which is a consent violation!
 
@@ -513,7 +523,7 @@ service chain CollectUniversityRankingData {
 }
 ```
 
-PII violations can be handled by pseudonymizing data inside a mapping using the `pseudonymize(value)` keyword.
+PII violations can be handled by pseudonymizing data inside a mapping using the `pseudonymize(identifier)` keyword.
 
 ```
 service chain CollectUniversityRankingData {
@@ -557,9 +567,11 @@ You should create a dedicated function that calculates the PII fields based on t
 Last step: if the PII fields set is not empty, and the current step uses an unconsented stakeholder, then create a validation error and return.
 </details>
 
-📋 **CHECK:** Create 3 models showcasing the final suite of consent violation checks, and document your findings. Try the models in the validator Cli component as well.
+📋 **CHECK:** You should be able to parse the full model without errors.
 
-## Extra Task: VSCode Extension Package (3 IMSc points)
+📋 **CHECK:** Create 3 models showcasing the final suite of consent violation checks, and document your findings.
+
+### Extra Task: VSCode Extension Package (3 IMSc points)
 
 In this session, you used development-grade bundles of your application to run and debug them; however, this is not optimal in production. Additionally, users of the extension may not want to compile the extension themselves but install it from the [VSCode extension marketplace](https://code.visualstudio.com/docs/editor/extension-marketplace). [Publishing an extension](https://code.visualstudio.com/api/working-with-extensions/publishing-extension) makes it available to any user with a compatible VSCode installation.
 
