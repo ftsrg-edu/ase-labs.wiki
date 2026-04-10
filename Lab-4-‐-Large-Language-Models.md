@@ -239,7 +239,7 @@ We split the reasoning and coding parts of the workflow into two separate comman
 
 The role of this program is to take all the PDF files in the `dirName` directory, and create a short natural language (textual) summary, which is saved to the `outPath` file.
 
-The chat application uses a "reasoning" LLM, [`anthropic/claude-sonnet-4.6`](https://openrouter.ai/anthropic/claude-sonnet-4.6), which generates and discards many "reasoning" tokens during output generation to further process the input. You can try other LLMs like [`anthropic/openai/gpt-5.4`](https://openrouter.ai/openai/gpt-5.4) or [`google/gemini-3.1-pro-preview`](https://openrouter.ai/google/gemini-3.1-pro-preview), too.
+The chat application uses a "reasoning" LLM, [`anthropic/claude-sonnet-4.6`](https://openrouter.ai/anthropic/claude-sonnet-4.6), which generates and discards many "reasoning" tokens during output generation to further process the input. You can try other LLMs like [`openai/gpt-5.4`](https://openrouter.ai/openai/gpt-5.4) or [`google/gemini-3.1-pro-preview`](https://openrouter.ai/google/gemini-3.1-pro-preview), too.
 
 💡 Recently, many libraries for LLM workflow and agent orchestration have become available, such as [LangChain](https://js.langchain.com/), [LangGraph](https://langchain-ai.github.io/langgraphjs/), [AutoGen](https://microsoft.github.io/autogen/stable/), and [smolagents](https://huggingface.co/docs/smolagents/index). For simplicity, we will use _manual orchestration_ and not rely on any library, as it is [recommended for simple applications](https://www.anthropic.com/engineering/building-effective-agents). Nevertheless, we will use the PDF extraction capabilities of LangChain to read the information from the OHV regulations.
 
