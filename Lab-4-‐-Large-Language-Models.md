@@ -53,7 +53,7 @@ To access the API (and let OpenRouter bill our usage), you will need an **API ke
 > [!WARNING]
 > The API key allows initiating requests that cost actual money. Always handle the API key securely and never expose it (e.g., by commiting it to GitHub). **If your API key gets compromised, revoke it and generate a new one immediately.**
 
-✏️ Open the [course page on Moodle](https://edu.vik.bme.hu/course/section.php?id=206159) and generate a new API key for yourself. Then save the API key into an environmental variable in your terminal.
+✏️ Open the [course page on Moodle](https://edu.vik.bme.hu/mod/lti/view.php?id=208381) and generate a new API key for yourself. Then save the API key into an environmental variable in your terminal.
 
 You can set an environmental variable in Linux-like environments (including MacOS, WSL, and Git Bash) as follows:
 
