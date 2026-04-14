@@ -4,8 +4,8 @@
 * [Lab 2 - Langium LSP Introduction](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-2-%E2%80%90-Langium-LSP-Introduction)
 * [Lab 3 - Code Generation](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-3-%E2%80%90-Code-Generation)
 * [Lab 4 - Large Language Models](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-4-%E2%80%90-Large-Language-Models)
-* [Lab 5 - Testing](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-5-%E2%80%90-Testing)
-* [Lab 6 - Smart Contracts on Ethereum](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-6-%E2%80%90-Smart-Contracts-on-Ethereum)
+* [Lab 5 - Smart Contracts on Ethereum](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-5-%E2%80%90-Smart-Contracts-on-Ethereum)
+* [Lab 6 - Testing](https://github.com/ftsrg-edu/ase-labs/wiki/Lab-6-%E2%80%90-Testing)
 
 # ASE Lectures
 
