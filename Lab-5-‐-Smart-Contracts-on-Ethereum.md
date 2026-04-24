@@ -27,7 +27,18 @@ Regular text: Information related to the laboratory.
 
 ### Mandatory Preparation
 
-- [Solidity: Beginner to Intermediate Smart Contracts](https://cryptozombies.io/en/solidity) course on Cryptozombies - this course provides a gamified introduction to Solidity, the programming language we will use during the lab.
+- [Solidity: Beginner to Intermediate Smart Contracts](https://cryptozombies.io/en/solidity) course on Cryptozombies - this course provides a gamified introduction to Solidity, the programming language we will use during the lab. From this micro course, focus on the following lessons and chapters to get a good grasp on Solidity for the lab:
+  - Lesson 1: Making the Zombie Factory
+  - Lesson 2: Zombies Attack Their Victims
+    - Chapters 1-7
+    - Chapters 11-12
+  - Lesson 3: Advanced Solidity Concepts
+  - Lesson 4: Zombie Battle System
+    - Chapters 1-2
+    - Chapter 4
+  - Lesson 5: ERC721 & Crypto-Collectibles
+    - Chapters 1-6
+
 
 ### Suggested Reading
 
