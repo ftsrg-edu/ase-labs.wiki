@@ -289,7 +289,7 @@ Then, restrict certain operations to only allow them once the auction has been f
 
 ✏️ Add the new modifier to the `bid` function.
 
-Finally, we need to transfer the auction to the winner of the auction.
+Finally, we need to transfer the NFT to the winner of the auction.
 
 ✏️ Modify the `auctionEnd` function to transfer the NFT to the winner.
 
@@ -423,6 +423,9 @@ We can deploy every contract by hand one-by-one, or we can make use of Ignition'
 
 ✏️ Create `System.ts` under `ignition/modules`. Fill it with the definition of an Ignition module that deploys both `AuctionFactory` and `FtsrgNft`.
 
+> [!IMPORTANT]
+> Use `m.useModule` and reference the ignition modules you have created earlier. If duplicate the code found inside them, you will get duplicated contracts on the chain!
+
 ✏️ Deploy the system
 1. Run `npx hardhat ignition deploy ignition/modules/System.ts --network localhost`
 
@@ -494,7 +497,7 @@ Now, let us configure the Brave Wallet.
 1. Use _Send_ to send 1.000 ETH from Hardhat 0 to Hardhat 1.
 1. Check out the _Activity_ tab afterwards.
 1. Check out the _Transactions_ of both accounts!
-1. Import out NFT to _Hardhat 0_:
+1. Import our NFT to _Hardhat 0_:
     - _Select network_: `Hardhat`
     - _Contract address_: From the last deployment
     - _Token ID_: `0`
@@ -517,12 +520,28 @@ This frontend was created using with React, a popular TypeScript library for bui
 ✏️ Navigate into the `frontend` folder and run the app using `npm run dev`.
 1. Open the website on the URL written to the console.
 1. Try changing the network and the account in the wallet. You might need to give permission for your site to access your wallet.
-1. Simulate an auction
+
+> [!TIP]
+> When you first open the DApp, you will likely encounter the error message "The contracts are not deployed on this network!". The reason for this error message is that your wallet is likely set on the Ethereum Mainnet instead of the Hardhat Network. Change the network.
+
+> [!TIP]
+> You can open the wallet in the upper-right corner of the browser.
+>
+> <img width="494" height="143" alt="image" src="https://github.com/user-attachments/assets/a16bdeeb-1c22-424f-b657-21d9d96931e1" />
+
+> [!TIP]
+> You can use the _Connections_ tab of the wallet to change the currently selected network and the account.
+>
+> <img width="398" height="693" alt="image" src="https://github.com/user-attachments/assets/69fcb095-9621-405d-8c7c-4ba7d5d77be7" />
+
+✏️ Simulate an auction
   1. Create a new simple auction with _Hardhat 0_. Let them be the beneficiary, while the target NFT should be the FtsrgNft. You can recover the address from the deployment logs. (The token ID is `0`.)
-  1. Transfer the NFT to the auction contract. You can use the GUI to do so. Make sure that the correct account is selected!
+  1. Transfer the NFT to the auction contract. You can use the GUI to do so. Make sure that the correct account is selected! (Remember, previously we have transferred the NFT to _Hardhat 1_! When you first want to select _Hardhat 1_, you will need to _Connect_ the account to this DApp!)
   1. Place some bids with _Hardhat 0_ and _Hardhat 1_. Make sure, that the latter is the winner.
   1. Forward the clock to simulate the end of the bidding period. You can use a custom helper script for this purpose: `npm run debug-forward-clock-one-week`
   1. End the auction, and withdraw the funds with _Hardhat 0_ and _Hardhat 1_.
+
+
 
 📋 **CHECK:** Check in the wallet who owns the NFT, and what are the balances. You should see that the NFT changed hands, and the funds were allocated accordingly.
 
