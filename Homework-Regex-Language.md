@@ -46,7 +46,7 @@ The `main` entry is the `main` keyword and the name of a pattern. A regex file c
 - A name consists of letters, digits and underscores (`_`). The keywords `token`, `pattern` and `main` cannot be used as names.
 - Two definitions cannot have the same name.
 - The definitions may come in any order, and the `main` entry may stand between them. A definition may refer to another definition that comes later.
-- No definition may refer to itself, either directly or through other definitions.
+- No definition may refer to itself, either directly or through other definitions (i.e. there is no recursion).
 - A definition that nothing refers to is allowed.
 
 ## Comments and Characters

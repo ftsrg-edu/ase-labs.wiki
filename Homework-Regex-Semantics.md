@@ -14,6 +14,4 @@ The expressions match the following ways:
 - An *alternation* `expr1 | expr2 | ... | exprN` matches a string if any of its operands matches it.
 - The *qualifiers* `expr?`, `expr*` and `expr+` match zero or one, zero or more, and one or more occurrences of `expr` after each other.
 
-An expression may match the empty string, and so may a whole regex: `'a'?` matches the empty input. Note that a repetition of such an expression still matches only a finite number of ways, because repeating something that matches the empty string adds nothing: `('a'?)*` matches `aaa` and the empty input, and nothing else.
-
-Matching does not depend on how an expression is written: `'a' 'b'` and `'ab'` match the same inputs, and so do `positive | '-' positive` and `'-'? positive`.
+An expression may match the empty string, and so may a whole regex: `'a'?` matches the empty input. Different expressions may match the exact same inputs: e.g.,  `'a' 'b'` and `'ab'` match the same inputs, and so do `positive | '-' positive` and `'-'? positive`.

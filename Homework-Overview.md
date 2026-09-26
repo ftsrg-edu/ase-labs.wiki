@@ -6,7 +6,7 @@ If you have any questions related to the homework at any point feel free to cont
 
 ## Regular Expressions
 
-n this project, you build your own regular expression (aka. regex) grammar and matcher infrastructure that can check if an input text is matched by your grammar. Regexes are usually defined in an *inline* manner, that is, a long single-line chain of characters describing the required pattern which is often difficult to read. Therefore, our goal is to define a regex grammar that allows us to break the pattern into several parts by introducing *pattern* and *token* statements. Here is a small example of a regular expression that we aim to define:
+In this project, you build your own regular expression (aka. regex) grammar and matcher infrastructure that can check if an input text is matched by your grammar. Regexes are usually defined in an *inline* manner, that is, a long single-line chain of characters describing the required pattern which is often difficult to read. Therefore, our goal is to define a regex grammar that allows us to break the pattern into several parts by introducing *pattern* and *token* statements. Here is a small example of a regular expression (matching integers) that we aim to define:
 
 ```
 token digit = [0-9]
@@ -20,17 +20,17 @@ On a high-level, there are two kinds of definitions (*token* and *pattern*), and
 
 ## What You Will Build
 
-By the end of the semester, your repository is a single Gradle project that turns a regex file into Java code that matches inputs against it:
+By the end of the semester, your repository will be a single Gradle project that turns a regex file into Java code that matches inputs against it:
 
 ```text
 regex file -> Langium parser -> model -> Jinja template -> Java code -> regex application
 ```
 
-It contains the following:
+The project contains the following main components:
 
-- A **Langium grammar** of the regex files.
 - A **Refinery metamodel** of the same domain, and example models.
-- A **Jinja template** that turns a parsed regex into a Java file, and the **handwritten code** that this generated code builds on. Where you put the boundary between the two is your decision.
+- A **Langium grammar** of the regex files.
+- A **Jinja template** that turns a parsed regex into a Java file, and some **handwritten code** that this generated code builds on. Where you put the boundary between the two is your decision.
 - The **`regex` command-line application**, which contains a compiled matcher for each regex file of the project, and matches its standard input against the regex you name:
 
   ```shell
@@ -39,11 +39,12 @@ It contains the following:
 
   It prints `true` if the regex matches the whole content of the file, and `false` otherwise.
 - A **GitHub Actions workflow** for continuous integration.
-- **Benchmarks and a report** that compare your matchers with the reference implementations we provide.
+- **Benchmarks and an analysis** that compare your matchers with the reference implementations we provide.
+- A **report** where you document the main design decisions and outcomes of the project.
 
 ## Organization and Scoring
 
-The project is organized into three phases, and every phase continues the work of the previous one in the same repository. There is a single submission, the finished project at the end of Phase 3, and the first two phases end with an *optional check-in*, where we review what you have so far and give you feedback while there is still time to act on it.
+The project is organized into three phases, and each phase is a continuation of the work of the previous one in the same repository. There is a single submission, the finished project at the end of Phase 3. The first two phases end with an *optional check-in*, where we review what you have so far and give you feedback while there is still time to improve your solution.
 
 You can get a total of 50 points for the homework:
 
@@ -57,17 +58,17 @@ The check-ins are optional: if you skip one, you only lose its points, and you c
 
 Each deadline has a *late deadline* exactly one week later. However, you will get a 20% reduction of the points of that deadline, and you will need to pay the late submission special procedure fee according to university regulations. Submitting the finished project late means a 20% reduction of its 30 points.
 
-You need to obtain at least 40% of points (20 out of 50) to qualify for the exam. Skipping both check-ins leaves you with the 30 points of the submission alone, so we strongly suggest to proceed with the phases along the regular deadlines.
+You need to obtain at least 40% of points (20 out of 50) to qualify for the exam. Skipping both check-ins leaves you with the possible maximum of 30 points of the submission alone, so we strongly suggest to proceed with the phases along the regular deadlines.
 
 ## Check-ins and the Submission
 
-Please work on a separate branch from main, and open a pull request into your main branch before the deadline. We review the state of the pull request at the deadline, and give our feedback in it. Put the screenshots and your documented decisions into the repository as well, and link them in the description of the pull request.
+Please work on a separate branch from main in the repository we prepared for your team, and open a pull request into your main branch before the deadline (we disabled your right to push to the main anyway). We review the state of the pull request at the deadline, and give our feedback in it. Put the screenshots and your documented decisions into the repository as well, and link them in the description of the pull request.
 
 ## Testing
 
 The skeleton comes with some tests for the work of each phase, so you can see whether your solution behaves as expected without writing any test code of your own. These tests are minimal, they only check some minor aspects, so do not rely solely on them! You are welcome to extend them yourself.
 
-We also run our own hidden tests. You will get their results as comments on your pull request.
+We also run our own hidden tests. You will get their results as comments on your pull request. We will only execute the hidden tests and your GitHub Actions at most once in a 5-hour window, and only if you open a pull request to the main branch. So please be prepared and do not leave your work to the last days before the deadlines if you want to receive the automatic feedback.
 
 ## Homework Phases
 
