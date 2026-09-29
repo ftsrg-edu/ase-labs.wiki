@@ -98,6 +98,23 @@ The skeleton comes with some tests for the work of each phase, so you can see wh
 
 We also run our own hidden tests. They run once a night against the open pull request of each team, and you get the results as a comment on it, so there has to be a pull request open into your main branch by the night you want feedback from. Because our feedback arrives at most once a day, please do not leave your work to the last days before a deadline if you want to receive it.
 
+## Use of AI Tools
+
+The homework is meant to be your own work, so AI assistants (ChatGPT, Claude, Copilot, Cursor and the like) must not write the solution for you. You may use them to learn: to ask about Langium, Jinja, Refinery or Java, or to understand an error message.
+
+If any code, configuration or text in your repository was produced or substantially changed by an AI tool, you have to disclose it:
+
+- mark every such file with a comment `AI-ASSISTED: <tool>` near its top, and
+- add an entry to `AI-USAGE.md` in the root of your repository, describing which tool you used, a short summary of your prompts, what the tool did, and in which files.
+
+The skeleton contains `AGENTS.md` and `CLAUDE.md` files that tell AI coding agents about these rules. Do not remove or modify them.
+
+Disclosed AI use is not penalized automatically, but we score what you did yourself. Undisclosed AI use, or removing these markers or files, counts as a breach of the rules, just like copying another team's solution.
+
+## Oral Defense
+
+We may ask any team for an oral defense of their homework, where you explain and possibly modify parts of your solution in person. We choose the teams at our own discretion. Failing the oral defense means failing the whole homework.
+
 ## Homework Phases
 
 Here are the detailed task descriptions:
