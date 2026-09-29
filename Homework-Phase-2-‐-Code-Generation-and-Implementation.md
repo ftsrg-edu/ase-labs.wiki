@@ -86,6 +86,8 @@ Your template sees the parsed regex as `model.root` and the name of the regex fi
 
 The tests above run inside the build, and not the application that a user starts. Your workflow should test that one as well, and from the artifact it builds: the distribution of the application travels from the build to a separate job, which runs the `regex` command on it.
 
+Build the project in a *matrix build* over a few JDK distributions.
+
 The test cases are yours to choose: inputs for the regex of your team that match and that do not, based on `REGEX.md` and your documented decisions. Both the output and the exit code of the application matter for each input, and a usage error, such as an unknown regex name, is worth covering as well.
 
 ## Deliverables
@@ -94,7 +96,7 @@ The check-in at the end of this phase is worth 10 points:
 
 - `./gradlew build` succeeds with your template in place, so every regex of the application turns into Java code that compiles. (3p)
 - The application answers correctly for the regex of your team, on an input that matches and on one that does not. (4p)
-- Your workflow runs the packaged application as an end-to-end test. (2p)
+- Your workflow builds the project over several JDK distributions in a matrix build, and runs the packaged application as an end-to-end test. (2p)
 - The document about the generated and handwritten split is in your repository. (1p)
 
 ## Background materials

@@ -16,7 +16,8 @@
 
 ## Homework
 
-To be announced!
+* [Homework Overview](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-Overview)
+* [Homework Phase 1 ‐ Modeling](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-Phase-1-%E2%80%90-Modeling)
 
 ## Exams
 
