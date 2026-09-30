@@ -60,6 +60,18 @@ Each deadline has a *late deadline* exactly one week later. However, you will ge
 
 You need to obtain at least 40% of points (20 out of 50) to qualify for the exam. Skipping both check-ins leaves you with the possible maximum of 30 points of the submission alone, so we strongly suggest to proceed with the phases along the regular deadlines.
 
+## Check-ins and the Submission
+
+Please work on a separate branch from main in the repository we prepared for your team, and open a pull request into your main branch before the deadline (we disabled your right to push to the main anyway). We review the state of the pull request at the deadline, and give our feedback in it. Put the screenshots and your documented decisions into the repository as well, and link them in the description of the pull request.
+
+## Testing
+
+The skeleton comes with some tests for the work of each phase, so you can see whether your solution behaves as expected without writing any test code of your own. These tests are minimal, they only check some minor aspects, so do not rely solely on them! You are welcome to extend them yourself.
+
+We also run our own hidden tests. They run once a night against the open pull request of each team, and you get the results as a comment on it, so there has to be a pull request open into your main branch by the night you want feedback from. Because our feedback arrives at most once a day, please do not leave your work to the last days before a deadline if you want to receive it.
+
+The results of the hidden tests are not representative of your final grade, they only serve as a hint: passing all of them does not guarantee full points.
+
 ## Continuous Integration
 
 Your workflow runs on a budget shared between every team. A single workflow that asks for expensive hardware eats into what everyone else gets, so please keep to the following:
@@ -80,25 +92,13 @@ Your workflow runs on a budget shared between every team. A single workflow that
 
 - **Cancel superseded runs** with a `concurrency` group and `cancel-in-progress: true`.
 
-### Your budget
+#### Your budget
 
 Each team gets 60 minutes of GitHub Actions a month, which resets on the first along with the organization's own allowance. Your workflow runs whenever you push, and every minute comes out of that. When the budget runs out, Actions is switched off for your repository until the month turns over.
 
 The comment on your pull request tells you how much is left. If you run out, for example because something genuinely wasted your budget, tell us: we can increase the budget of a team on a case-by-case basis.
 
 We check every repository hourly. If your workflow breaks a rule above, Actions is switched off until you fix it, and comes back by itself once you have.
-
-## Check-ins and the Submission
-
-Please work on a separate branch from main in the repository we prepared for your team, and open a pull request into your main branch before the deadline (we disabled your right to push to the main anyway). We review the state of the pull request at the deadline, and give our feedback in it. Put the screenshots and your documented decisions into the repository as well, and link them in the description of the pull request.
-
-## Testing
-
-The skeleton comes with some tests for the work of each phase, so you can see whether your solution behaves as expected without writing any test code of your own. These tests are minimal, they only check some minor aspects, so do not rely solely on them! You are welcome to extend them yourself.
-
-We also run our own hidden tests. They run once a night against the open pull request of each team, and you get the results as a comment on it, so there has to be a pull request open into your main branch by the night you want feedback from. Because our feedback arrives at most once a day, please do not leave your work to the last days before a deadline if you want to receive it.
-
-The results of the hidden tests are not representative of your final grade, they only serve as a hint: passing all of them does not guarantee full points.
 
 ## Use of AI Tools
 
