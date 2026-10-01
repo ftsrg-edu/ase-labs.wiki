@@ -36,7 +36,7 @@ We use Gradle 9.7.1 and JDK 25. You can do the following steps in any order, but
 
 The project gains further subprojects in the next phases, so write your build logic to be reusable from the start.
 
-You do not have to understand how the plugins in `buildSrc` work, or read their sources at all. Most of them belong to the code generation of the [second phase](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-Phase-2-%E2%80%90-Code-Generation-and-Implementation), which describes how you use them, so nothing applies them yet. Leave them where they are, and keep the names of the catalog entries they look up.
+You do not have to understand how the plugins in `buildSrc` work, or read their sources at all. Leave them where they are, and keep the names of the catalog entries they look up.
 
 Once the build works, set up continuous integration with GitHub Actions. Your workflow should build the project and run its tests on every push and pull request, following the rules in [Continuous Integration](Homework-Overview#continuous-integration). If you want to try a workflow out without spending your budget, add another *remote* to your local repository owned by your personal GitHub account, where nothing limits you. Feel free to consult an AI chatbot for adding and using multiple remotes for a repository if you need this option. The workflow should keep the coverage reports of a build as workflow *artifacts* so that they can be downloaded afterwards, and the state of the build should be visible in the README of your repository with a status badge.
 
