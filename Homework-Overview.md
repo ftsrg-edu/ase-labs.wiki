@@ -56,9 +56,9 @@ The check-in points are awarded based on the presence of the deliverables of tha
 
 The check-ins are optional: if you skip one, you only lose its points, and you can still earn the 30 points of the submission. You also lose our feedback, so the rest of your work goes on without a review, which makes a good submission considerably harder. This is why we strongly suggest doing both check-ins.
 
-Each deadline has a *late deadline* exactly one week later. However, you will get a 20% reduction of the points of that deadline, and you will need to pay the late submission special procedure fee according to university regulations. Submitting the finished project late means a 20% reduction of its 30 points.
+Each deadline has a *late deadline* exactly one week later. However, you will get a 20% reduction of the points of that phase, and you will need to pay the late submission special procedure fee according to university regulations.
 
-You need to obtain at least 40% of points (20 out of 50) to qualify for the exam. Skipping both check-ins leaves you with the possible maximum of 30 points of the submission alone, so we strongly suggest to proceed with the phases along the regular deadlines.
+You need to obtain at least 40% of points in the final submission (12 out of 30) and in total (20 out of 50) to qualify for the exam. Skipping both check-ins leaves you with the possible maximum of 30 points of the submission alone, so we strongly suggest to proceed with the phases along the regular deadlines.
 
 ## Check-ins and the Submission
 
