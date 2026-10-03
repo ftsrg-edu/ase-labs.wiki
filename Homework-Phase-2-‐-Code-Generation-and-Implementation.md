@@ -36,9 +36,9 @@ The application in `regex-cli` matches its standard input against the regex you 
 regex-cli/build/install/regex/bin/regex Email < input.txt
 ```
 
-It prints `true` and exits with 0 if the regex matches the whole input, prints `false` and exits with 1 if it does not, and exits with 2 on wrong arguments, unknown regexes and errors. The regexes it knows are the `.regex` files in `regex-patterns/src/main/regex`, which already holds a few of ours and is where the regex of your team belongs as well. A regex file name becomes a Java class name unchanged, so it has to be a valid one: `Email.regex`, not `email-address.regex`.
+It prints `true` and exits with 0 if the regex matches the whole input, prints `false` and exits with 1 if it does not, and exits with 2 on wrong arguments, unknown regexes and errors. The regexes it knows are the `.regex` files in `regex-patterns/src/main/regex`, which already holds a few of ours and is where the regex of your team belongs as well, as `Team.regex`. A regex file name becomes a Java class name unchanged, so it has to be a valid one: `Email.regex`, not `email-address.regex`.
 
-That folder arrives with the regexes in it and nothing else, so `regex-patterns` is a subproject you make: it needs a build file and an entry in the settings file, the same way the metamodel did in the first phase. It is the one place where the code generation happens, and both the application and the benchmarks of the third phase depend on it, which is why the regexes live there rather than inside the application.
+That folder arrives with the regexes in it and nothing else, so `regex-patterns` is a subproject you make: it needs a build file and an entry in the settings file, the same way the metamodel did in the first phase. It is the one place where the code generation happens, and both the application and the benchmarks of the third phase depend on it, which is why the regexes live there rather than inside the application. Set it up to run JUnit 5 tests as part of the build, like your other Java subprojects, because we run tests of our own there against your generated matchers.
 
 Example inputs for our regexes are in `inputs/<Name>`, split by whether they are expected to match. They belong to no subproject, and you are free to copy them wherever you find them useful.
 
@@ -67,7 +67,7 @@ You cannot implement the matching with `java.util.regex` or any other existing r
 
 The main design decision of this phase is where you cut the algorithm into a generated and a handwritten half. Everything that is the same for every regex, such as reading the input or advancing over a constant string, is better written once by hand, in a new subproject of your own for the handwritten part. Everything that follows from the regex itself is what the generator is for. If you generate everything, you copy the same algorithm into every generated class; if you generate almost nothing, the generated class is only a serialized regex that your handwritten code interprets. The correct solution should strive for a ballance in between.
 
-Write a short document about this decision into your repository, next to `REGEX.md`, about what you decided to generate, what you implemented by hand, why you drew the line there, and what alternatives you considered. The goal is to make the engineering decision explicit, so it does not have to be a user manual of your code.
+Write a short document about this decision into `report.md`, about what you decided to generate, what you implemented by hand, why you drew the line there, and what alternatives you considered. The goal is to make the engineering decision explicit, so it does not have to be a user manual of your code.
 
 We suggest getting the pipeline running before you design anything, with a template that generates almost nothing, such as a matcher that always answers `false`. From then on you can develop the generator and the matching against a build that already works. You should first write the Java code of one of the regexes by hand, exactly as you want the generator to produce it, and then incrementally write the generator based on that, similarly to how it was done during practice. Writing a template is much easier when you can see the result you are aiming for.
 
@@ -88,16 +88,18 @@ The tests above run inside the build, and not the application that a user starts
 
 Build the project in a *matrix build* over a few JDK distributions.
 
-The test cases are yours to choose: inputs for the regex of your team that match and that do not, based on `REGEX.md` and your documented decisions. Both the output and the exit code of the application matter for each input, and a usage error, such as an unknown regex name, is worth covering as well.
+The test cases are yours to choose: inputs for the regex of your team that match and that do not, based on `REGEX.md` and your documented decisions. Put them into `inputs/Team/match` and `inputs/Team/no-match`, one `.txt` file per input like ours, with at least one in each, and run the application on all of them. Both the output and the exit code of the application matter for each input, and a usage error, such as an unknown regex name, is worth covering as well.
 
 ## Deliverables
 
 The check-in at the end of this phase is worth 10 points:
 
 - `./gradlew build` succeeds with your template in place, so every regex of the application turns into Java code that compiles. (3p)
-- The application answers correctly for the regex of your team, on an input that matches and on one that does not. (4p)
-- Your workflow builds the project over several JDK distributions in a matrix build, and runs the packaged application as an end-to-end test. (2p)
-- The document about the generated and handwritten split is in your repository. (1p)
+- The application answers correctly for the regex of your team, `Team`, on your inputs in `inputs/Team/match` and `inputs/Team/no-match`, at least one in each, in the end-to-end test of your workflow, which passes. (4p)
+- Your workflow builds the project over several JDK distributions in a matrix build, and runs the packaged application as an end-to-end test, which passes. (2p)
+- The document about the generated and handwritten split is in your repository, as `generation.md`. (1p)
+
+We check these on the commit of your pull request at the deadline, by the file names above. The workflow run has to pass on that very commit: a run that was cancelled or never started, for example because your Actions budget ran out, does not count.
 
 ## Background materials
 
