@@ -16,7 +16,7 @@ In the third phase you will perform various measurements with your implementatio
 
 **`DFA`** computes the whole table of state sets before it sees any input, so matching is one lookup per character no matter how complicated the regex is. The table can be exponentially larger than the regex, which is what the preparation measurement shows and what limits the approach.
 
-**`JAVA_REGEX`** is the regex engine of the Java library, given the same regex translated into its syntax. It is a backtracking engine with a many optimisations, so it is a useful reference for how much a mature implementation of the first algorithm can do.
+**`JAVA_REGEX`** is the regex engine of the Java library, given the same regex translated into its syntax. It is a backtracking engine with many optimisations, so it is a useful reference for how much a mature implementation of the first algorithm can do.
 
 **Measure the construction as well as the matching.** The five differ as much in what they do before they see an input as in what they do with it.
 

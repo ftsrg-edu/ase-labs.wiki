@@ -59,3 +59,5 @@ match(input, 0, end -> end == input.length());
 ## Bounded recursion
 
 Two things keep the recursion finite. A definition may not refer to itself, directly or through other definitions, so following references always reaches a definition that refers to nothing. And every construct except the repetitions either consumes a character or hands the work on to a smaller expression.
+
+The repetitions need one more rule. An iteration that matched the empty string leaves the position where it was, so the next iteration would ask the same question again. A repetition whose body consumed nothing must not iterate again. Without this rule, `('a'?)*` never terminates.

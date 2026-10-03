@@ -38,7 +38,10 @@ Example inputs for our regexes are in `inputs/<Name>`, split by whether they are
 
 ### Provided libraries
 
-We provide two jars with the new skeleton: TODO please describe the two jars, Mathcer interface, etc.
+The skeleton brings two jars in `libs`. Your build uses them as files, for example `implementation(files(rootProject.file("libs/regex-api-1.0.0.jar")))`.
+
+- `regex-api-1.0.0.jar` holds the `Matcher` interface, whose `boolean matches(String input)` says whether the whole input matches the regex. Every generated class implements it, and the application reaches your matchers through it. You should be able to see its JavaDocs and sources if you need to.
+- `regex-reference-1.0.0.jar` holds our own matchers of the five regexes in `regex-patterns`. They will be relevant in the final submission.
 
 ### The code generation
 
@@ -61,7 +64,7 @@ You cannot implement the matching with `java.util.regex` or any other existing r
 
 ### Generated and handwritten code
 
-The main design decision of this phase is where you cut the algorithm into a generated and a handwritten half. Everything that is the same for every regex, such as reading the input or advancing over a constant string, is better written once by hand, in a new subproject of your own for the handwritten part. Everything that follows from the regex itself is what the generator is for. If you generate everything, you copy the same algorithm into every generated class, but if you generate almost nothing, the generated class is only a serialized regex that your handwritten code interprets. The correct solution should strive for a ballance in between.
+The main design decision of this phase is where you cut the algorithm into a generated and a handwritten half. Everything that is the same for every regex, such as reading the input or advancing over a constant string, is better written once by hand, in a new subproject of your own for the handwritten part. Everything that follows from the regex itself is what the generator is for. If you generate everything, you copy the same algorithm into every generated class, but if you generate almost nothing, the generated class is only a serialized regex that your handwritten code interprets. The correct solution should strive for a balance in between.
 
 Write a short document about this decision into `report.md`, about what you decided to generate, what you implemented by hand, why you drew the line there, and what alternatives you considered. The goal is to make the engineering decision explicit.
 
@@ -88,8 +91,8 @@ Please also extend the build job with a matrix strategy, so you test it on vario
 The check-in at the end of this phase is worth 10 points:
 
 - `./gradlew build` succeeds with your template in place, so every regex of the application turns into Java code that compiles. (3p)
-- The application answers correctly for the regex of your team, `Team`, on your inputs in `inputs/Team/match` and `inputs/Team/no-match`, at least one in each, in the end-to-end test of your workflow, which passes. (4p)
-- Your workflow builds the project over several JDK distributions in a matrix build, and runs the packaged application as an end-to-end test, which passes. (2p)
+- You have added an end-to-end test in the workflow, which passes. (3p)
+- Your workflow builds the project over several JDK distributions in a matrix build. (3p)
 - The document about the generated and handwritten split is in `report.md`. (1p)
 
 ## Background materials
