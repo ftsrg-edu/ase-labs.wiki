@@ -86,19 +86,29 @@ Your workflow runs on a budget shared between every team. A single workflow that
 
 - **Do not use Windows or macOS runners.**
 
-- **Do not use larger runners.**
 
-- **Set `timeout-minutes` on every job.**
+Every job is stopped after 45 minutes.
 
-- **Cancel superseded runs** with a `concurrency` group and `cancel-in-progress: true`.
 
 #### Your budget
 
-Each team gets 60 minutes of GitHub Actions a month, which resets on the first along with the organization's own allowance. Your workflow runs whenever you push, and every minute comes out of that. When the budget runs out, Actions is switched off for your repository until the month turns over.
+Each team gets 120 minutes of GitHub Actions a month, which resets on the first of the month. Your workflow runs whenever you push, and every minute comes out of that. When the budget runs out, your next run is cancelled, and Actions is switched off for your repository until the month turns over or we raise your budget.
 
 The comment on your pull request tells you how much is left. If you run out, for example because something genuinely wasted your budget, tell us: we can increase the budget of a team on a case-by-case basis.
 
-We check every repository hourly. If your workflow breaks a rule above, Actions is switched off until you fix it, and comes back by itself once you have.
+We check every run when it starts. If your workflow breaks a rule above, the run is cancelled, Actions is switched off for your repository.
+
+## Check-ins and the Submission
+
+Please work on a separate branch from main in the repository we prepared for your team, and open a pull request into your main branch before the deadline (we disabled your right to push to the main anyway). We review the state of the pull request at the deadline, and give our feedback in it. To ask us for a review of your pull request, comment `/review` on it. Put the screenshots and your documented decisions into the repository as well, and link them in the description of the pull request.
+
+## Testing
+
+The skeleton comes with some tests for the work of each phase, so you can see whether your solution behaves as expected without writing any test code of your own. These tests are minimal, they only check some minor aspects, so do not rely solely on them! You are welcome to extend them yourself.
+
+We also run our own hidden tests. They run every 8 hours, at midnight, 8:00 and 16:00, against the open pull request of each team, and you get the results for each new commit as a new comment on it, so there has to be a pull request open into your main branch by the run you want feedback from. Because our feedback arrives at most every 8 hours, please do not leave your work to the last days before a deadline if you want to receive it.
+
+The results of the hidden tests are not representative of your final grade, they only serve as a hint: passing all of them does not guarantee full points.
 
 ## Use of AI Tools
 

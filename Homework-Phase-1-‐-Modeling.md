@@ -100,18 +100,18 @@ The terminals are already in the grammar file: `ID` is meant for the token and p
 
 ### Team regex
 
-Your team is also assigned a specific regex that you should use as integration tests throughout this project. The regex of your team is described in `REGEX.md` in your repository. Its description is not necessarily over-specified: feel free to decide the details it leaves open, but please document your decisions in your report. This is also the first place where what a regex matches matters, so read the [Regex Semantics](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-Regex-Semantics) page as well.
+Your team is also assigned a specific regex that you should use as integration tests throughout this project. The regex of your team is described in `REGEX.md` in your repository. Its description is not necessarily over-specified: feel free to decide the details it leaves open, but please document your decisions in `report.md`, in the root of your repository. This is also the first place where what a regex matches matters, so read the [Regex Semantics](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-Regex-Semantics) page as well.
 
-Write your team regex both as a regex file in `regex-language/test/valid`, and as an instance model in `regex-metamodel/src/test/refinery/consistent`, so that both of your models are tested on it.
+Write your team regex both as the regex file `regex-language/test/valid/team.regex`, and as the instance model `regex-metamodel/src/test/refinery/consistent/team.problem`, so that both of your models are tested on it.
 
 ## Deliverables
 
 The check-in at the end of this phase is worth 10 points:
 
-- The Gradle project is properly configured for the current phase, `./gradlew build` succeeds, and a GitHub Actions workflow runs it on your pull request. (3p)
-- Your Refinery metamodel loads without errors, it is consistent, at least one example model of a real regex is consistent with it, and you have violating examples for your error predicates. (3p)
-- Your Langium grammar is parsed, it accepts at least three real regex files and rejects at least three invalid regex files in the tests. (3p)
-- The regex of your team is written as a regex file, and the decisions you potentially made are documented in the repository (e.g., `report.md`). (1p)
+- The Gradle project is properly configured for the current phase, and a GitHub Actions workflow runs `./gradlew build` on your pull request, which passes. (3p)
+- Your Refinery metamodel loads without errors, it is consistent, the model of your team regex, `team.problem`, is consistent with it, you have a violating example for each of your error predicates, and the metamodel test passes. (3p)
+- Your Langium grammar is parsed, it accepts at least three real regex files and rejects at least three invalid regex files in the tests, and the grammar test passes. (3p)
+- The regex of your team is written as `team.regex`, and `report.md` documents the decisions you made. (1p)
 
 ## Background materials
 
