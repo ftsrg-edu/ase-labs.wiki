@@ -38,7 +38,7 @@ The project gains further subprojects in the next phases, so write your build lo
 
 You do not have to understand how the plugins in `buildSrc` work, or read their sources at all. Leave them where they are, and keep the names of the catalog entries they look up.
 
-Once the build works, set up continuous integration with GitHub Actions. Your workflow should build the project and run its tests on every push and pull request, following the rules in [Continuous Integration](Homework-Overview#continuous-integration). If you want to try a workflow out without spending your budget, add another *remote* to your local repository owned by your personal GitHub account, where nothing limits you. Feel free to consult an AI chatbot for adding and using multiple remotes for a repository if you need this option. The workflow should keep the coverage reports of a build as workflow *artifacts* so that they can be downloaded afterwards, and the state of the build should be visible in the README of your repository with a status badge.
+Once the build works, set up continuous integration with GitHub Actions. Your workflow should build the project and run its tests on every push, following the rules in [Continuous Integration](Homework-Overview#continuous-integration). If you want to try a workflow out without spending your budget, add another *remote* to your local repository owned by your personal GitHub account, where nothing limits you. Feel free to consult an AI chatbot for adding and using multiple remotes for a repository if you need this option. The workflow should keep the coverage reports of a build as workflow *artifacts* so that they can be downloaded afterwards, and the state of the build should be visible in the README of your repository with a status badge.
 
 ## Task 2: Metamodel and language
 
@@ -63,7 +63,7 @@ You may ignore the character-level details in the Refinery model, such as escapi
 
 When you are ready with the metamodel and you want to generate instances, you will need *scope* limits on the number of generated objects: an overall scope such as `1..50`, so that the generator does not keep adding new regex elements forever, and scopes per class, such as a minimum for the definitions and a maximum for the elements of a character group, which keep the generated models interesting.
 
-Put these limits only where you generate models, for example below your metamodel in the web editor, and never into `regex.refinery` itself. You may save the scope limits in a separate Refinery file. The metamodel also checks your example models (and the example models in our hidden tests), which describe regexes of any size, so do not restrict its multiplicities, such as a character group with `1..4` elements instead of `1..*`.
+Put these limits only where you generate models, for example below your metamodel in the web editor, not into `regex.refinery` itself. You may save the scope limits in a separate Refinery file. The metamodel also checks your example models (and the example models in our hidden tests), which describe regexes of any size, so do not restrict its multiplicities, such as a character group with `1..4` elements instead of `1..*`.
 
 Your metamodel should also not allow the following, using an error predicate and helper predicates if needed:
 
@@ -84,7 +84,7 @@ decision rule addDefinition(@focus Definition def, Reference ref) ==>
     .
 ```
 
-The generation may still be slow, because of the endless copies of character group elements, for example, so you can give this decision rule a higher priority with `@priority(1)` — default priority is 0.
+The generation may still be slow, because of the endless copies of character group elements, for example, so you can give this decision rule a higher priority with `@priority(1)`. The default priority is 0.
 
 Put a screenshot of your domain model and of a few generated instance models into your repository.
 
@@ -96,20 +96,20 @@ The skeleton contains the `regex-language` subproject with everything except the
 
 The terminals are already in the grammar file: `ID` is meant for the token and pattern names, `STRING_LITERAL` for the constant strings, and `CHARACTER` and `ESCAPED_CHARACTER` for the elements of the character groups, where the last two are only recognized between `[` and `]`. Do not rename the grammar or the terminals, as the rest of the subproject relies on their names.
 
-**Tests:** every regex file in `regex-language/test/valid` must be accepted by your grammar, and every regex file in `regex-language/test/invalid` must be rejected. Add at least three accepted and three rejected regex files. However, we encourage you to add much more test files so that you test all "corner cases" of the [Regex Language](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-Regex-Language) specification.
+**Tests:** every regex file in `regex-language/test/valid` must be accepted by your grammar, and every regex file in `regex-language/test/invalid` must be rejected. Add at least three accepted and three rejected regex files. However, we encourage you to add much more tests so that you test all "corner cases" of the [Regex Language](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-Regex-Language) specification.
 
 ### Team regex
 
-Your team is also assigned a specific regex that you should use as integration tests throughout this project. The regex of your team is described in `REGEX.md` in your repository. Its description is not necessarily over-specified: feel free to decide the details it leaves open, but please document your decisions in `report.md`, in the root of your repository. This is also the first place where what a regex matches matters, so read the [Regex Semantics](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-Regex-Semantics) page as well.
+Your team is also assigned a specific regex that you should use as integration tests throughout this project. The regex of your team is described in `REGEX.md` in your repository. Its description is not necessarily over-specified: feel free to decide the details it leaves open, but please document your decisions in `report.md`, in the root of your repository.
 
 Write your team regex both as the regex file `regex-language/test/valid/team.regex`, and as the instance model `regex-metamodel/src/test/refinery/consistent/team.problem`, so that both of your models are tested on it.
 
-## Deliverables
+## Scoring
 
 The check-in at the end of this phase is worth 10 points:
 
 - The Gradle project is properly configured for the current phase, and a GitHub Actions workflow runs `./gradlew build` on your pull request, which passes. (3p)
-- Your Refinery metamodel loads without errors, it is consistent, the model of your team regex, `team.problem`, is consistent with it, you have a violating example for each of your error predicates, and the metamodel test passes. (3p)
+- Your Refinery metamodel loads without errors, it is consistent, the model of your team regex `team.problem` is consistent with it, you have a violating example for each of your error predicates, and the metamodel test passes. (3p)
 - Your Langium grammar is parsed, it accepts at least three real regex files and rejects at least three invalid regex files in the tests, and the grammar test passes. (3p)
 - The regex of your team is written as `team.regex`, and `report.md` documents the decisions you made. (1p)
 

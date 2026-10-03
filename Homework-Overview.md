@@ -16,15 +16,17 @@ pattern integer = positive | '-' positive | '0'
 main integer
 ```
 
-On a high-level, there are two kinds of definitions (*token* and *pattern*), and a reference to the *main* pattern that is the top-level pattern to be matched. The syntax of these files is described on the [Regex Language](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-Regex-Language) page, and what they match on the [Regex Semantics](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-Regex-Semantics) page. These two pages are the specification of the domain: your grammar, your metamodel and your matchers all have to follow them.
+On a high-level, there are two kinds of definitions (*token* and *pattern*), and a reference to the *main* pattern that is the top-level pattern to be matched. The syntax of these files and what they match are described on the [Regex Language](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-Regex-Language) page, which is the specification of the domain: your grammar, your metamodel and your matchers all have to follow them.
 
-## What You Will Build
+## Goal
 
 By the end of the semester, your repository will be a single Gradle project that turns a regex file into Java code that matches inputs against it:
 
 ```text
 regex file -> Langium parser -> model -> Jinja template -> Java code -> regex application
 ```
+
+Your final task will be to run bencmarks over the generated regexes comparing them to different generated algorithms.
 
 The project contains the following main components:
 
@@ -38,7 +40,7 @@ The project contains the following main components:
   ```
 
   It prints `true` if the regex matches the whole content of the file, and `false` otherwise.
-- A **GitHub Actions workflow** for continuous integration. It has to follow the rules in [Continuous Integration](#continuous-integration), otherwise we cannot run it.
+- A **GitHub Actions workflow** for continuous integration. It has to follow the rules in [Continuous Integration](#continuous-integration).
 - **Benchmarks and an analysis** that compare your matchers with the reference implementations we provide.
 - A **report** where you document the main design decisions and outcomes of the project.
 
@@ -54,7 +56,7 @@ You can get a total of 50 points for the homework:
 
 The check-in points are awarded based on the presence of the deliverables of that phase, and whether they are more-or-less suitable for the tasks that follow. Quality is not scored strictly there. The 30 points of the submission are awarded based on the finished project as a whole: its completeness and the quality of your work.
 
-The check-ins are optional: if you skip one, you only lose its points, and you can still earn the 30 points of the submission. You also lose our feedback, so the rest of your work goes on without a review, which makes a good submission considerably harder. This is why we strongly suggest doing both check-ins.
+The check-ins are optional: if you skip one, you only lose its points, but you can still earn the 30 points of the submission. You also lose our feedback, so the rest of your work goes on without a review, which makes a good submission considerably harder. This is why we strongly suggest doing both check-ins.
 
 Each deadline has a *late deadline* exactly one week later. However, you will get a 20% reduction of the points of that phase, and you will need to pay the late submission special procedure fee according to university regulations.
 
@@ -62,21 +64,21 @@ You need to obtain at least 40% of points in the final submission (12 out of 30)
 
 ## Check-ins and the Submission
 
-Please work on a separate branch from main in the repository we prepared for your team, and open a pull request into your main branch before the deadline (we disabled your right to push to the main anyway). We review the state of the pull request at the deadline, and give our feedback in it. Put the screenshots and your documented decisions into the repository as well, and link them in the description of the pull request.
+Please work on a separate branch from main in the repository we prepared for your team, and open a pull request into your main branch before the deadline (we disabled your right to push to the main anyway). We review the state of the pull request at the deadline, and give our feedback in it. Comment `/review` on your pull request when submitting. Put the screenshots and your documented decisions into the repository as well, and link them in the description of the pull request.
 
 ## Testing
 
 The skeleton comes with some tests for the work of each phase, so you can see whether your solution behaves as expected without writing any test code of your own. These tests are minimal, they only check some minor aspects, so do not rely solely on them! You are welcome to extend them yourself.
 
-We also run our own hidden tests. They run once a night against the open pull request of each team, and you get the results as a comment on it, so there has to be a pull request open into your main branch by the night you want feedback from. Because our feedback arrives at most once a day, please do not leave your work to the last days before a deadline if you want to receive it.
+We also provide some hidden tests, the results should provide a glance at the completeness of your work. They run every 8 hours, at midnight, 8:00 and 16:00, against the latest open pull request of each team. Because our feedback arrives at most every 8 hours, please do not leave your work to the last days before a deadline if you want to receive it.
 
 The results of the hidden tests are not representative of your final grade, they only serve as a hint: passing all of them does not guarantee full points.
 
 ## Continuous Integration
 
-Your workflow runs on a budget shared between every team. A single workflow that asks for expensive hardware eats into what everyone else gets, so please keep to the following:
+The implemented continuous integration workflows must follow the following rules:
 
-- **Choose the runner with the organization variable, and nothing else.** Write
+- **Choose the runner with the organization variable.** Write
 
   ```yaml
   runs-on: ${{ vars.ASE_RUNNER }}
@@ -84,31 +86,18 @@ Your workflow runs on a budget shared between every team. A single workflow that
 
   This lets us move every team onto different hardware at once, without you touching your workflow.
 
-- **Do not use Windows or macOS runners.**
-
+- **Use the `temurin`, `zulu`, `corretto` or `microsoft` JDK distribution in `actions/setup-java`.**
 
 Every job is stopped after 45 minutes.
 
 
-#### Your budget
+#### Action budget
 
-Each team gets 120 minutes of GitHub Actions a month, which resets on the first of the month. Your workflow runs whenever you push, and every minute comes out of that. When the budget runs out, your next run is cancelled, and Actions is switched off for your repository until the month turns over or we raise your budget.
+Each team gets 120 minutes of GitHub Actions a month, which resets on the first of the month. When the budget runs out, your next run is cancelled, and Actions is switched off for your repository until the month turns over or we raise your budget.
 
-The comment on your pull request tells you how much is left. If you run out, for example because something genuinely wasted your budget, tell us: we can increase the budget of a team on a case-by-case basis.
+The comment on your pull request tells you how much is left. If you run out, because something genuinely wasted your budget, tell us: we can increase the budget of a team on a case-by-case basis.
 
-We check every run when it starts. If your workflow breaks a rule above, the run is cancelled, Actions is switched off for your repository.
-
-## Check-ins and the Submission
-
-Please work on a separate branch from main in the repository we prepared for your team, and open a pull request into your main branch before the deadline (we disabled your right to push to the main anyway). We review the state of the pull request at the deadline, and give our feedback in it. To ask us for a review of your pull request, comment `/review` on it. Put the screenshots and your documented decisions into the repository as well, and link them in the description of the pull request.
-
-## Testing
-
-The skeleton comes with some tests for the work of each phase, so you can see whether your solution behaves as expected without writing any test code of your own. These tests are minimal, they only check some minor aspects, so do not rely solely on them! You are welcome to extend them yourself.
-
-We also run our own hidden tests. They run every 8 hours, at midnight, 8:00 and 16:00, against the open pull request of each team, and you get the results for each new commit as a new comment on it, so there has to be a pull request open into your main branch by the run you want feedback from. Because our feedback arrives at most every 8 hours, please do not leave your work to the last days before a deadline if you want to receive it.
-
-The results of the hidden tests are not representative of your final grade, they only serve as a hint: passing all of them does not guarantee full points.
+We check every run when it starts. If your workflow breaks a rule above, the run is cancelled, and Actions is switched off for your repository until you fix the issues.
 
 ## Use of AI Tools
 
@@ -117,11 +106,11 @@ The homework is meant to be your own work, so AI assistants (ChatGPT, Claude, Co
 If any code, configuration or text in your repository was produced or substantially changed by an AI tool, you have to disclose it:
 
 - mark every such file with a comment `AI-ASSISTED: <tool>` near its top, and
-- add an entry to `AI-USAGE.md` in the root of your repository, describing which tool you used, a short summary of your prompts, what the tool did, and in which files.
+- add an entry to `AI-USAGE.md` in the root of your repository.
 
 The skeleton contains `AGENTS.md` and `CLAUDE.md` files that tell AI coding agents about these rules. Do not remove or modify them.
 
-Disclosed AI use is not penalized automatically, but we score what you did yourself. Undisclosed AI use, or removing these markers or files, counts as a breach of the rules, just like copying another team's solution.
+Disclosed AI use is not penalized automatically, but we only score what you did yourself. Undisclosed AI use, or removing these markers or files, counts as plagiarism, just like copying another team's solution.
 
 ## Oral Defense
 
