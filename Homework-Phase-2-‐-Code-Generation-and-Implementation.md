@@ -72,7 +72,15 @@ We suggest getting the pipeline running before you design anything, with a templ
 
 ### Writing the template
 
-Your template sees the parsed regex as `model.root` and the name of the regex file as `model.name`, and the package to generate into as `package`. The parsed regex is the JSON form of the model of your grammar, so read the files in `regex-patterns/build/generated/models` to see what you are working with. A few reminders of Jinja:
+In the practice, a TypeScript generator turned the parsed workflow into a JSON tailored to the template, with every name and type already computed. The generator of the homework is more generic: it works with any Langium language, so your template receives the parsed model exactly as Langium writes it. Writing a preprocessor for your own grammar is outside the scope of the homework, so the template has to work with this raw form directly.
+
+Your template sees the parsed regex as `model.root`, the name of the regex file as `model.name`, and the package to generate into as `package`. Read the files in `regex-patterns/build/generated/models` to see what you are working with. Next to the properties of your grammar, you will find a few things added by Langium, which you can read like any other property:
+
+- `$type` is the name of the type of an object, which is the rule that parsed it, or the type set in an action of your grammar. This is how you tell apart the alternatives of a rule.
+- A cross-reference is not the referenced object itself, but an object with two properties: `$refText`, the name as written in the regex file, and `$ref`, the path of the referenced object within the model.
+- A property that the parser did not assign is left out, except lists, which are written empty, and `?=` properties, which are written as `false`.
+
+A few reminders of Jinja:
 
 - An unknown variable is an error, so optional properties need `{% if x is defined %}` around them.
 - Regexes contain characters that cannot be written into Java code as they are, such as the quote or the backslash. The `java_string` and `java_char` filters turn a value into a Java literal.
