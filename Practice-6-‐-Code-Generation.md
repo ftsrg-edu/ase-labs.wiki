@@ -23,10 +23,10 @@ Regular text: Information related to the laboratory.
 
 🔍 You should do some research to continue.
 
-## Supplemantery Materials
+## Supplementary Materials
 
- - https://jinja.palletsprojects.com/en/3.1.x/
- - https://www.python.org/
+ - https://jinja.palletsprojects.com/en/stable/templates/
+ - https://github.com/HubSpot/jinjava
 
 ## Running example
 
@@ -155,7 +155,7 @@ The first step is to identify the repeating patterns. This has already been docu
     ```Jinja2
     {%- for worker in workers %}
     var {{ worker.name }} = new {{ worker.type }}Worker(
-            {%- if worker.arguments -%}
+            {%- if worker.arguments is defined -%}
             {%- for argument in worker.arguments -%}
             {{ argument }}
             {%- if not loop.last -%}, {% endif -%}
@@ -167,32 +167,23 @@ The first step is to identify the repeating patterns. This has already been docu
     addWorker({{ worker.name }});
     {%- endfor %}
     ```
- - Add Worker declarations and additions
+ - Add macros for the repeating parts. The channels of the input pins and the channels between workers are the same Java statement, and pin references appear several times. Instead of copying them, define each once as a macro at the top of the template, and call it like a function:
     ```Jinja2
-    {%- for worker in workers %}
-    var {{ worker.name }} = new {{ worker.type }}Worker(
-            {%- if worker.arguments -%}
-            {%- for argument in worker.arguments -%}
-            {{ argument }}
-            {%- if not loop.last -%}, {% endif -%}
-            {%- endfor -%}
-            {%- endif -%}
-    );
-    {%- endfor %}
-    {% for worker in workers %}
-    addWorker({{ worker.name }});
-    {%- endfor %}
+    {%- macro pin(worker, name) %}{{ worker }}.{{ name }}Pin{% endmacro %}
+    {%- macro inputChannel(in_pin) %}input{{ in_pin.name | capitalize }}{% endmacro %}
+    {%- macro declareChannel(name, from, to) %}var {{ name }} = new Channel<>({{ from }}, {{ to }});{% endmacro -%}
     ```
+    💡 A macro can also call itself (recurse), which is how you generate code from a model that nests, such as a tree.
  - Add Channel related code
     ```Jinja2
     {% for in_pin in inPins %}
-    var input{{ in_pin.name | capitalize }} = new Channel<>({{ in_pin.name }}, {{ in_pin.worker }}.{{ in_pin.pin }}Pin);
+    {{ declareChannel(inputChannel(in_pin), in_pin.name, pin(in_pin.worker, in_pin.pin)) }}
     {%- endfor %}
     {% for in_pin in inPins %}
-    addChannel(input{{ in_pin.name | capitalize }});
+    addChannel({{ inputChannel(in_pin) }});
     {%- endfor %}
     {% for channel in channels %}
-    var {{ channel.name }} = new Channel<>({{ channel.fromWorker }}.outputPin, {{ channel.toWorker }}.{{ channel.toPin }}Pin);
+    {{ declareChannel(channel.name, pin(channel.fromWorker, 'output'), pin(channel.toWorker, channel.toPin)) }}
     {%- endfor %}
     {% for channel in channels %}
     addChannel({{ channel.name }});
