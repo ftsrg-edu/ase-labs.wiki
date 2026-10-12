@@ -64,7 +64,7 @@ You need to obtain at least 40% of points in the final submission (12 out of 30)
 
 ## Check-ins and the Submission
 
-Please work on a separate branch from main in the repository we prepared for your team, and open a pull request into your main branch before the deadline (we disabled your right to push to the main anyway). We review the state of the pull request at the deadline, and give our feedback in it. Comment `/review` on your pull request when submitting. Put the screenshots and your documented decisions into the repository as well, and link them in the description of the pull request.
+Please work on a separate branch from main in the repository we prepared for your team, and open a pull request into your main branch before the deadline (we disabled your right to push to the main anyway). We review the state of the pull request at the deadline, and give our feedback in it. To request a review, please comment `/review` on your pull request. Put the screenshots and your documented decisions into the repository as well, and link them in the description of the pull request.
 
 ## Testing
 
