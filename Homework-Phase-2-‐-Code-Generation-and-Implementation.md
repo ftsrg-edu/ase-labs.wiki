@@ -45,7 +45,7 @@ The skeleton brings two jars in `libs`. Your build uses them as files, for examp
 
 ### The code generation
 
-Apply `hu.bme.mit.ftsrg.ase.regex-generator` to `regex-patterns`, and give it two dependencies: `language`, the subproject of your grammar, whose command-line interface parses the regex files, and `generator`, the `regex-generator` subproject of the skeleton, which holds your template.
+Apply `hu.bme.mit.ftsrg.ase.regex-generator` to `regex-patterns`, and give it two dependencies: `language`, the subproject of your grammar, whose command-line interface parses the regex files, and `generator`, the `regex-generator` subproject of the skeleton, which holds your Jinja template.
 
 ```kotlin
 dependencies {
@@ -60,7 +60,7 @@ Every `<Name>.regex` file in `src/main/regex` then becomes the class `<Name>` in
 
 Implement the matching with recursive backtracking described in [Regex Matching](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-Regex-Matching).
 
-You cannot implement the matching with `java.util.regex` or any other existing regex engine, but you may use one in your tests to check your own implementation.
+You cannot implement the matching with `java.util.regex` or any other existing regex engine, but you may use one in your tests to check your own implementation (even reusing an existing regex engine for the task is non-trivial as we have our own regular expression semantics and syntax that does not exactly follow that of existing regex engines).
 
 ### Generated and handwritten code
 
@@ -68,7 +68,7 @@ The main design decision of this phase is where you cut the algorithm into a gen
 
 Write a short document about this decision into `report.md`, about what you decided to generate, what you implemented by hand, why you drew the line there, and what alternatives you considered. The goal is to make the engineering decision explicit.
 
-We suggest getting the pipeline running before you design anything, with a template that generates almost nothing, such as a matcher that always answers `false`. From then on you can develop the generator and the matching against a build that already works. You should first write the Java code of one of the regexes by hand, exactly as you want the generator to produce it, and then incrementally write the generator based on that, similarly to how it was done during practice. Writing a template is much easier when you can see the result you are aiming for.
+We suggest getting the code generation pipeline running before you design anything, with a template that generates almost nothing, such as a matcher that always answers `false`. From then on you can develop the generator and the matching against a build that already works. You should first write the Java code of one of the regexes by hand, exactly as you want the generator to produce it, and then incrementally write the generator based on that, similarly to how it was done during practice. Writing a template is much easier when you can see the result you are aiming for.
 
 ### Writing the template
 
@@ -92,15 +92,15 @@ A few reminders of Jinja:
 
 The current CI only runs the Gradle build on a single JDK distribution, and also does not exercise the cli application itself. Please add a new job that reads the built artifact from the build job, and runs the cli directly with a few known inputs-outputs.
 
-Please also extend the build job with a matrix strategy, so you test it on various JDK distributions. Make sure to only upload artifacts from exactly one run of the matrix.
+Please also extend the build job with a matrix strategy, so you test it on various JDK distributions (two different distributions are enough to include in the matrix build). Make sure to only upload artifacts from exactly one run of the matrix.
 
 ## Scoring
 
 The check-in at the end of this phase is worth 10 points:
 
-- `./gradlew build` succeeds with your template in place, so every regex of the application turns into Java code that compiles. (3p)
+- `./gradlew build` succeeds with your template in place, so every regex of the application turns into Java code that compiles. (4p)
 - You have added an end-to-end test in the workflow, which passes. (3p)
-- Your workflow builds the project over several JDK distributions in a matrix build. (3p)
+- Your workflow builds the project over several JDK distributions in a matrix build. (2p)
 - The document about the generated and handwritten split is in `report.md`. (1p)
 
 ## Background materials
