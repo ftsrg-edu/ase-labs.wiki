@@ -63,9 +63,9 @@ You may ignore the character-level details in the Refinery model, such as escapi
 
 When you are ready with the metamodel and you want to generate instances, you will need *scope* limits on the number of generated objects: an overall scope such as `1..50`, so that the generator does not keep adding new regex elements forever, and scopes per class, such as a minimum for the definitions and a maximum for the elements of a character group, which keep the generated models interesting.
 
-Put these limits only where you generate models, for example below your metamodel in the web editor, not into `regex.refinery` itself. You may save the scope limits in a separate Refinery file. The metamodel also checks your example models (and the example models in our hidden tests), which describe regexes of any size, so do not restrict its multiplicities, such as a character group with `1..4` elements instead of `1..*`.
+Put these limits only where you generate models, for example below your metamodel in the web editor, not into `regex.refinery` itself. You may save the scope limits in a separate Refinery file. The metamodel also checks your example models, which describe regexes of any size, so do not restrict its multiplicities, such as a character group with `1..4` elements instead of `1..*`.
 
-Your metamodel should also not allow the following, using an error predicate and helper predicates if needed:
+Your metamodel should also not allow the following, using an error predicate and helper predicates if needed, even though the grammar accepts them:
 
 - an unused pattern or token definition, which is not reachable from the main pattern via references, and
 - a circular reference between pattern definitions, where a pattern refers to itself, directly or through other patterns.
@@ -95,6 +95,8 @@ Put a screenshot of your domain model and of a few generated instance models int
 The skeleton contains the `regex-language` subproject with everything except the grammar, so you only write the parser rules in `regex-language/src/regex.langium`. The README of the subproject describes the other files, and how to try out your language in VSCode.
 
 The terminals are already in the grammar file: `ID` is meant for the token and pattern names, `STRING_LITERAL` for the constant strings, and `CHARACTER` and `ESCAPED_CHARACTER` for the elements of the character groups, where the last two are only recognized between `[` and `]`. Do not rename the grammar or the terminals, as the rest of the subproject relies on their names.
+
+The grammar does not have to reject two definitions with the same name, a recursion, or a range whose ends are in the wrong order, as parser rules cannot express these.
 
 **Tests:** every regex file in `regex-language/test/valid` must be accepted by your grammar, and every regex file in `regex-language/test/invalid` must be rejected. Add at least three accepted and three rejected regex files. However, we encourage you to add much more tests so that you test all "corner cases" of the [Regex Language](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-Regex-Language) specification.
 
