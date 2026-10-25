@@ -70,7 +70,7 @@ Please work on a separate branch from main in the repository we prepared for you
 
 The skeleton comes with some tests for the work of each phase, so you can see whether your solution behaves as expected without writing any test code of your own. These tests are minimal, they only check some minor aspects, so do not rely solely on them! You are welcome to extend them yourself.
 
-We also provide some hidden tests, the results should provide a glance at the completeness of your work. They run every 8 hours, at midnight, 8:00 and 16:00, against the most recently updated open pull request of each team. Because our feedback arrives at most every 8 hours, please do not leave your work to the last days before a deadline if you want to receive it.
+We also provide some hidden tests, the results should provide a glance at the completeness of your work. They run every 8 hours, at 0:15, 8:15 and 16:15, against the most recently updated open pull request of each team. Because our feedback arrives at most every 8 hours, please do not leave your work to the last days before a deadline if you want to receive it.
 
 The results of the hidden tests are not representative of your final grade, they only serve as a hint: passing all of them does not guarantee full points.
 
