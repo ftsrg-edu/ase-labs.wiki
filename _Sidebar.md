@@ -19,6 +19,7 @@
 * [Homework Overview](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-Overview)
 * [Homework Phase 1 ‐ Modeling](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-Phase-1-%E2%80%90-Modeling)
 * [Regex Language](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-Regex-Language)
+* [Homework Phase 2 - Code Generation](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-Phase-2-%E2%80%90-Code-Generation-and-Implementation)
 
 ## Exams
 
