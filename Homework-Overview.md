@@ -121,3 +121,4 @@ We may ask any team for an oral defense of their homework, where you explain and
 Here are the detailed task descriptions:
 
 - [Phase 1](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-Phase-1-%E2%80%90-Modeling)
+- [Phase 2](https://github.com/ftsrg-edu/ase-labs/wiki/Homework-Phase-2-%E2%80%90-Code-Generation-and-Implementation)
