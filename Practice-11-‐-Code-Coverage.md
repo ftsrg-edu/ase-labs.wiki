@@ -4,7 +4,7 @@ Code Coverage
 
 * Download the project ```https://github.com/ftsrg-edu/ase-labs.git```.
 
-* Switch to branch ```practice-2b-end```.
+* Switch to branch ```practice-2-done```.
 
 * initiate Gradle build. Wait for indexing to finish.
 
@@ -31,11 +31,11 @@ Code Coverage
 
  * **Read** the [introduction](https://randoop.github.io/randoop/manual/index.html#Introduction) and [stages of test generation](https://randoop.github.io/randoop/manual/index.html#generation_stages) sections of Randoop's manual to get a quick overview about the tool.
 
- * Download the latest version of *randoop-all* jar from the [releases](https://github.com/randoop/randoop/releases). As of now, it is `randoop-all-4.3.3.jar`.
+ * Download the latest version of *randoop-all* jar from the [releases](https://github.com/randoop/randoop/releases). As of now, it is `randoop-all-4.3.4.jar`.
 
  * Set an environment variable pointing to the downloaded jar file.    
    ```
-   export RANDOOP_JAR=/home/.../randoop-all-4.3.3.jar
+   export RANDOOP_JAR=/home/.../randoop-all-4.3.4.jar
    ```
 
  * Run the following command to print the help message for generating tests in order to check that everything is working so far.
@@ -47,8 +47,15 @@ Code Coverage
 
 ### Generating tests
 
- * Use the practice-2b-end branch of the `ase-labs` repository.
+ * Use the randoop-tutorial project in practice-2-done branch of the `ase-labs` repository.
  
+ * The tutorial contains the implementation of MyInteger.java, which has an add, equals and multiply methods among others. The tutorial has several steps, where different versions of MyInteger is copied to the source folder.
+
+ * Move to the first part of the tutorial.
+ ```
+  ./gradlew first
+ ```
+
  * Run the existing manually created tests:
  ```
   ./gradlew test
@@ -73,7 +80,10 @@ Code Coverage
    * What are the test checking?
    * Find the problem in the implementation!
 
-
+ * Use the following command to load a fixed version of the implementation.
+```
+  ./gradlew second
+```
  * See the fix in the source of the implementation and run the tests again to validate the fixes.
 
 
