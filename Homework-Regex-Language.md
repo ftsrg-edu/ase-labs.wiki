@@ -32,8 +32,8 @@ The characters that have a syntactic role in a character group must be escaped: 
 A pattern definition is the `pattern` keyword, a name, an equals sign and an expression. Expressions are built the following ways:
 
 - A base expression is either a reference to a token or a pattern by its name, a constant string, a character group, or the dot `.`.
-- An *alternation* is `expr1 | expr2 | ... | exprN`.
-- A *concatenation* is `expr1 expr2 ... exprN`.
+- An *alternation* is `expr1 | expr2 | ... | exprN` (where 1 ≤ N).
+- A *concatenation* is `expr1 expr2 ... exprN` (where 1 ≤ N).
 - A single *qualifier* can be used after a base expression or a parenthesized expression: `expr?`, `expr*` and `expr+`. To use several qualifiers, add parentheses, for example `('a'?)*`.
 - Parentheses can be used around expressions: `(expr)`. Without parentheses, the precedence is *alternation* < *concatenation* < *qualifier*, so `'a' 'bc'+ | [A-Z] .?` is the same as `('a' ('bc'+)) | ([A-Z] (.?))`.
 
