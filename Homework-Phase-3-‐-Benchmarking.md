@@ -63,27 +63,21 @@ jmh {
 
 ## Task 2: Conclusions and final report
 
-Write the report as a Jupyter notebook that produces its own tables and plots with pandas and matplotlib, the way [Practice 9](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-9-%E2%80%90-Data-analysis) does.
-
-Commit the notebook as an `.ipynb` file with its output cells saved so that it can be read without running it. Writing it in Colab is fine, but a copy in someone's Drive is not a delivery: download it into the repository.
+Analyze the results and draw your conclusions in a Jupyter notebook, the way [Practice 9](https://github.com/ftsrg-edu/ase-labs/wiki/Practice-9-%E2%80%90-Data-analysis) does. Commit the notebook as an `.ipynb` file with its output cells saved so that it can be read without running it.
 
 Please also move everything over into the notebook from `report.md`:
 
 - The screenshots of your Refinery domain model and of a few generated instance models, from the first phase.
 - The final architecture, and where the line falls between your generated and your handwritten code.
 - The three questions, and the setup you answered them with: machine, JDK, JMH parameters, and which regexes and inputs you used.
-- The results, as plots or tables, on a logarithmic scale where the values span orders of magnitude, together with the combinations that produced no result.
-- What the numbers mean: what in an algorithm explains where it wins and where it loses, and where your matcher differs from ours.
-- The threats to validity: what could make your conclusions wrong.
-- What changed since the earlier phases, and what you would do differently if the regexes were much larger.
-
-## The final state
-
-You may change anything from the earlier phases, and we encourage it, please implement any feedback from the previous check-in points.
+- The results, as plots or tables, together with the combinations that produced no result.
+- An interpretation of your results.
 
 ## Scoring
 
-TODO: we need to specify these.
+In the final submission we score the whole homework for a total sum of 30 points, mainly focusing on the metamodel, code generation, and benchmarking you did.
+
+You may change anything from the earlier phases. Please implement all feedback from the previous check-in points.
 
 ## Background materials
 
