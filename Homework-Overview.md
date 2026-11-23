@@ -26,7 +26,7 @@ By the end of the semester, your repository will be a single Gradle project that
 regex file -> Langium parser -> model -> Jinja template -> Java code -> regex application
 ```
 
-Your final task will be to run benchmarks over the generated regexes comparing them to different generated algorithms.
+Your final task will be to run benchmarks over the generated regexes comparing them to our reference matchers of several algorithms.
 
 The project contains the following main components:
 
@@ -36,7 +36,7 @@ The project contains the following main components:
 - The **`regex` command-line application**, which contains a compiled matcher for each regex file of the project, and matches its standard input against the regex you name:
 
   ```shell
-  regex Email < input.txt
+  regex Arithmetic < input.txt
   ```
 
   It prints `true` if the regex matches the whole content of the file, and `false` otherwise.
@@ -70,7 +70,7 @@ Please work on a separate branch from main in the repository we prepared for you
 
 The skeleton comes with some tests for the work of each phase, so you can see whether your solution behaves as expected without writing any test code of your own. These tests are minimal, they only check some minor aspects, so do not rely solely on them! You are welcome to extend them yourself.
 
-We also provide some hidden tests, the results should provide a glance at the completeness of your work. They run every 8 hours, at 0:15, 8:15 and 16:15, against the most recently updated open pull request of each team. Because our feedback arrives at most every 8 hours, please do not leave your work to the last days before a deadline if you want to receive it.
+We also provide some hidden tests, the results should provide a glance at the completeness of your work. They run every 8 hours, at 0:15, 8:15 and 16:15, against the head of every open pull request of each team. Because our feedback arrives at most every 8 hours, please do not leave your work to the last days before a deadline if you want to receive it.
 
 The results of the hidden tests are not representative of your final grade, they only serve as a hint: passing all of them does not guarantee full points.
 
@@ -88,16 +88,18 @@ The implemented continuous integration workflows must follow the following rules
 
 - **Use the `temurin`, `zulu`, `corretto` or `microsoft` JDK distribution in `actions/setup-java`.**
 
+- **Do not use job or service containers (`container` and `services`).** The runner does not provide them.
+
 Every job is stopped after 45 minutes.
 
 
 #### Action budget
 
-Each team gets 120 minutes of GitHub Actions a month, which resets on the first of the month. When the budget runs out, your next run is cancelled, and Actions is switched off for your repository until the month turns over or we raise your budget.
+Each team gets 240 minutes of GitHub Actions a month, which resets on the first of the month. When the budget runs out, your next run is cancelled, and Actions is switched off for your repository until the month turns over or we raise your budget.
 
 The comment on your pull request tells you how much is left. If you run out, because something genuinely wasted your budget, tell us: we can increase the budget of a team on a case-by-case basis.
 
-We check every run when it starts. If your workflow breaks a rule above, the run is cancelled, and Actions is switched off for your repository until you fix the issues.
+We check every run when it starts. If your workflow breaks a rule above, the run is cancelled, and a comment tells you why.
 
 ## Use of AI Tools
 

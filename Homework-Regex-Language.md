@@ -47,7 +47,7 @@ The `main` entry is the `main` keyword and the name of a pattern. A regex file c
 - Two definitions cannot have the same name.
 - The definitions may come in any order, and the `main` entry may stand between them. A definition may refer to another definition that comes later.
 - No definition may refer to itself, either directly or through other definitions (i.e. there is no recursion).
-- A definition that nothing refers to is allowed.
+- A definition that nothing refers to is allowed, although the metamodel of Phase 1 rejects it.
 
 ## Comments and Characters
 

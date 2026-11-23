@@ -28,7 +28,7 @@ Answer three questions with your measurements.
 - How do the algorithms compare, and where does each stop being usable?
 - How many inputs does a matcher have to answer before an expensive construction pays off?
 
-Measure over the regexes in `regex-patterns` and every input in `inputs`, matching and not matching alike. The five regexes were chosen to behave differently from one another, and have different complexity to them.
+Measure over the five regexes we provide and every input in `inputs`, matching and not matching alike. The five regexes were chosen to behave differently from one another, and have different complexity to them.
 
 ### Matchers never matching
 

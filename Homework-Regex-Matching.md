@@ -27,7 +27,7 @@ The individual constructs are then relatively simple. Starting at position `p`:
 - `e?` tries `e`, and nothing at all: it succeeds if any of the two options succeed.
 - `e*` tries `e` followed by `e*` again, and alternatively tries nothing at all. `e+` tries `e` once followed by `e*`.
 
-Only the concatenation and the repetitions grow the remainder, and only they can backtrack. Everything else either fits at its position or does not. Matching nothing (in `e?` or `e*`) always succeeds at each position.
+Only the concatenation and the repetitions grow the remainder, and only the alternation and the qualifiers have more than one way to match. Everything else either fits at its position or does not. Matching nothing (in `e?` or `e*`) always succeeds at each position.
 
 ## Expressing this in Java
 

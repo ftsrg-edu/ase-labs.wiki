@@ -27,7 +27,7 @@ The application in `regex-cli` matches its standard input against the regex you 
 
 ```shell
 ./gradlew :regex-cli:installDist
-regex-cli/build/install/regex/bin/regex Email < input.txt
+regex-cli/build/install/regex/bin/regex Arithmetic < input.txt
 ```
 
 It prints `true` and exits with 0 if the regex matches the whole input, prints `false` and exits with 1 if it does not, and exits with 2 on wrong arguments, unknown regexes and errors. The regexes it knows are the `.regex` files in `regex-patterns/src/main/regex`, which already holds a few of ours and is where the regex of your team belongs as well, as `Team.regex`.
