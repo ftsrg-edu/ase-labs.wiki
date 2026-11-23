@@ -88,7 +88,7 @@ The generation may still be slow, because of the endless copies of character gro
 
 Put a screenshot of your domain model and of a few generated instance models into your repository.
 
-**Tests:** every model in `regex-metamodel/src/test/refinery/consistent` must be consistent with your metamodel, and every model in `regex-metamodel/src/test/refinery/inconsistent/<name>` must violate the error predicate called `<name>`. Each model is a `.problem` file starting with `import regex.`. Add at least one consistent model, and at least one violating model for each of your error predicates. The tests also check that your metamodel has no errors, and that Refinery can generate a model from it.
+**Tests:** every model in `regex-metamodel/src/test/refinery/consistent` must be consistent with your metamodel, and every model in `regex-metamodel/src/test/refinery/inconsistent/<name>` must violate the error predicate called `<name>`. Each model is a `.problem` file starting with `import regex.`. Add at least one consistent model, and at least one violating model. The tests also check that your metamodel has no errors, and that Refinery can generate a model from it.
 
 ### Langium grammar
 
@@ -111,7 +111,7 @@ Write your team regex both as the regex file `regex-language/test/valid/team.reg
 The check-in at the end of this phase is worth 10 points:
 
 - The Gradle project is properly configured for the current phase, and a GitHub Actions workflow runs `./gradlew build` on your pull request, which passes. (3p)
-- Your Refinery metamodel loads without errors, it is consistent, the model of your team regex `team.problem` is consistent with it, you have a violating example for each of your error predicates, and the metamodel test passes. (3p)
+- Your Refinery metamodel loads without errors, it is consistent, the model of your team regex `team.problem` is consistent with it, you have at least one violating example, and the metamodel test passes. (3p)
 - Your Langium grammar is parsed, it accepts at least three real regex files and rejects at least three invalid regex files in the tests, and the grammar test passes. (3p)
 - The regex of your team is written as `team.regex`, and `report.md` documents the decisions you made. (1p)
 
