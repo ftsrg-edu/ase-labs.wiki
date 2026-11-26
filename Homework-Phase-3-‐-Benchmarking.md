@@ -1,6 +1,6 @@
 # Homework Phase 3: Benchmarking and Final Delivery
 
-*Deadline: 11 Dec 2026 (Friday!)*
+*Deadline: 9 Dec 2026 (Wednesday!)*
 
 In the third phase you will perform various measurements with your implementation and a separate reference implementation we provide. As the final submission, please make sure the project follows the previous phases as well. Your final report should be in a Jupyter Notebook, also containing the benchmark result analysis.
 
