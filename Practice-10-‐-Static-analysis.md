@@ -14,6 +14,8 @@ chmod a+x docker-compose-linux-x86_64
 sudo mv docker-compose-linux-x86_64 /usr/local/bin/docker-compose
 sudo touch /etc/containers/nodocker
 ```
+
+[**▶Video**](https://bmeedu.sharepoint.com/:v:/r/sites/Section_BMEVIMIAC20-HU-2026-27-1/_layouts/15/stream.aspx?id=%2Fsites%2FSection%5FBMEVIMIAC20%2DHU%2D2026%2D27%2D1%2FClass%20Materials%2Fvideos%2F1%5Fdocker%5Finit%2Emp4&share=cQqXO8NoRbpuQK3Ajyo9WtekEgUB%5FWrf2YHj4myAq%2DhX1iE7vw)
 ## Installing SonarQube Community Edition
 
 In this section, we will use `docker-compose` to create our own SonarQube Community Edition server. 
