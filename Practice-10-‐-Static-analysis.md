@@ -15,7 +15,7 @@ sudo mv docker-compose-linux-x86_64 /usr/local/bin/docker-compose
 sudo touch /etc/containers/nodocker
 ```
 
-[**▶Video**](https://bmeedu.sharepoint.com/:v:/r/sites/Section_BMEVIMIAC20-HU-2026-27-1/_layouts/15/stream.aspx?id=%2Fsites%2FSection%5FBMEVIMIAC20%2DHU%2D2026%2D27%2D1%2FClass%20Materials%2Fvideos%2F1%5Fdocker%5Finit%2Emp4)
+[**▶Video - Setting up Docker and SonarQube**](https://bmeedu.sharepoint.com/:v:/r/sites/Section_BMEVIMIAC20-HU-2026-27-1/_layouts/15/stream.aspx?id=%2Fsites%2FSection%5FBMEVIMIAC20%2DHU%2D2026%2D27%2D1%2FClass%20Materials%2Fvideos%2F1%5Fdocker%5Finit%2Emp4)
 ## Installing SonarQube Community Edition
 
 In this section, we will use `docker-compose` to create our own SonarQube Community Edition server. 
@@ -38,6 +38,7 @@ One the server has booted up, configure it as follows:
 1. Open http://localhost:9000 in your browser.
 2. Login with user: `admin` and password: `admin`.
 3. Change the password when prompted (use, e.g., `LaborImage1234!` to satisfy all password rules).
+[**▶Video - First login to SonaQube**](https://bmeedu.sharepoint.com/:v:/r/sites/Section_BMEVIMIAC20-HU-2026-27-1/_layouts/15/stream.aspx?id=%2Fsites%2FSection%5FBMEVIMIAC20%2DHU%2D2026%2D27%2D1%2FClass%20Materials%2Fvideos%2F2%5Fsonar%5Fweb%5F1%2Emp4&share=cQomuE3jMazNTJuuo7M5pOtAEgUBS2lmIIQFvHYQLjfv%2DtVo8A)
 
 # Setting up a sample project
 
@@ -118,7 +119,7 @@ systemProp.sonar.host.url=http://localhost:9000
 systemProp.sonar.projectKey=Shingler
 systemProp.sonar.token=
 ```
-
+[**▶Video - Setting up a sample project**](https://bmeedu.sharepoint.com/:v:/r/sites/Section_BMEVIMIAC20-HU-2026-27-1/_layouts/15/stream.aspx?id=%2Fsites%2FSection%5FBMEVIMIAC20%2DHU%2D2026%2D27%2D1%2FClass%20Materials%2Fvideos%2F3%5Fsonar%5Fweb%5F2%2Emp4&share=cQoOV35jD%2DDkQ5CZUwoOibEHEgUBx5kFa5MI8cNLBWewTbyMlg)
 ## Configuring SonarScanner for the project
 
 1. In the SonarQube web interface, create a local project with display name: `Shingler`, project key: `Shingler`, main branch name: `main`. Use the global setting for new code.
@@ -126,6 +127,8 @@ systemProp.sonar.token=
 3. Save the generated token to the `systemProp.sonar.token` key in `gradle.properties`.
 4. Run `./gradlew build sonar` to build the project and run SonarScanner.
 5. If you reload the web interface, the newly found issues will appear shortly. This may take a while, as SonarQube will also have to perform server-side processing.
+
+[**▶Video - Exploring measures and issues**](https://bmeedu.sharepoint.com/:v:/r/sites/Section_BMEVIMIAC20-HU-2026-27-1/_layouts/15/stream.aspx?id=%2Fsites%2FSection%5FBMEVIMIAC20%2DHU%2D2026%2D27%2D1%2FClass%20Materials%2Fvideos%2F4%5Fsonar%5Fmeasures%5Fissues%2Emp4&share=cQoNQMwS7KsUTLX71RSQo2%2D7EgUBN4V8vVRB4SsoTAK3%5FuT0%5Fg)
 
 > [!WARNING]
 > Saving the Sonar token to the source code is a bad practice for code that is available publicly, as it allows write access to the Sonar server to anyone who can read the code.
@@ -192,6 +195,8 @@ The plugin will be output to `target/sonar-ase-plugin-1.0-SNAPSHOT.jar` in the p
 4. Once the server has booted up again, log in and click "I understand the risk" when installing a new plugin.
 5. Go to Administration > Marketplace > Plugins > Installed. You will see the example plugin here.
 
+[**▶Video - Case study and creating the Sonar plugin**](https://bmeedu.sharepoint.com/:v:/r/sites/Section_BMEVIMIAC20-HU-2026-27-1/_layouts/15/stream.aspx?id=%2Fsites%2FSection%5FBMEVIMIAC20%2DHU%2D2026%2D27%2D1%2FClass%20Materials%2Fvideos%2F5%5Fsonar%5Fcase%5Fstudy%2Emp4&share=cQqs03LUYkNMR44S3khlLtlEEgUBFo%5FhKeSi4QxWs5MWVp7kcg)
+
 ## Creating tests for a new rule
 
 Open https://github.com/ftsrg-edu/ase-labs/blob/e56e43f57997e694f27d7aff5db39ccd7bb2578d/src/test/files/Example.java to add some test cases for the rule. Use a `// Noncompliant` comment to mark lines where an error should be emitted, but do not forget to also add _negative_ test cases where no error should be emitted.
@@ -240,6 +245,8 @@ class ScalarProductWithSelfRuleTest {
 Now the test should not complain about resolving external classes.
 However, it should still fail, since we have not implemented our rule yet.
 
+[**▶Video - Creating tests for the new rule**](https://bmeedu.sharepoint.com/:v:/r/sites/Section_BMEVIMIAC20-HU-2026-27-1/_layouts/15/stream.aspx?id=%2Fsites%2FSection%5FBMEVIMIAC20%2DHU%2D2026%2D27%2D1%2FClass%20Materials%2Fvideos%2F6%5Fsonar%5Fnew%5Frule%2Emp4&share=cQoiCWyiuq73TKhynaz1BI9aEgUBdLQaAcL0eNQdCnsL010K0g)
+
 ## Implementing the new rule
 
 First, modify `ScalarProductWithSelfRule` to visit all `METHOD_INVOCATION` nodes in the Abstract Syntax Tree (AST):
@@ -261,6 +268,8 @@ public class ScalarProductWithSelfRule extends IssuableSubscriptionVisitor {
 }
 ```
 
+[**▶Video - Implementing the new rule - 1**](https://bmeedu.sharepoint.com/:v:/r/sites/Section_BMEVIMIAC20-HU-2026-27-1/_layouts/15/stream.aspx?id=%2Fsites%2FSection%5FBMEVIMIAC20%2DHU%2D2026%2D27%2D1%2FClass%20Materials%2Fvideos%2F7%5Fsonar%5Fimpl%5Fnew%5Frule%5F1%2Emp4&share=cQqUC8bt9KntQKBGIKPikGRfEgUBvcn1tjlOp6aTsZiY2ls1Gg)
+
 Add a breakpoint to the `visitNode` method and use a debugger to discover the SonarJava analysis API and implement your rule. Evaluating expressions in the debugger is especially helpful to explore the structure of the AST and the available operations.
 
 Besides the AST itself, you can use [semantic information](https://github.com/SonarSource/sonar-java/tree/7.16.0.30901/java-frontend/src/main/java/org/sonar/plugins/java/api/semantic) from SonarJava provided by the `Symbol` and `MethodSymbol` classes. This information is resolved from the analysis classpath (the `lib` and `logic` libraries in our example).
@@ -273,6 +282,8 @@ You can run the test to verify whether your rule works correctly.
 ### Registering the new rule
 
 Add the `ScalarProductWithSelfRule` to the `RulesList`. Should it run in the `main` source set, in the `test` source set, or in both?
+
+[**▶Video - Implementing the new rule - 1**](https://bmeedu.sharepoint.com/:v:/r/sites/Section_BMEVIMIAC20-HU-2026-27-1/_layouts/15/stream.aspx?id=%2Fsites%2FSection%5FBMEVIMIAC20%2DHU%2D2026%2D27%2D1%2FClass%20Materials%2Fvideos%2F8%5Fsonar%5Fimpl%5Fnew%5Frule%5F2%2Emp4&share=cQqRlImU7L5UQrgVy%2DkuS2ZaEgUBpFJNoes%5FB3f13BO7rJFTZQ)
 
 ## Trying out the plugin
 
@@ -299,6 +310,8 @@ The plugin will be output to `target/sonar-ase-plugin-1.0-SNAPSHOT.jar` in the p
     ./gradlew build sonar
     ```
 9. After SonarQube finishes processing, you may see the new issues appearing in the Sonar web interface. Are they reported in the places where you have expected?
+
+[**▶Video - Trying out the new plugin**](https://bmeedu.sharepoint.com/:v:/r/sites/Section_BMEVIMIAC20-HU-2026-27-1/_layouts/15/stream.aspx?id=%2Fsites%2FSection%5FBMEVIMIAC20%2DHU%2D2026%2D27%2D1%2FClass%20Materials%2Fvideos%2F9%5Fextend%5Fsonar%5Fwith%5Fnew%5Frule%2Emp4&share=cQrhfDf5LrulQ7lYvjguKhbAEgUBaNIbMZm40FBEfHifTnNYiw)
 
 [![Screenshot of SonarQube with the custom rule matches](./sonar_screenshot.png)](./sonar_screenshot.png)
 
