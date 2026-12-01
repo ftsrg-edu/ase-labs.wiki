@@ -38,6 +38,7 @@ One the server has booted up, configure it as follows:
 1. Open http://localhost:9000 in your browser.
 2. Login with user: `admin` and password: `admin`.
 3. Change the password when prompted (use, e.g., `LaborImage1234!` to satisfy all password rules).
+
 [**▶Video - First login to SonaQube**](https://bmeedu.sharepoint.com/:v:/r/sites/Section_BMEVIMIAC20-HU-2026-27-1/_layouts/15/stream.aspx?id=%2Fsites%2FSection%5FBMEVIMIAC20%2DHU%2D2026%2D27%2D1%2FClass%20Materials%2Fvideos%2F2%5Fsonar%5Fweb%5F1%2Emp4&share=cQomuE3jMazNTJuuo7M5pOtAEgUBS2lmIIQFvHYQLjfv%2DtVo8A)
 
 # Setting up a sample project
